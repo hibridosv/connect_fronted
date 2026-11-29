@@ -89,4 +89,18 @@ export interface ChatbotSettings {
   orders_to_kitchen: number; // 1 requiere aceptacion, 2 directo a cocina
   limit_reached: boolean;
   whatsapp_connected: boolean;
+  channel: number; // 1 Meta, 2 Evolution (ChatbotChannel)
+}
+
+/** Canal de WhatsApp del negocio y, en Evolution, el estado de la conexion (chatbot/settings/whatsapp) */
+export interface ChatbotWhatsappConnection {
+  channel: number;
+  status?: 'open' | 'connecting' | 'close';
+  phone?: string | null; // numero vinculado
+}
+
+/** QR para vincular el numero (chatbot/settings/whatsapp/qr); qr es null cuando ya esta conectado */
+export interface ChatbotWhatsappQr {
+  status: 'open' | 'connecting';
+  qr: string | null; // imagen en base64 (data:image/png)
 }
