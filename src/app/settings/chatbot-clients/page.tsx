@@ -5,9 +5,11 @@ import { ChatbotProfileEditor } from '@/components/chatbot/profile/ChatbotProfil
 import { ChatbotQuestionnaire } from '@/components/chatbot/profile/ChatbotQuestionnaire';
 import { ChatbotSettingsCard } from '@/components/chatbot/settings/ChatbotSettingsCard';
 import { ChatbotSettingSwitch } from '@/components/chatbot/settings/ChatbotSettingSwitch';
+import { ChatbotWhatsappConnection } from '@/components/chatbot/settings/ChatbotWhatsappConnection';
 import { ChatbotSettingsSkeleton } from '@/components/skeleton/ChatbotSettingsSkeleton';
 import { ViewTitle } from '@/components/ViewTitle';
 import { useChatbotProfileLogic } from '@/hooks/chatbot/useChatbotProfileLogic';
+import { useChatbotWhatsappLogic } from '@/hooks/chatbot/useChatbotWhatsappLogic';
 import { ChatbotSettings } from '@/interfaces/chatbot';
 import chatbotSettingsStore from '@/stores/chatbot/chatbotSettingsStore';
 import { useEffect, useState } from 'react';
@@ -17,6 +19,7 @@ export default function Page() {
   const { settings, loading, saving, loadSettings, updateSettings } = chatbotSettingsStore();
   const { profile, loading: loadingProfile, saving: savingProfile, saveQuestionnaire, generate, saveDraft, publish } = useChatbotProfileLogic();
   const [updating, setUpdating] = useState<string | null>(null);
+  const whatsapp = useChatbotWhatsappLogic(); // canal: en Evolution muestra el estado y el QR para vincular el numero
 
   useEffect(() => { loadSettings(); }, [loadSettings]);
 
@@ -39,8 +42,10 @@ export default function Page() {
   ];
   steps.push(
     { icon: <FaUserCheck />, accent: 'bg-primary/10 text-primary', text: 'En Conversaciones puedes tomar el control de un chat: el bot deja de responder en ese número por 12 horas o hasta que lo devuelvas.' },
-    { icon: <FaClock />, accent: 'bg-info/10 text-info', text: 'WhatsApp solo permite escribir libremente dentro de las 24 horas siguientes al último mensaje del cliente.' },
   );
+  if (!whatsapp.isEvolution) {
+    steps.push({ icon: <FaClock />, accent: 'bg-info/10 text-info', text: 'WhatsApp solo permite escribir libremente dentro de las 24 horas siguientes al último mensaje del cliente.' });
+  }
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-10 pb-4 md:pb-10">
@@ -50,11 +55,19 @@ export default function Page() {
           {!settings.enabled && (
             <Alert type="info" className="animate-fade-in" text="El chatbot no está activo. Actívalo en Configuraciones > Principal (Activar el chatbot de WhatsApp para clientes)." />
           )}
-          {settings.enabled && !settings.whatsapp_connected && (
+          {settings.enabled && !settings.whatsapp_connected && !whatsapp.isEvolution && (
             <Alert type="warning" className="animate-fade-in" text="Aún no llega ningún mensaje de WhatsApp. Pide a Hibrido que registre el número del negocio." />
           )}
           {settings.limit_reached && (
             <Alert type="danger" className="animate-fade-in" text="Se llegó al tope de respuestas del bot de este mes: las conversaciones se responden a mano hasta el próximo mes." />
+          )}
+
+          {whatsapp.isEvolution && whatsapp.connection && (
+            <ChatbotSettingsCard icon={<FaWhatsapp />} accent="bg-success/10 text-success" title="Número de WhatsApp"
+              description="Vincula el número con el que el bot atiende a tus clientes, como cuando conectas WhatsApp Web.">
+              <ChatbotWhatsappConnection connection={whatsapp.connection} qr={whatsapp.qr} loadingQr={whatsapp.loadingQr} closing={whatsapp.closing}
+                onLogout={async () => { const ok = await whatsapp.logout(); await whatsapp.loadConnection(true); return ok; }} />
+            </ChatbotSettingsCard>
           )}
 
           <ChatbotSettingsCard icon={<FaRobot />} accent="bg-primary/10 text-primary" title="Funcionamiento del bot">

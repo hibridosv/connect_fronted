@@ -41,3 +41,9 @@ export enum DocumentTypesNames {
     wholesaler = 2,
     promotion = 3,
   }
+
+  // canal de WhatsApp del chatbot de clientes (connect: ChatbotSetting::CHANNEL_*)
+  export enum ChatbotChannel {
+    meta = 1,
+    evolution = 2,
+  }
