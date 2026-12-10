@@ -14,7 +14,7 @@ const STEPS = [
   { key: 'ready',      label: 'Listo para descargar', description: 'El archivo ZIP está disponible. Puede descargarlo o generar los PDFs correspondientes', Icon: LuDownload },
 ];
 
-const MONTHS_OPTIONS = Array.from({ length: 6 }, (_, i) => ({
+const MONTHS_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
   label: DateTime.now().minus({ months: i + 1 }).setLocale('es').toFormat('MMMM yyyy'),
   value: i + 1,
 }));
