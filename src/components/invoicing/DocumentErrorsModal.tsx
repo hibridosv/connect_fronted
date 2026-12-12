@@ -70,7 +70,8 @@ export function DocumentErrorsModal(props: DocumentErrorsModalProps) {
   const diagnosis = knownDiagnosis(document?.diagnosis);
   const hasDiagnosis = diagnosis.length > 0;
   // se reenvia a mano si el diagnostico lo permite: 'no' lo resuelve soporte y 'auto' el sistema (problema de Hacienda)
-  const canResend = !!onResend && hasDiagnosis && diagnosis.every((item) => item.resend === 'after_fix' || item.resend === 'as_is');
+  // un rechazo definitivo (is_final_rejected, de mas de un mes) ya no se reenvia
+  const canResend = !!onResend && !document?.is_final_rejected && hasDiagnosis && diagnosis.every((item) => item.resend === 'after_fix' || item.resend === 'as_is');
 
   return (
     <Modal show={isShow} onClose={onClose} size="lg" headerTitle="Errores del Documento">
