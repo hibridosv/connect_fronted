@@ -1,23 +1,25 @@
 'use client';
 import { Spinner } from "@/components/Spinner";
 import { ViewTitle } from "@/components/ViewTitle";
-import { useDownloadsLogic } from "@/hooks/reports/useDownloadsLogic";
+import { DownloadProgress, useDownloadsLogic } from "@/hooks/reports/useDownloadsLogic";
 import { DateTime } from "luxon";
 import { useRef, useState } from "react";
-import { FaSpinner } from "react-icons/fa";
-import { LuChevronDown, LuDownload, LuFileJson, LuLoader } from "react-icons/lu";
+import { LuChevronDown, LuDownload, LuFileJson, LuTriangleAlert } from "react-icons/lu";
 import { TbPdf } from "react-icons/tb";
 
-const STEPS = [
-  { key: 'generate',   label: 'Generar JSON',        description: 'Inicie la generación del archivo ZIP con los documentos electrónicos del período', Icon: LuFileJson },
-  { key: 'processing', label: 'Procesando',           description: 'El servidor está generando los documentos. Actualice el estado para verificar si terminó', Icon: FaSpinner },
-  { key: 'ready',      label: 'Listo para descargar', description: 'El archivo ZIP está disponible. Puede descargarlo o generar los PDFs correspondientes', Icon: LuDownload },
-];
+// Una exportacion en proceso sin avance en 15 minutos se considera atascada (billing la borra al pedir otra)
+const STUCK_MINUTES = 15;
 
 const MONTHS_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
   label: DateTime.now().minus({ months: i + 1 }).setLocale('es').toFormat('MMMM yyyy'),
   value: i + 1,
 }));
+
+const formatSize = (bytes?: number | null) => {
+  if (!bytes) return null;
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+};
 
 function MonthDropdown({ label, disabled, onSelect, buttonRef }: {
   label: string;
@@ -74,216 +76,163 @@ function MonthDropdown({ label, disabled, onSelect, buttonRef }: {
   );
 }
 
+interface ExportCardProps {
+  type: 'json' | 'pdf';
+  title: string;
+  description: string;
+  Icon: React.ComponentType<{ size?: number; className?: string }>;
+  iconClass: string;
+  download: any | null;
+  progress?: DownloadProgress;
+  creating: boolean;
+  loading: boolean;
+  apiUrl?: string;
+  onGenerate: (type: 'json' | 'pdf', months: number) => void;
+}
+
+function ExportCard({ type, title, description, Icon, iconClass, download, progress, creating, loading, apiUrl, onGenerate }: ExportCardProps) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const inProcess = download?.status == 2;
+  const stuck = inProcess && DateTime.fromISO(download.updated_at).diffNow('minutes').minutes < -STUCK_MINUTES;
+  const generating = inProcess && !stuck;
+  const ready = download?.status == 1;
+
+  const processed = progress?.processed ?? download?.processed ?? 0;
+  const total = progress?.total ?? download?.total ?? 0;
+  const percent = total > 0 ? Math.min(100, Math.round((processed / total) * 100)) : 0;
+
+  return (
+    <div className="bg-bg-content rounded-lg border border-bg-subtle overflow-hidden flex flex-col">
+      <div className="px-4 py-3 bg-bg-subtle/60 border-b border-bg-subtle flex items-center gap-2">
+        <Icon size={16} className={iconClass} />
+        <span className="text-xs font-bold uppercase tracking-wider text-text-muted">{title}</span>
+      </div>
+
+      <div className="p-4 space-y-4 flex-1">
+        {loading ? (
+          <div className="space-y-3 animate-pulse">
+            <div className="h-4 w-2/3 bg-bg-subtle rounded" />
+            <div className="h-3 w-full bg-bg-subtle rounded" />
+            <div className="h-8 w-32 bg-bg-subtle rounded" />
+          </div>
+        ) : generating ? (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-sm">
+              <span className="flex items-center gap-2 font-semibold text-text-base">
+                <Spinner size={16} />
+                Generando {download.comments ? download.comments.replace(/^Documentos (JSON|PDF) del mes /, '') : 'archivo'}
+              </span>
+              <span className="text-xs text-text-muted tabular-nums">{total > 0 ? `${percent}%` : ''}</span>
+            </div>
+            <div className="h-2 w-full bg-bg-subtle rounded-full overflow-hidden">
+              <div
+                className={`h-full bg-primary rounded-full transition-all duration-500 ${total === 0 ? 'animate-pulse w-1/3' : ''}`}
+                style={total > 0 ? { width: `${percent}%` } : undefined}
+              />
+            </div>
+            <p className="text-xs text-text-muted">
+              {total > 0 ? `${processed} de ${total} documentos` : 'Preparando los documentos...'}
+            </p>
+          </div>
+        ) : ready ? (
+          <a
+            href={`${apiUrl}zip/download/${download.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-lg border border-success/30 bg-success/5 px-3 py-3 hover:bg-success/10 transition-colors group"
+          >
+            <div className="shrink-0 w-10 h-10 rounded-lg bg-success/15 flex items-center justify-center">
+              <LuDownload size={18} className="text-success" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-text-base leading-snug truncate capitalize">
+                {download.comments}
+              </p>
+              <p className="text-xs text-text-muted mt-0.5">
+                {[download.total ? `${download.total} documentos` : null, formatSize(download.size)].filter(Boolean).join(' · ') || 'Listo para descargar'}
+              </p>
+            </div>
+            <span className="text-xs font-semibold text-success group-hover:underline">Descargar</span>
+          </a>
+        ) : (
+          <>
+            {stuck && (
+              <div className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/5 px-3 py-2 text-xs text-warning">
+                <LuTriangleAlert size={14} className="shrink-0 mt-0.5" />
+                <span>La generación anterior no terminó. Puede iniciarla de nuevo.</span>
+              </div>
+            )}
+            <p className="text-xs text-text-muted">{description}</p>
+          </>
+        )}
+
+        {!loading && (
+          <div className="flex flex-col gap-2">
+            <MonthDropdown
+              label={generating ? "Generando..." : ready ? `Generar otro ${type.toUpperCase()}` : `Generar ${type.toUpperCase()}`}
+              disabled={creating || generating}
+              onSelect={(value) => onGenerate(type, value)}
+              buttonRef={triggerRef}
+            />
+            {ready && (
+              <p className="text-xs text-warning">El archivo {type.toUpperCase()} activo será reemplazado por el nuevo al generarse.</p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Page() {
-  const { history: downloads, handleGet, loading, handleGenerateDocuments } = useDownloadsLogic('downloads');
-  const loadingDownload = loading.downloads ?? false;
+  const { history: downloads, progress, loading, handleGenerateDocuments } = useDownloadsLogic('downloads');
+  const loadingDownload = (loading.downloads ?? false) && !downloads;
   const creating = loading.creating ?? false;
   const API_URL = process.env.NEXT_PUBLIC_URL_API;
-  const jsonTriggerRef = useRef<HTMLButtonElement>(null);
-  const pdfTriggerRef = useRef<HTMLButtonElement>(null);
 
-  const currentStep = !downloads || downloads.length === 0
-    ? 'generate'
-    : downloads[0]?.status == 1
-      ? 'ready'
-      : 'processing';
-
-  const stepIndex = STEPS.findIndex(s => s.key === currentStep);
+  // El registro mas reciente de cada tipo; uno en proceso sin tipo (version anterior) se toma como JSON
+  const latest = (type: 'json' | 'pdf') => {
+    const rows = (downloads ?? []).filter((d: any) => (d.mimetype ?? 'json') === type && (d.status == 1 || d.status == 2));
+    return rows.sort((a: any, b: any) => String(b.updated_at).localeCompare(String(a.updated_at)))[0] ?? null;
+  };
+  const jsonDownload = latest('json');
+  const pdfDownload = latest('pdf');
 
   return (
     <div className="pb-4 md:pb-10">
       <ViewTitle text="Descarga de JSON y PDF" />
       <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-
-        <div className="space-y-4">
-          <div className="bg-bg-content rounded-lg border border-bg-subtle overflow-hidden">
-
-            <div className="px-4 pt-4 pb-3">
-              <div className="flex items-center gap-0">
-                {STEPS.map((step, i) => {
-                  const isCompleted = i < stepIndex;
-                  const isCurrent = i === stepIndex && !loadingDownload;
-                  const StepIcon = step.Icon;
-                  return (
-                    <div key={step.key} className="flex items-center flex-1">
-                      <div className="flex flex-col items-center flex-1">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-colors ${
-                          isCompleted ? 'bg-success border-success text-text-inverted'
-                          : isCurrent ? 'bg-primary border-primary text-text-inverted'
-                          : 'bg-bg-subtle border-bg-subtle text-text-muted'
-                        }`}>
-                          {isCompleted
-                            ? <span className="text-xs font-bold">✓</span>
-                            : <StepIcon size={14} className={isCurrent && step.key === 'processing' ? 'animate-spin' : ''} />
-                          }
-                        </div>
-                        <span className={`text-xs mt-1 text-center leading-tight font-medium ${
-                          isCompleted ? 'text-success' : isCurrent ? 'text-primary' : 'text-text-muted'
-                        }`}>
-                          {step.label}
-                        </span>
-                      </div>
-                      {i < STEPS.length - 1 && (
-                        <div className={`h-0.5 flex-1 mx-1 mb-5 transition-colors ${isCompleted ? 'bg-success' : 'bg-bg-subtle'}`} />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-              {!loadingDownload && (
-                <p className="text-xs text-text-muted text-center mt-2 leading-snug">
-                  {STEPS[stepIndex]?.description}
-                </p>
-              )}
-            </div>
-
-            <div className="border-t border-bg-subtle">
-              {loadingDownload ? (
-                <div className="p-4 space-y-3 animate-pulse">
-                  <div className="h-4 w-2/3 bg-bg-subtle rounded" />
-                  <div className="h-3 w-full bg-bg-subtle rounded" />
-                  <div className="h-3 w-5/6 bg-bg-subtle rounded" />
-                  <div className="h-8 w-32 bg-bg-subtle rounded mt-2" />
-                </div>
-              ) : downloads && downloads.length > 0 ? (
-                <ul className="divide-y divide-bg-subtle">
-                  {downloads.map((download: any) =>
-                    download.status == 1 ? (
-                      <li key={download.id}>
-                        <a
-                          href={`${API_URL}zip/download/${download.id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-3 px-4 py-3 hover:bg-bg-subtle/60 transition-colors clickeable-table group"
-                        >
-                          <div className="shrink-0 w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
-                            <LuFileJson size={18} className="text-primary/70" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-text-base leading-snug truncate">
-                              {download.comments}
-                            </p>
-                            {download.filename && (
-                              <p className="text-xs text-text-muted mt-0.5 truncate font-mono">
-                                {download.filename}
-                              </p>
-                            )}
-                          </div>
-                          <LuDownload size={16} className="shrink-0 text-text-muted group-hover:text-primary transition-colors" />
-                        </a>
-                      </li>
-                    ) : (
-                      <li key={download.id}>
-                        <button
-                          onClick={creating ? undefined : () => handleGet('downloads')}
-                          className="w-full flex justify-between items-center px-4 py-3 hover:bg-warning/5 text-warning text-sm transition-colors clickeable-table"
-                        >
-                          <span>Se está procesando el archivo (click para actualizar)</span>
-                          <Spinner size={18} color="current" />
-                        </button>
-                      </li>
-                    )
-                  )}
-                </ul>
-              ) : (
-                <div className="px-4 py-5 flex items-center gap-3 text-text-muted text-sm">
-                  <LuFileJson size={22} className="shrink-0 text-primary/40" />
-                  <span>Sin documentos disponibles. Genere los archivos desde el panel de la derecha.</span>
-                </div>
-              )}
-            </div>
-
-          </div>
-
-          {downloads && downloads.length > 0 && (
-            <div className="flex justify-end">
-              <button
-                onClick={() => handleGet('downloads')}
-                className="flex items-center gap-1.5 text-xs text-text-muted hover:text-primary transition-colors clickeable"
-              >
-                <LuLoader size={13} />
-                Actualizar estado
-              </button>
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-4">
-
-          <div className="bg-bg-content rounded-lg border border-bg-subtle overflow-hidden">
-            <div className="px-4 py-3 bg-bg-subtle/60 border-b border-bg-subtle flex items-center gap-2">
-              <LuFileJson size={14} className="text-primary/60" />
-              <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Generar JSON</span>
-            </div>
-            <div className="p-4 space-y-3">
-              <p className="text-xs text-text-muted">
-                Genera el archivo ZIP con los documentos electrónicos del período seleccionado.
-              </p>
-              <p className="text-xs text-warning">
-                El archivo JSON activo será reemplazado por el nuevo al generarse.
-              </p>
-              <MonthDropdown
-                label={creating ? "Generando..." : "Generar JSON"}
-                disabled={creating}
-                onSelect={(value) => handleGenerateDocuments('json', value)}
-                buttonRef={jsonTriggerRef}
-              />
-            </div>
-          </div>
-
-          <div className="bg-bg-content rounded-lg border border-bg-subtle overflow-hidden">
-            <div className="px-4 py-3 bg-bg-subtle/60 border-b border-bg-subtle flex items-center gap-2">
-              <TbPdf size={14} className="text-danger/60" />
-              <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Generar PDF</span>
-            </div>
-            <div className="p-4 space-y-3">
-              <p className="text-xs text-text-muted">
-                Genera la representación visual en PDF de los documentos electrónicos ya procesados.
-              </p>
-              <p className="text-xs text-warning">
-                El archivo PDF activo será reemplazado por el nuevo al generarse.
-              </p>
-              <MonthDropdown
-                label={creating ? "Generando..." : "Generar PDF"}
-                disabled={creating}
-                onSelect={(value) => handleGenerateDocuments('pdf', value)}
-                buttonRef={pdfTriggerRef}
-              />
-            </div>
-          </div>
-
-          <div className="bg-bg-content rounded-lg border border-bg-subtle overflow-hidden">
-            <div className="px-4 py-3 bg-bg-subtle/60 border-b border-bg-subtle">
-              <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Información</span>
-            </div>
-            <div className="p-4 space-y-4 text-xs text-text-muted">
-              <div className="flex items-start gap-2">
-                <LuFileJson size={16} className="shrink-0 text-primary/50 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-text-base mb-0.5">Archivo JSON</p>
-                  <p>Contiene los documentos electrónicos en formato requerido por el Ministerio de Hacienda.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <TbPdf size={16} className="shrink-0 text-danger/60 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-text-base mb-0.5">Archivo PDF</p>
-                  <p>Representación visual de los documentos. Se genera después del JSON una vez que esté listo.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-2">
-                <LuDownload size={16} className="shrink-0 text-accent/70 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-text-base mb-0.5">Descarga</p>
-                  <p>Los archivos se entregan en formato ZIP. La generación puede tardar varios minutos.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
+        <ExportCard
+          type="json"
+          title="Documentos JSON"
+          description="Genera el archivo ZIP con los documentos electrónicos del período, en el formato requerido por el Ministerio de Hacienda."
+          Icon={LuFileJson}
+          iconClass="text-primary/70"
+          download={jsonDownload}
+          progress={jsonDownload ? progress[jsonDownload.id] : undefined}
+          creating={creating}
+          loading={loadingDownload}
+          apiUrl={API_URL}
+          onGenerate={handleGenerateDocuments}
+        />
+        <ExportCard
+          type="pdf"
+          title="Documentos PDF"
+          description="Genera la representación visual en PDF de los documentos electrónicos ya procesados del período."
+          Icon={TbPdf}
+          iconClass="text-danger/70"
+          download={pdfDownload}
+          progress={pdfDownload ? progress[pdfDownload.id] : undefined}
+          creating={creating}
+          loading={loadingDownload}
+          apiUrl={API_URL}
+          onGenerate={handleGenerateDocuments}
+        />
       </div>
+      <p className="px-4 text-xs text-text-muted">
+        Los archivos se entregan en formato ZIP. La generación puede tardar varios minutos: puede salir de esta pantalla y volver, el avance se conserva.
+      </p>
     </div>
   );
 }
