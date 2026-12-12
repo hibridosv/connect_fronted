@@ -41,14 +41,14 @@ export function AddPayableCreditNoteModal({ onClose, isShow }: AddPayableCreditN
       <td className="px-3 py-2 text-center">{formatDateAsDMY(note.emited_at)}</td>
       <td className="px-3 py-2 text-right font-semibold">{numberToMoney(note.quantity, system)}</td>
       <td className="px-3 py-2 flex justify-center">
-        <DeleteButton id={note.id} url="accounts/notes" onDeleteConfirm={delCreditNote} disabled={deleting} text="Seguro que desea eliminar la nota de credito?" />
+        <DeleteButton id={note.id} url="accounts/notes" onDeleteConfirm={delCreditNote} disabled={deleting} text="¿Seguro que desea eliminar la nota de crédito?" />
       </td>
     </tr>
   ));
 
 
   return (
-    <Modal show={isShow} onClose={onClose} size="md" headerTitle="notas de credito">
+    <Modal show={isShow} onClose={onClose} size="md" headerTitle="notas de crédito">
       <Modal.Body>
         <div className="p-6 space-y-4">
               { notes.length > 0 &&
@@ -75,7 +75,7 @@ export function AddPayableCreditNoteModal({ onClose, isShow }: AddPayableCreditN
                         <div className="flex flex-wrap mx-3 mb-2 ">
 
                             <div className="w-full md:w-full px-3 mb-2">
-                                <label htmlFor="number" className="input-label"> Numero de Nota de credito *</label>
+                                <label htmlFor="number" className="input-label"> Número de Nota de crédito *</label>
                                 <input type="number" id="number" {...register("number", {required: true})} className="input" step="any" min={0} />
                             </div>
 

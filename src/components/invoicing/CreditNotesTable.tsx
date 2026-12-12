@@ -14,7 +14,7 @@ interface CreditNotesTableProps {
   orderStatus: number;
   onDeleteCreditNote?: (id: string, data: InvalidateDocumentPayload) => void;
   isDeletingCreditNote?: boolean;
-  isElectronic?: boolean; // documento sin factura electronica: confirmacion simple, sin Evento de Invalidacion
+  isElectronic?: boolean; // documento sin factura electronica: confirmación simple, sin Evento de Invalidación
 }
 
 export function CreditNotesTable({ creditnotes, orderStatus, onDeleteCreditNote, isDeletingCreditNote = false, isElectronic = true }: CreditNotesTableProps) {

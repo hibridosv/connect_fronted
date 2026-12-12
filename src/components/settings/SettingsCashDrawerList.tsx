@@ -14,7 +14,7 @@ export default function SettingsCashDrawerList({ changes }: SettingsCashDrawerLi
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<number | null>(null);
   const { invoiceTypes } = useConfigStore();
-  // documentos que se pueden dejar de predeterminado en una caja: sin la nota de credito (5); el config ya quita el temporal (9)
+  // documentos que se pueden dejar de predeterminado en una caja: sin la nota de crédito (5); el config ya quita el temporal (9)
   const drawerInvoiceTypes = (invoiceTypes ?? []).filter((type: any) => type.type != 5 && type.type != 9);
 
   const loadData = async () => {

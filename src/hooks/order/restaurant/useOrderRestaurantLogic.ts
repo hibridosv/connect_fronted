@@ -12,18 +12,18 @@ import { OrderStatus, OrderType, DeliveryType, PaymentType } from '@/services/en
 
 /**
  * Carga la lógica para la gestión de productos en una orden.
- * Obtiene el tipo de busqueda en el formulario de busqueda de productos. con @typeOfSearch 0 = por código, 1 = por descripción.
+ * Obtiene el tipo de búsqueda en el formulario de búsqueda de productos. con @typeOfSearch 0 = por código, 1 = por descripción.
  * @param initialLoad 
  */
 
 export function useOrderRestaurantLogic(initialLoad: boolean = false) {
   const { activeConfig, user, tenant } = useConfigStore();
   const { getElement, setElement } = useTempStorage();
-  const serviceType = getElement('serviceType'); // 1 aqui, 2 mesas, 3 delivery
-  const deliveryType = getElement('deliveryType'); // aqui, llevar, delivery
-  const clientActive = getElement('clientActive'); // Cliente activo para asignar producto ( numero )
+  const serviceType = getElement('serviceType'); // 1 aquí, 2 mesas, 3 delivery
+  const deliveryType = getElement('deliveryType'); // aquí, llevar, delivery
+  const clientActive = getElement('clientActive'); // Cliente activo para asignar producto ( número )
   const selectedTable = getElement('selectedTable'); // mesa seleccionada
-  const clientOrder = getElement('clientOrder'); // delivery o cliente en opcion 3
+  const clientOrder = getElement('clientOrder'); // delivery o cliente en opción 3
 
   const { loadOrder, loadOrders, setOrders, loadTables } = ordersRestaurantsStore();
   const { order } = ordersStore();
@@ -43,7 +43,7 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
             }
             if (!deliveryType) {
                if (activeConfig?.includes("sales-quick-here")) {
-                  setElement('deliveryType', DeliveryType.DINE_IN); // comer aqui
+                  setElement('deliveryType', DeliveryType.DINE_IN); // comer aquí
                } else {
                   setElement('deliveryType', DeliveryType.TAKEOUT); // llevar
                }
@@ -73,7 +73,7 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
   }, [initialLoad, user, loadOrder, loadOrders, serviceType]);
 
 
-/** Cargar Ordenes al realizar un evento de Pusher solo para los usuarios que no envia en evento */
+/** Cargar Órdenes al realizar un evento de Pusher solo para los usuarios que no envia en evento */
   useEffect(() => {
     if (!pusherEventData) return;
     if (user && user.id == pusherEventData?.userId) return;
@@ -86,7 +86,7 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
    }, [loadOrders, pusherEventData, pusherRandom, user, loadTables, serviceType]);
 
 
-   // verificar si exite algun producto con venta especial sin terminar el preoceso
+   // verificar si existe algun producto con venta especial sin terminar el proceso
    useEffect(() => {
       if (initialLoad && order) {
          if (getElement('lastOrderId') != order.id) { // verifica si hay cambio de orden
@@ -135,9 +135,9 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
     }
 
     if (!order) {
-         if (serviceType == OrderType.QUICK_SALE) { // si es venta rapida se asigna para llevar
+         if (serviceType == OrderType.QUICK_SALE) { // si es venta rápida se asigna para llevar
             setElement('deliveryType', DeliveryType.TAKEOUT);
-         } else if (serviceType == OrderType.TABLE_SERVICE) { // si es servicio a mesas se asigna comer aqui
+         } else if (serviceType == OrderType.TABLE_SERVICE) { // si es servicio a mesas se asigna comer aquí
             setElement('deliveryType', DeliveryType.DINE_IN);
          } else {
             setElement('deliveryType', DeliveryType.RESTAURANT_DELIVERY); // delivery

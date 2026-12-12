@@ -21,7 +21,7 @@ export function Buttons(props: ButtonsI) {
   const { addClient, save } = useOrderRestaurantFnLogic();
   const { openModal} = useModalStore();
   const { setElement, getElement } = useTempStorage();
-  const serviceType: number = getElement('serviceType'); // aqui, mesas, delivery
+  const serviceType: number = getElement('serviceType'); // aquí, mesas, delivery
 
   const isDiscount = activeConfig && activeConfig.includes("sales-discount");
   const isOtherSeller = activeConfig && activeConfig.includes("sales-other-seller");

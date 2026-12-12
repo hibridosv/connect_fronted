@@ -20,7 +20,7 @@ export default function Page() {
   const { history, handleGet, loading, links } = useHistorySalesLogic('histories/by-product', 'download.excel.by-product', false);
   const isLoading = loading.history ?? false;
   const { activeConfig, tenant } = useConfigStore();
-  // en restaurante solo se buscan los platillos del menu
+  // en restaurante solo se buscan los platillos del menú
   const productsFilter = isRestaurant(tenant?.system) ? 'filterWhere[status]==1&filterWhere[is_restaurant]==1' : undefined;
   const isShowLot = activeConfig && activeConfig.includes('sales-change-lot')
 

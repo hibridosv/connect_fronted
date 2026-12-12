@@ -6,7 +6,7 @@ export interface EconomicActivity {
   section: string;
 }
 
-// Catalogo CAT-019 del Ministerio de Hacienda (codigo de actividad economica)
+// Catálogo CAT-019 del Ministerio de Hacienda (código de actividad económica)
 export const useEconomicActivities = () => {
   const [activities, setActivities] = useState<EconomicActivity[] | null>(null);
 

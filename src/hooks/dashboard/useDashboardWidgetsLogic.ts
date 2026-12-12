@@ -70,7 +70,7 @@ export function useDashboardWidgetsLogic() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visibleWidgets, showsInsights, showsAi, currentRange.preset, currentRange.initialDate, currentRange.finalDate, loadData, loadInsights, loadAi])
 
-  // connect avisa por Reverb cuando n8n termina un analisis de IA: trae el resumen y sus recomendaciones
+  // connect avisa por Reverb cuando n8n termina un análisis de IA: trae el resumen y sus recomendaciones
   const { random: aiEvent } = useReverb(`${tenant?.id}-channel-dashboard`, 'DashboardEvent', showsAi && !!tenant?.id)
   useEffect(() => {
     if (!aiEvent) return
@@ -79,7 +79,7 @@ export function useDashboardWidgetsLogic() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [aiEvent])
 
-  // no hay consultas periodicas: los datos se traen al entrar, al cambiar el periodo o los widgets,
+  // no hay consultas periodicas: los datos se traen al entrar, al cambiar el período o los widgets,
   // con el boton Actualizar y con los eventos de Reverb
   useEffect(() => {
     refresh()

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CartItem, ChosenOption, PublicDish, PublicOrderData } from './usePublicOrderLogic';
 
 /**
- * Estado de la pantalla publica de pedido: categoria activa, platillo que abre el modal de opciones y aviso
+ * Estado de la pantalla pública de pedido: categoría activa, platillo que abre el modal de opciones y aviso
  * visual al agregar (el platillo se marca, el boton del pedido salta y sale un aviso con el nombre).
  */
 export function usePublicOrderMenuLogic(
@@ -19,7 +19,7 @@ export function usePublicOrderMenuLogic(
   useEffect(() => () => clearTimeout(addedTimer.current), []);
 
   const categories = useMemo(() => Array.from(new Set((data?.menu ?? []).map((dish) => dish.category))), [data]);
-  // abre en la categoria principal del restaurante; si no tiene platillos en WhatsApp, en la primera
+  // abre en la categoría principal del restaurante; si no tiene platillos en WhatsApp, en la primera
   const mainCategory = data?.main_category && categories.includes(data.main_category) ? data.main_category : categories[0] ?? null;
   const activeCategory = category ?? mainCategory;
   const dishes = (data?.menu ?? []).filter((dish) => dish.category === activeCategory);

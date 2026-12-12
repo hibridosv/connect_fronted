@@ -12,7 +12,7 @@ export interface DeleteModalProps {
 }
 
 export function DeleteModal(props: DeleteModalProps) {
-  const { onDelete,  onClose, text = "Esta seguro que desea eliminar este elemento?", textDelete = "Si, Eliminar", isShow, isSending = false, header = "Eliminar Elemento" } = props;
+  const { onDelete,  onClose, text = "¿Está seguro que desea eliminar este elemento?", textDelete = "Sí, Eliminar", isShow, isSending = false, header = "Eliminar Elemento" } = props;
 
   const cancelRef = useRef<HTMLButtonElement>(null);
   // Escape equivale a "No, Cancelar"; mientras borra no se cierra

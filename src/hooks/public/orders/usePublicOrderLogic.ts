@@ -12,11 +12,11 @@ export interface PublicOrderData {
   accepting_orders: boolean;
   shipping_amount: number;
   customer_name: string | null;
-  customer_address: string | null; // la del ultimo pedido a domicilio o la del cliente registrado
+  customer_address: string | null; // la del último pedido a domicilio o la del cliente registrado
   customer_reference: string | null;
   seconds_left: number;
   menu: PublicDish[];
-  main_category: string | null; // categoria principal del restaurante: la que abre la pantalla
+  main_category: string | null; // categoría principal del restaurante: la que abre la pantalla
 }
 export interface CheckoutData {
   customer_name: string;
@@ -35,7 +35,7 @@ type Status = 'loading' | 'ready' | 'expired' | 'error' | 'done';
 const message = (error: any, fallback: string) => error?.response?.data?.message || fallback;
 
 /**
- * Pantalla publica de pedido del chatbot de restaurante. No usa la sesion de pulse: billing dice a que connect
+ * Pantalla pública de pedido del chatbot de restaurante. No usa la sesión de pulse: billing dice a qué connect
  * pertenece el token y desde ahi se habla directo con connect. El carrito vive en localStorage (por negocio, no por
  * token) para recuperarlo si el enlace vence y el cliente pide otro.
  */
@@ -116,7 +116,7 @@ export function usePublicOrderLogic(token: string) {
     saveCart(cart.map((item) => item.key === key ? { ...item, quantity: item.quantity + delta } : item).filter((item) => item.quantity > 0));
   };
 
-  // si un platillo dejo de estar en el menu (carrito recuperado de otro enlace) no se manda
+  // si un platillo dejó de estar en el menú (carrito recuperado de otro enlace) no se manda
   const validCart = cart.filter((item) => data?.menu.some((dish) => dish.id === item.product_id));
   const itemsTotal = validCart.reduce((sum, item) => sum + (item.price + item.options.reduce((s, o) => s + o.price, 0)) * item.quantity, 0);
 

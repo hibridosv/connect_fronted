@@ -5,7 +5,7 @@ export interface PublicOrderUnavailableI {
   error: string;
 }
 
-/** Pantalla cuando el enlace vencio o no se pudo cargar el menu */
+/** Pantalla cuando el enlace venció o no se pudo cargar el menú */
 export function PublicOrderUnavailable({ expired, error }: PublicOrderUnavailableI) {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-6 text-center gap-3">

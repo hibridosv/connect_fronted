@@ -22,7 +22,7 @@ export interface ChatbotConversation {
 export interface ChatbotMessage {
   id: string;
   origin: number; // 1 cliente, 2 bot, 3 agente, 4 aviso
-  type: number; // 1 texto, 2 audio, 3 imagen, 4 documento, 5 ubicacion
+  type: number; // 1 texto, 2 audio, 3 imagen, 4 documento, 5 ubicación
   body: string | null;
   media_url: string | null;
   media_mime: string | null;
@@ -86,20 +86,20 @@ export interface ChatbotSettings {
   tone: number; // 1 cercano (tutea), 2 formal (usted)
   global_bot_enabled: boolean;
   accepting_orders: boolean;
-  orders_to_kitchen: number; // 1 requiere aceptacion, 2 directo a cocina
+  orders_to_kitchen: number; // 1 requiere aceptación, 2 directo a cocina
   limit_reached: boolean;
   whatsapp_connected: boolean;
   channel: number; // 1 Meta, 2 Evolution (ChatbotChannel)
 }
 
-/** Canal de WhatsApp del negocio y, en Evolution, el estado de la conexion (chatbot/settings/whatsapp) */
+/** Canal de WhatsApp del negocio y, en Evolution, el estado de la conexión (chatbot/settings/whatsapp) */
 export interface ChatbotWhatsappConnection {
   channel: number;
   status?: 'open' | 'connecting' | 'close';
-  phone?: string | null; // numero vinculado
+  phone?: string | null; // número vinculado
 }
 
-/** QR para vincular el numero (chatbot/settings/whatsapp/qr); qr es null cuando ya esta conectado */
+/** QR para vincular el número (chatbot/settings/whatsapp/qr); qr es null cuando ya esta conectado */
 export interface ChatbotWhatsappQr {
   status: 'open' | 'connecting';
   qr: string | null; // imagen en base64 (data:image/png)

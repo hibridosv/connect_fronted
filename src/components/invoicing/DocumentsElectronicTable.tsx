@@ -43,9 +43,9 @@ export function DocumentsElectronicTable(props: DocumentsElectronicTableI) {
     const isDocumentVisible = visibleTypes.includes(record?.tipo_dte ?? "");
     const isRejected = record?.status == 3 ? true : false;
     const isDownloader =  (record?.status == 4 || record?.status == 5) ? true : false;
-    // billing marca como definitivo (is_final_rejected) el rechazo de mas de un mes: sigue en status 3 pero ya no se reenvia
+    // billing marca como definitivo (is_final_rejected) el rechazo de más de un mes: sigue en status 3 pero ya no se reenvia
     const isFinalRejected = record?.is_final_rejected == 1;
-    // causa del rechazo (diagnostico de billing) o, si no hay, el mensaje del MH
+    // causa del rechazo (diagnóstico de billing) o, si no hay, el mensaje del MH
     const statusTitle = (isRejected && knownDiagnosis(record?.diagnosis)[0]?.cause) || record?.descripcion_msg;
 
 
@@ -100,7 +100,7 @@ export function DocumentsElectronicTable(props: DocumentsElectronicTableI) {
             <tr>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Fecha </th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Tipo DTE</th>
-              <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Numero de Control</th>
+              <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Número de Control</th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Cliente</th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Estado </th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Email</th>

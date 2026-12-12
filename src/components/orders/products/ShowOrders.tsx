@@ -68,7 +68,7 @@ export function ShowOrders() {
           { system && remoteUrl && <Image loader={imageLoader} src={system?.logo} alt="Hibrido" width={500} height={500} /> }
         </div> : 
           <div className="w-full rounded-lg shadow-sm border border-bg-subtle bg-bg-content">
-          <div className="text-center uppercase rounded-t-lg py-2 bg-primary text-text-inverted font-semibold">ORDENES PENDIENTES</div>
+          <div className="text-center uppercase rounded-t-lg py-2 bg-primary text-text-inverted font-semibold">ÓRDENES PENDIENTES</div>
 
           { Array.isArray(orders) && orders.map((order: any, index: any) => (
             <div key={index} className="flex justify-between items-center p-3 border-b border-bg-subtle last:border-b-0 bg-bg-content hover:bg-bg-subtle/50">

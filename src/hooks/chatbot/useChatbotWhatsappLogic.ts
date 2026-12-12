@@ -8,7 +8,7 @@ const STATUS_EVERY_MS = 4000;
 const QR_EVERY_MS = 18000;
 
 /**
- * Canal de WhatsApp del negocio. En Evolution, mientras el numero no este vinculado, pide el QR y revisa el
+ * Canal de WhatsApp del negocio. En Evolution, mientras el número no este vinculado, pide el QR y revisa el
  * estado hasta que se conecte.
  */
 export function useChatbotWhatsappLogic() {

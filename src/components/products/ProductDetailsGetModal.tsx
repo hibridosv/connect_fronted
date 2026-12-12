@@ -16,7 +16,7 @@ import { ProductAvailabilityModal } from "./ProductAvailabilityModal";
 import { ProductLinked } from "./ProductLinked";
 import { excludedRoles } from "./utils";
 import { ProductType, ActiveStatus } from '@/services/enums';
-// Obtiene el producto a travez del id
+// Obtiene el producto a través del id
 // El id pasa desde el storage
 
 export type RowType = 'cod' | 'id';
@@ -170,7 +170,7 @@ export function ProductDetailsGetModal(props: ProductDetailsGetModalI) {
               <DetailRow label="Costo Unitario" value={numberToMoney(record.unit_cost, system)} icon={<MdOutlineAttachMoney />} isHiden={role ? excludedRoles.includes(role) : false} />
               <DetailRow label="Impuestos" value={`${record.taxes}%`} icon={<FaTag />} />
               {record.information && <DetailRow label="Información" value={record.information} icon={<MdOutlineInfo />} />} 
-              {record.tags && <DetailRow label="Stock Minimo" value={record.minimum_stock} icon={<MdProductionQuantityLimits />} />} 
+              {record.tags && <DetailRow label="Stock Mínimo" value={record.minimum_stock} icon={<MdProductionQuantityLimits />} />} 
               {record.default_discount !== null && <DetailRow label="Desc. por Defecto" value={`${record.default_discount}%`} icon={<MdOutlineAttachMoney />} />} 
               {record.default_commission !== null && <DetailRow label="Comisión por Defecto" value={`${record.default_commission}%`} icon={<MdOutlineAttachMoney />} />} 
             </div>

@@ -28,7 +28,7 @@ export default function Page() {
           </div>
       </div>
       <div className="md:col-span-6">
-          <ViewTitle text={product ? "Productos ingresados" : "Ultimos Ingresos"} />
+          <ViewTitle text={product ? "Productos ingresados" : "Últimos Ingresos"} />
           <div className="p-4">
             <RegistersProductsTable />
             <RegistersTable />

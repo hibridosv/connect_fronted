@@ -155,7 +155,7 @@ const useDashBoardStore = create<DashboardState>((set, get) => ({
     }
   },
 
-  // pide un analisis de hoy; el resultado llega por Reverb (o por el sondeo mientras esta pendiente)
+  // pide un análisis de hoy; el resultado llega por Reverb (o por el sondeo mientras esta pendiente)
   requestAi: async () => {
     set({ aiRequesting: true });
     try {

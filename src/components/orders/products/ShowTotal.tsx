@@ -10,7 +10,7 @@ export interface ShowTotalI {
   order: Order;
 }
 
-/* decidir si se muestran las retenciones de sujeto excluido y renta aunque esten a cero o no */
+/* decidir si se muestran las retenciones de sujeto excluido y renta aunque estén a cero o no */
 
 export function ShowTotal(props: ShowTotalI) {
   const { order } = props;

@@ -174,7 +174,7 @@ export function groupInvoiceProductsByCodAll(order: any) {
   return order;
 }
 
-export const SHIPPING_COD = 9999999998; // linea de envio de delivery en restaurante
+export const SHIPPING_COD = 9999999998; // línea de envío de delivery en restaurante
 
 export function orderHasShipping(order: any): boolean {
   return order?.invoiceproducts?.some((product: any) => product.cod == SHIPPING_COD) ?? false;
@@ -221,7 +221,7 @@ export function countSendPrint(invoice: any) {
 
 
 
-// agrupa los productos de restaurante por numero de cliente
+// agrupa los productos de restaurante por número de cliente
 export function filterInvoiceProductsByClientNumber(invoice: any, clientNumber: number) {
   // Filtrar los productos cuyo cliente coincida con el número pasado como parámetro
   if (!invoice?.invoiceproducts) return;

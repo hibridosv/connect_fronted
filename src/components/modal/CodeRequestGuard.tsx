@@ -35,7 +35,7 @@ export default function CodeRequestGuard({ permission, onAuthorized, children }:
       return;
     }
     if (loading) return;
-    // Un codigo extendido que el usuario ya valido sirve hasta que vence, sin volver a escribirlo
+    // Un código extendido que el usuario ya validó sirve hasta que vence, sin volver a escribirlo
     const request = await loadActiveRequest();
     if (request?.reusable && request.verified && new Date(request.expires_at).getTime() > Date.now()) {
       onAuthorized();

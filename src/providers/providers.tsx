@@ -86,7 +86,7 @@ export default function Providers({ children }: Props) {
   return (
     <SessionProvider>
       <SessionSyncer />
-      {/* Unico Toaster de la app: si una pagina monta otro, cada toast sale dos veces */}
+      {/* Único Toaster de la app: si una página monta otro, cada toast sale dos veces */}
       <ToasterMessage />
       <ThemeManager>{children}</ThemeManager>
     </SessionProvider>

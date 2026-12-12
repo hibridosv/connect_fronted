@@ -14,7 +14,7 @@ export default function Page() {
   } = useChatbotConversationsLogic();
 
   const records: ChatbotConversation[] = conversations?.data ?? [];
-  // sin control tomado pero con el bot callado: lo apago el switch global o el tope del mes
+  // sin control tomado pero con el bot callado: lo apagó el switch global o el tope del mes
   const globalOff = !!thread && !thread.conversation.bot_enabled && !thread.conversation.taken_over;
 
   if (disabled) {

@@ -155,7 +155,7 @@ const useAccountPayableStore = create<AccountPayableStoreStateI>((set) => ({
     try {
       const response = await deleteService(url); 
       useToastMessageStore.getState().setMessage(response);
-      // el modal queda abierto: la cuenta puede tener mas notas
+      // el modal queda abierto: la cuenta puede tener más notas
       useTempStorage.getState().setElement("paymentPayableAdd", response.data.data);
       set({ error: false });
       return true;

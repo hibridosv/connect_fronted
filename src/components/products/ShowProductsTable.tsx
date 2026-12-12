@@ -94,7 +94,7 @@ export function ShowProductsTable(props: ShowProductsTableProps) {
               <th scope="col" className="px-4 py-3 font-bold tracking-wider clickeable-table border-r border-bg-subtle" onClick={() => setSortBy(sortBySelected("description", sortBy))}>Producto</th>
               <th scope="col" className="px-4 py-3 font-bold tracking-wider text-right border-r border-bg-subtle">Precio</th>
               <th scope="col" className="px-4 py-3 font-bold tracking-wider clickeable-table border-r border-bg-subtle" onClick={() => setSortBy(sortBySelected("quantity", sortBy))}>Cant</th>
-              <th scope="col" className="px-4 py-3 font-bold tracking-wider clickeable-table border-r border-bg-subtle" onClick={() => setSortBy(sortBySelected("category_id", sortBy))}>Categoria</th>
+              <th scope="col" className="px-4 py-3 font-bold tracking-wider clickeable-table border-r border-bg-subtle" onClick={() => setSortBy(sortBySelected("category_id", sortBy))}>Categoría</th>
               { isLocation && 
               <th scope="col" className="px-4 py-3 font-bold tracking-wider clickeable-table border-r border-bg-subtle" onClick={() => setSortBy(sortBySelected("location_id", sortBy))}>Ubicación</th> }
               { isBrand && 

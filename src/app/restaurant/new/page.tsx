@@ -60,7 +60,7 @@ export default function Page() {
                 </div>
 
                 <div className="w-full md:w-1/3 px-3 mb-2">
-                  <label htmlFor="category_id" className="input-label clickeable-table" onClick={() => { openModal("restaurantCategory") }}>Categoria (Click para agregar)</label>
+                  <label htmlFor="category_id" className="input-label clickeable-table" onClick={() => { openModal("restaurantCategory") }}>Categoría (Click para agregar)</label>
                   {categories && categories.length > 0 ?
                   <select defaultValue={categories[0] ? categories[0].id : []} id="category_id" {...register("category_id")} className="input-select">
                     {categories?.map((value: any) => {

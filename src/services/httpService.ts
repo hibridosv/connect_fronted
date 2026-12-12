@@ -11,13 +11,13 @@ let unauthorizedCount = 0;
 let lastUnauthorizedToken: string | null = null;
 const MAX_UNAUTHORIZED = 3;
 
-// Una sola renovacion a la vez: Passport revoca el refresh token al usarlo, y si varias peticiones
-// renovaran con el mismo, todas menos la primera fallarian y sacarian al usuario
+// Una sola renovación a la vez: Passport revoca el refresh token al usarlo, y si varias peticiones
+// renovarán con el mismo, todas menos la primera fallarían y sacarían al usuario
 let renewing: Promise<string | null> | null = null;
 
 function renewSession(): Promise<string | null> {
   if (!renewing) {
-    // getSession() corre el callback jwt de NextAuth, que renueva el token si ya vencio
+    // getSession() corre el callback jwt de NextAuth, que renueva el token si ya venció
     renewing = getSession()
       .then((fresh) => {
         if (fresh?.accessToken && fresh?.url && !fresh.error) {
@@ -88,7 +88,7 @@ httpService.interceptors.response.use(
     if (error.response?.status === 401) {
       const failedToken = originalRequest.headers?.Authorization as string | undefined;
 
-      // El token vencio: se renueva y se repite la peticion una vez. El 401 lo da auth:api antes del controller, asi que repetir un POST es seguro
+      // El token vencio: se renueva y se repite la petición una vez. El 401 lo da auth:api antes del controller, así que repetir un POST es seguro
       if (!originalRequest._retry) {
         originalRequest._retry = true;
         const currentToken = sessionStore.getState().accessToken;

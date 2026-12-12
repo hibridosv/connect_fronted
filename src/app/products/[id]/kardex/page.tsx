@@ -43,7 +43,7 @@ export default function Page() {
       </div>
       <div className="md:col-span-3">
           <div className="flex justify-between">
-            <ViewTitle text="Busqueda" />
+            <ViewTitle text="Búsqueda" />
           </div>
           <div className="mt-2 p-2">
             <DateRange onSubmit={handleFormSubmit} loading={loading} />

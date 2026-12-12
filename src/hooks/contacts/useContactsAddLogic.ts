@@ -84,7 +84,7 @@ useEffect(() => {
     try {
         if (record) {
             await updateContact(`contacts/${record.id}`, data);
-            // si la actualizacion viene del modal de venta, se actualiza toda la venta
+            // si la actualización viene del modal de venta, se actualiza toda la venta
             if (useTempStorage.getState().getElement("editContact")) {
               await ordersProductsStore.getState().loadOrder(`orders/find?filterWhere[status]==${OrderStatus.IN_PROCESS}&filterWhere[opened_by_id]==${useConfigStore.getState().user?.id}&included=products,invoiceproducts,delivery,client,invoiceAssigned,employee,referred`, false);
             }

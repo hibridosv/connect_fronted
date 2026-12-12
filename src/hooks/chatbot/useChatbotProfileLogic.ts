@@ -4,7 +4,7 @@ import chatbotProfileStore from '@/stores/chatbot/chatbotProfileStore';
 import useConfigStore from '@/stores/configStore';
 import { useEffect } from 'react';
 
-/** Perfil del negocio con IA: se vuelve a pedir cuando connect avisa que la IA termino (evento settings) */
+/** Perfil del negocio con IA: se vuelve a pedir cuando connect avisa que la IA terminó (evento settings) */
 export function useChatbotProfileLogic() {
   const { tenant } = useConfigStore();
   const store = chatbotProfileStore();

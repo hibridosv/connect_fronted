@@ -5,12 +5,12 @@ import { ActiveStatus } from '@/services/enums';
 
 export function useProductsSearchModalLogic(currentPage: any, searchTerm: string) {
   const { loadProducts } = productSearchModalStore()
-  // ultima busqueda pedida; es un ref (no estado) para no volver a disparar el efecto
+  // última búsqueda pedida; es un ref (no estado) para no volver a disparar el efecto
   const lastQuery = useRef("");
 
   useEffect(() => {
         if (searchTerm == "") {
-          // al limpiar el buscador se puede volver a pedir la misma busqueda
+          // al limpiar el buscador se puede volver a pedir la misma búsqueda
           lastQuery.current = "";
           return;
         }

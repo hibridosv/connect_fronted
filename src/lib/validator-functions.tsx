@@ -32,7 +32,7 @@ const nameOfField: any = {
     town_doc : "Municipio",
     address : "Direción",
     address_doc : "Direción Contribuyente",
-    phone : "Telefono",
+    phone : "Teléfono",
     email : "Email",
   }
 

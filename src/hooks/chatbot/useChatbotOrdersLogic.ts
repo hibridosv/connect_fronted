@@ -24,7 +24,7 @@ export function useChatbotOrdersLogic(currentPage: string, searchTerm: string, s
 
   useEffect(() => {
     const query = `${status}|${searchTerm}`;
-    // busqueda o filtro nuevo: vuelve a la pagina 1
+    // búsqueda o filtro nuevo: vuelve a la página 1
     const page = query !== lastQuery.current ? '&page=1' : currentPage;
     lastQuery.current = query;
     refresh(page);
@@ -45,7 +45,7 @@ export function useChatbotOrdersLogic(currentPage: string, searchTerm: string, s
     clearOrder();
   };
 
-  // productos: se abre como orden en ventas; restaurante: queda en las ordenes de delivery y va a cocina
+  // productos: se abre como orden en ventas; restaurante: queda en las órdenes de delivery y va a cocina
   const charge = async (id: string) => {
     if (await chargeOrder(id)) {
       closeOrder();

@@ -9,7 +9,7 @@ import { IoMdLock, IoMdUnlock } from 'react-icons/io';
 export const setPriceName = (priceType: number): string => {
   if (priceType === TypeOfPrice.NORMAL) return "PRECIO NORMAL";
   if (priceType === TypeOfPrice.WHOLESALE) return "PRECIO MAYORISTA";
-  if (priceType === TypeOfPrice.PROMOTION) return "PRECIO PROMOCION";
+  if (priceType === TypeOfPrice.PROMOTION) return "PRECIO PROMOCIÓn";
   return "PRECIO NORMAL";
 }
 

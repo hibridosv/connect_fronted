@@ -54,7 +54,7 @@ export default function Page() {
     <div className="md:col-span-3">
         <ViewTitle text="Resumen" />
             <div className="p-4">
-              <ShowTotal quantity={countItemsWithStatus(data, "status", 1)} text="Creditos Pendientes" number={true} />
+              <ShowTotal quantity={countItemsWithStatus(data, "status", 1)} text="Créditos Pendientes" number={true} />
             </div>
             <div className="p-4">
               <ShowTotal quantity={getTotalOfItem(data, "balance")} text="Total Pendiente" number={false} />

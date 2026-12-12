@@ -47,7 +47,7 @@ const { loadProduct, product } = useProductStore();
 
   const onSubmit = async (formData: any) => {
     openLoading("productForm");
-      // el codigo, el stock y el tipo no se editan aqui; el costo solo en servicios
+      // el código, el stock y el tipo no se editan aquí; el costo solo en servicios
       const { cod, quantity, product_type, ...data } = formData;
       if (product?.product_type != ProductType.SERVICE) delete data.unit_cost;
       if (product?.product_type != ProductType.PRODUCT) data.minimum_stock = 1;

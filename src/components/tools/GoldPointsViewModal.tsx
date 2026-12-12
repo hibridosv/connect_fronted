@@ -105,7 +105,7 @@ export function GoldPointsViewModal({ isShow, onClose, record, onAction }: GoldP
 
             {commissionDetail?.data ? (
               <div className="mt-4 mx-4 bg-bg-content rounded-lg border border-bg-subtle overflow-hidden">
-                <div className="py-2 pl-4 border-b border-bg-subtle text-text-base">Ordenes afectadas: <span className="font-semibold">{record.quantity_commissions}</span></div>
+                <div className="py-2 pl-4 border-b border-bg-subtle text-text-base">Órdenes afectadas: <span className="font-semibold">{record.quantity_commissions}</span></div>
                 <div className="py-2 pl-4 border-b border-bg-subtle text-text-base">Total de Comisiones: <span className="font-semibold">{numberToMoney(record.commissions, system)}</span></div>
                 <div className="py-2 pl-4 border-b border-bg-subtle text-text-base">Total de Puntos de Oro: <span className="font-semibold">{numberToMoney(goldBase, system)}</span></div>
                 <div className="py-2 pl-4 border-b border-bg-subtle text-text-base">Total de Retenciones: <span className="font-semibold">{numberToMoney(retentions, system)}</span></div>

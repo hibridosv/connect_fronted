@@ -37,7 +37,7 @@ export default function Page() {
       </div>
 
       <div className="md:col-span-3">
-        <ViewTitle text="Categorias" />
+        <ViewTitle text="Categorías" />
         <div className="px-4 pt-2 pb-1">
           <Alert type="info" text="Selecciona una categoría para ordenar sus iconos." />
         </div>

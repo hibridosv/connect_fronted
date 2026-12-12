@@ -15,7 +15,7 @@ export interface HistoryByProductTableI {
 export function HistoryByProductTable(props: HistoryByProductTableI) {
   const { records, isLoading } = props;
   const { system, tenant } = useConfigStore();
-  // en restaurante los platillos no usan codigo ni lote
+  // en restaurante los platillos no usan código ni lote
   const showCodAndLot = !isRestaurant(tenant?.system);
 
   if(isLoading) return <SkeletonTable rows={5} columns={8} />
@@ -76,7 +76,7 @@ export function HistoryByProductTable(props: HistoryByProductTableI) {
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Cajero </th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Factura </th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Cliente</th>
-              { showCodAndLot && <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Codigo</th>}
+              { showCodAndLot && <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Código</th>}
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Producto</th>
               { showCodAndLot && <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Lote</th>}
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Cantidad</th>

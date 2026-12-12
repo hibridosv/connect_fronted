@@ -174,7 +174,7 @@ export function ManageCategories() {
     <div className="mx-4">
       <div className="bg-bg-content rounded-lg border border-bg-subtle overflow-hidden">
         <div className="px-4 py-2 bg-bg-subtle/60 border-b border-bg-subtle">
-          <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Categorias Agregadas</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Categorías Agregadas</span>
         </div>
         <ul className="divide-y divide-bg-subtle">
           {listItems}

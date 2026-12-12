@@ -58,7 +58,7 @@ export function RemittancesTable() {
           <thead className="text-xs text-text-base uppercase bg-bg-subtle/60">
             <tr className="border-b-2 border-bg-subtle">
               <th scope="col" className="px-4 py-3 font-bold tracking-wider border-r border-bg-subtle text-center">Hora</th>
-              <th scope="col" className="px-4 py-3 font-bold tracking-wider border-r border-bg-subtle text-center">Descripcion</th>
+              <th scope="col" className="px-4 py-3 font-bold tracking-wider border-r border-bg-subtle text-center">Descripción</th>
               <th scope="col" className="px-4 py-3 font-bold tracking-wider border-r border-bg-subtle text-center">Cant</th>
               <th scope="col" className="px-4 py-3 font-bold tracking-wider border-r border-bg-subtle text-center">Cuenta</th>
               <th scope="col" className="px-4 py-3 font-bold tracking-wider text-center">Del</th>

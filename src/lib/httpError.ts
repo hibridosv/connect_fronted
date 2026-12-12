@@ -7,7 +7,7 @@ export const isEmptyResponse = (response: any): boolean => response?.data?.type 
 /**
  * Para los loaders que dispara el usuario (rango de fechas, filtros): con type 'empty' muestra el
  * mensaje como aviso neutro y devuelve true, para que el hook no agregue enlaces de descarga.
- * Las recargas automaticas no lo llaman.
+ * Las recargas automáticas no lo llaman.
  */
 export function notifyEmpty(response: any): boolean {
   if (!isEmptyResponse(response)) return false;

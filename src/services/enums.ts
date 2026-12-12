@@ -18,7 +18,7 @@ export enum PaymentTypeNames {
   CARD = "Tarjeta",
   TRANSFER = "Transferencia",
   CHECK = "Cheque",
-  CREDIT = "Credito",
+  CREDIT = "Crédito",
   BTC = "BTC",
   MIXED = "Mixto",
   OTHER = "Otro",
@@ -36,7 +36,7 @@ export enum DocumentTypesNames {
   NONE = "Ninguno",
   TICKET = 'Ticket',
   INVOICE = "Factura",
-  FISCAL_CREDIT = "Credito Fiscal",
+  FISCAL_CREDIT = "Crédito Fiscal",
 }
 
 

@@ -24,7 +24,7 @@ export function RestaurantOrdersTable({ records, isLoading }: RestaurantOrdersTa
   const { setElement } = useTempStorage();
 
   if (isLoading) return <SkeletonTable rows={6} columns={8} />;
-  if (!records?.data || records.data.length === 0) return <NothingHere text="No se encontraron ordenes" />;
+  if (!records?.data || records.data.length === 0) return <NothingHere text="No se encontraron órdenes" />;
 
   const handleShowDetails = (record: any) => {
     setElement('restaurantOrderDetail', record);

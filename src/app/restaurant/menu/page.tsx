@@ -44,7 +44,7 @@ export default function Page() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-10 pb-4 md:pb-10">
     <div className="md:col-span-7 md:border-r md:border-primary">
-        <ViewTitle text="Menu de restaurante" />
+        <ViewTitle text="Menú de restaurante" />
         <RestaurantMenuTable />
         <Pagination records={products} handlePageNumber={handlePageNumber} />
     </div>
@@ -58,7 +58,7 @@ export default function Page() {
         </div>
         <ManageOptions />
         <div  className="mx-4 flex items-center justify-between">
-          <ViewTitle text="Categorias" />
+          <ViewTitle text="Categorías" />
           <BiPlusCircle size={28} className="clickeable" onClick={() => { openModal("restaurantCategory") }} />
         </div>
         <ManageCategories />

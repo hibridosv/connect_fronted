@@ -57,7 +57,7 @@ export function SalesMessages() {
             </div>
         
         { (payMethod == PaymentType.MIXED && isRestaurant(tenant?.system)) && 
-          <Alert type="danger" text="Ingrese el monto en efectivo el resto se cobrara con tarjeta" isDismissible={false} className='my-1' />
+          <Alert type="danger" text="Ingrese el monto en efectivo el resto se cobrará con tarjeta" isDismissible={false} className='my-1' />
         }
 
         { hasLargeTaxpayerRetention(order) &&

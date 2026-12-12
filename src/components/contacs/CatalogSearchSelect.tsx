@@ -16,7 +16,7 @@ const MAX_RESULTS = 50;
 const DIACRITICS = new RegExp(`[${String.fromCharCode(0x300)}-${String.fromCharCode(0x36f)}]`, "g"); // marcas de acento tras normalize("NFD")
 const normalize = (text: string) => text.normalize("NFD").replace(DIACRITICS, "").toLowerCase();
 
-// Select con busqueda por codigo o nombre, para catalogos del MH tipo {code, name} (CAT-027, CAT-028)
+// Select con búsqueda por código o nombre, para catálogos del MH tipo {code, name} (CAT-027, CAT-028)
 export function CatalogSearchSelect(props: CatalogSearchSelectProps) {
   const { id, placeholder, entries, value, onChange } = props;
   const [search, setSearch] = useState("");

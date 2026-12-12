@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 
-// Root marco al usuario con must_change_password: no se puede cerrar hasta que cambie su contraseña.
+// Root marcó al usuario con must_change_password: no se puede cerrar hasta que cambie su contraseña.
 // Solo es aviso de pulse; connect no bloquea la API.
 export function ForcePasswordChangeModal() {
   const { user, reloadConfig } = useConfigStore();

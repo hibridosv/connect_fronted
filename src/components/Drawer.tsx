@@ -50,7 +50,7 @@ const DRAWER_KEYFRAMES = `
   }
 `;
 
-// la entrada sin feature siempre se muestra; con feature, solo si esa configuracion principal esta activa
+// la entrada sin feature siempre se muestra; con feature, solo si esa configuración principal esta activa
 const featureEnabled = (activeConfig: string[] | null, feature?: string) =>
   !feature || (Array.isArray(activeConfig) && activeConfig.includes(feature));
 
@@ -200,7 +200,7 @@ const Drawer: FC<DrawerProps> = ({ isOpen, onClose }) => {
             </button>
           </div>
 
-          {/* Menu */}
+          {/* Menú */}
           <div className="relative flex-grow overflow-y-auto custom-scrollbar">
             <ul className="px-2.5 py-3 space-y-1.5">
               {menuItems

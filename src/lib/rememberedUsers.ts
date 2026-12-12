@@ -1,6 +1,6 @@
-// Cuentas recordadas en este navegador para el inicio de sesion rapido.
-// Solo se guarda el usuario y los datos para mostrarlo; la contrasena nunca.
-// No esta en clearTenantStorage: debe sobrevivir al cerrar sesion.
+// Cuentas recordadas en este navegador para el inicio de sesión rápido.
+// Solo se guarda el usuario y los datos para mostrarlo; la contraseña nunca.
+// No esta en clearTenantStorage: debe sobrevivir al cerrar sesión.
 const STORAGE_KEY = 'remembered-users';
 const MAX_USERS = 5;
 
@@ -29,7 +29,7 @@ function saveRememberedUsers(list: RememberedUser[]) {
 
 const sameUser = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
-// Lo pone de primero; conserva el nombre y el negocio que ya tenia
+// Lo pone de primero; conserva el nombre y el negocio que ya tenía
 export function rememberUser(username: string) {
   const list = getRememberedUsers();
   const previous = list.find((u) => sameUser(u.username, username));

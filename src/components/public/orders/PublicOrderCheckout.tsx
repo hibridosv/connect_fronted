@@ -12,7 +12,7 @@ export interface PublicOrderCheckoutI {
   customerName: string | null;
   customerAddress: string | null;
   customerReference: string | null;
-  images: Record<string, string | null>; // foto de cada platillo del menu, por id (el carrito guardado puede no traerla)
+  images: Record<string, string | null>; // foto de cada platillo del menú, por id (el carrito guardado puede no traerla)
   money: any;
   sending: boolean;
   error: string;
@@ -24,7 +24,7 @@ export interface PublicOrderCheckoutI {
 
 export function PublicOrderCheckout(props: PublicOrderCheckoutI) {
   const { cart, itemsTotal, shippingAmount, customerName, customerAddress, customerReference, images, money, sending, error, acceptingOrders, onBack, onChangeQuantity, onConfirm } = props;
-  // a domicilio por defecto, con la ultima direccion que dio el cliente
+  // a domicilio por defecto, con la última dirección que dio el cliente
   const [form, setForm] = useState<CheckoutData>({
     customer_name: customerName ?? '', delivery_type: 2, address: customerAddress ?? '', reference: customerReference ?? '', latitude: null, longitude: null,
     payment_method: 1, cash_amount: '', notes: '',

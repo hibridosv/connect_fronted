@@ -67,14 +67,14 @@ export function AddPayableModal({ onClose, isShow }: AddPayableModal) {
                         <option value="0">Ninguno</option>
                         <option value="1">Ticket</option>
                         <option value="2">Factura</option>
-                        <option value="3">Credito Fiscal</option>
+                        <option value="3">Crédito Fiscal</option>
                     </select>
                 </div>
 
 
 
                 <div className="w-full md:w-1/2 px-3 mb-2">
-                    <label htmlFor="invoice_number" className="input-label">Numero de Documento</label>
+                    <label htmlFor="invoice_number" className="input-label">Número de Documento</label>
                     <input type="number" id="invoice_number" {...register("invoice_number", {disabled: watch("invoice") == 0})}
                           className={` ${watch("invoice") == 0 && "!bg-danger/20"} input`}
                           step="any"

@@ -35,7 +35,7 @@ export function RestaurantMenu() {
       <div className="w-full px-2 py-3">
           <div className="flex flex-wrap justify-center gap-3">
             {loading ? <RestaurantMenuSkeleton imageQuantity={35} /> : listItems }
-            {((!images || images.length == 0) && !loading) && <NothingHere text="No se encontraron productos en el menu" /> }
+            {((!images || images.length == 0) && !loading) && <NothingHere text="No se encontraron productos en el menú" /> }
           </div>
      </div>
 );

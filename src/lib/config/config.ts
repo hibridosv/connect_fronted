@@ -1,5 +1,5 @@
 /**
- * Extrae de config las carateristicas activadas
+ * Extrae de config las características activadas
  * @param configurations 
  * @returns 
  */

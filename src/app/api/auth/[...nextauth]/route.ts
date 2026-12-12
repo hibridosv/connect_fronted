@@ -48,7 +48,7 @@ const handler = NextAuth({
         change: { label: "Change URL", type: "text" },
       },
       async authorize(credentials) {
-        // La URL nunca sale de lo que manda el cliente: aqui viajan el client_id y el client_secret
+        // La URL nunca sale de lo que manda el cliente: aquí viajan el client_id y el client_secret
         const res = await fetch(`${process.env.NEXT_PUBLIC_URL_API}oauth2`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -82,7 +82,7 @@ const handler = NextAuth({
   callbacks: {
     async jwt({ token, user, session, trigger }: any) {
       if (trigger === "update" && session?.tenantStatus !== undefined) {
-        // El cliente solo puede descartar un aviso; la suspension no se quita desde el navegador
+        // El cliente solo puede descartar un aviso; la suspensión no se quita desde el navegador
         if (session.tenantStatus === 'Active' && DISMISSIBLE_STATUSES.includes(token.tenantStatus)) {
           token.tenantStatus = 'Active';
         }

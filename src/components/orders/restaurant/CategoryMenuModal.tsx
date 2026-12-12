@@ -57,7 +57,7 @@ export function CategoryMenuModal(props: CategoryMenuModalI) {
     <Modal show={isShow} onClose={onClose} size={getModalSize(imagesFiltered)} headerTitle={category?.category?.name} >
       <Modal.Body>
         <div className="flex flex-wrap justify-center gap-3">
-          { imagesFiltered && imagesFiltered.length == 0 ? <NothingHere text="No existen productos en esta categoria" width="120" height="120" /> : listItems }
+          { imagesFiltered && imagesFiltered.length == 0 ? <NothingHere text="No existen productos en esta categoría" width="120" height="120" /> : listItems }
         </div>
       </Modal.Body>
       <Modal.Footer>

@@ -128,7 +128,7 @@ export function formatNumberPhone(num: any) {
 }
 
 
-/// suma una item de un arreglo con aulgun estado
+/// suma una item de un arreglo con algún estado
 export const getTotalOfItemWithStatus = (datos: any, item: string = 'total', filter: string =  "status", status: any =  1): any => {
   if (!datos || !Array.isArray(datos)) return 0;
   let totalSuma = 0;
@@ -170,7 +170,7 @@ export const countItemsWithStatus = (datos: any, filter: string =  "status", sta
 }
 
 
-// obtiene el ultimo elemento de un arreglo
+// obtiene el último elemento de un arreglo
 export const getLastElement = (items: any, row = "status", status = 1)=> {
   if(!items || !Array.isArray(items)) return null;
   const elementsWithStatus1 = items.filter((element:any) => element[row] === status);

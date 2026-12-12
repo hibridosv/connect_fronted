@@ -23,7 +23,7 @@ export function CreateCreditNoteModal(props: CreateCreditNoteModalI) {
     const { onClose, isShow, record } = props;
   
   const [isSending, setIsSending] = useState(false);
-  // motivo del ultimo intento fallido: queda visible en el modal (el toast desaparece a los pocos segundos)
+  // motivo del último intento fallido: queda visible en el modal (el toast desaparece a los pocos segundos)
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isProductReturn, setIsProductReturn] = useState(true);
   const [formProducts, setFormProducts] = useState<any[]>([]);
@@ -73,7 +73,7 @@ export function CreateCreditNoteModal(props: CreateCreditNoteModalI) {
   }, [record?.products, setValue, isShow]);
 
   // unit_price es el precio sin descuento y discount el descuento de toda la linea:
-  // se descuenta la parte proporcional a la cantidad de la nota de credito
+  // se descuenta la parte proporcional a la cantidad de la nota de crédito
   const lineTotal = (p: any) => {
     const quantity = Number(getValues(`product-${p.id}`)) || 0;
     const price = Number(getValues(`price-${p.id}`)) || 0;

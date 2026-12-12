@@ -40,7 +40,7 @@ const MARK_ORDER: [string, string][] = [
 export interface ContactAddSVPropd {
   isShow: boolean;
   record: Contact;
-  highlight?: Record<string, string>; // campos a marcar con su indicacion (solo la pagina de editar contacto)
+  highlight?: Record<string, string>; // campos a marcar con su indicación (solo la página de editar contacto)
 }
 
 export function ContactAddSV(props: ContactAddSVPropd) {
@@ -61,7 +61,7 @@ export function ContactAddSV(props: ContactAddSVPropd) {
   const { saving } = useContactStore();
   const { users, loading: loadingUsers} = useUserStore();
 
-  // datos de exportacion (CAT-027/028/033): colapsados salvo que el contacto ya tenga alguno cargado
+  // datos de exportación (CAT-027/028/033): colapsados salvo que el contacto ya tenga alguno cargado
   const [showExportFields, setShowExportFields] = useState(false);
   useEffect(() => {
     if (record && (record.recinto_fiscal || record.tipo_regimen || record.regimen)) {
@@ -122,7 +122,7 @@ export function ContactAddSV(props: ContactAddSVPropd) {
               </div> 
             }
             <div className="w-full md:w-1/2 px-3 mb-2">
-                <label htmlFor="id_number" className="input-label">Numero de documento</label>
+                <label htmlFor="id_number" className="input-label">Número de documento</label>
                 <input type="text" id="id_number" {...register("id_number")} 
                  onBlur={(e) => setValue('document', e.target.value)} placeholder="0207-210690-102-9" pattern={regex} className={`input${markClass(highlight?.id_number)}`} />
                 <FieldHint hint={highlight?.id_number} />
@@ -182,7 +182,7 @@ export function ContactAddSV(props: ContactAddSVPropd) {
                         <EconomicActivitySelect activities={activities ?? []} value={watch("activity_code")}
                           onChange={(activity) => {
                             setValue("activity_code", activity ? activity.code : null);
-                            if (activity) setValue("roar", activity.activity); // el giro toma la descripcion del CAT-019
+                            if (activity) setValue("roar", activity.activity); // el giro toma la descripción del CAT-019
                           }} />
                         </div>
                         <FieldHint hint={highlight?.activity_code} />
@@ -281,7 +281,7 @@ export function ContactAddSV(props: ContactAddSVPropd) {
                   { watch("is_client") == 1 &&
                     <div className="w-full md:w-1/2 px-3 mb-2 flex justify-between">
                       <div><input className="accent-primary rounded-full" type="checkbox" {...register("is_credit_block", {})} /> 
-                      <span className="ml-2 font-medium">Bloquear Credito al cliente</span></div>
+                      <span className="ml-2 font-medium">Bloquear Crédito al cliente</span></div>
                     </div>
                   }
 
@@ -294,7 +294,7 @@ export function ContactAddSV(props: ContactAddSVPropd) {
 
                   { isCountryActive && countries &&
                     <div className="w-full md:w-full px-3 mb-2">
-                      <label htmlFor="country" className="input-label"> Seleccione un pais </label>
+                      <label htmlFor="country" className="input-label"> Seleccione un país </label>
                       <select defaultValue={"SV"} id="country" {...register("country")} className="input-select">
                         {countries?.map((value: any) => {
                             return (<option key={value.code} value={value.code}> {value.country}</option>)

@@ -67,7 +67,7 @@ export default function Page() {
               <input type="hidden" {...register("product_type")} />
 
               <div className="w-full px-3 mb-2">
-                <label htmlFor="cod" className="input-label">Codigo</label>
+                <label htmlFor="cod" className="input-label">Código</label>
                 <input type="text" readOnly id="cod" {...register("cod", { required: true })} className="input-disabled" />
               </div>
 
@@ -82,7 +82,7 @@ export default function Page() {
               </div>
 
               <div className="w-full md:w-1/2 px-3 mb-2">
-                <label htmlFor="minimum_stock" className="input-label">Minimo de Stock</label>
+                <label htmlFor="minimum_stock" className="input-label">Mínimo de Stock</label>
                 <input type="number" step="any" id="minimum_stock" {...register("minimum_stock", { required: true, min: 0 })} className="input" />
               </div> </>)}
 
@@ -102,7 +102,7 @@ export default function Page() {
               </div>
               { product && product.product_type == ProductType.PRODUCT && (<>
               <div className="w-full md:w-1/3 px-3 mb-2">
-                <label htmlFor="category_id" className="input-label clickeable-table" onClick={() => openModal('productCategories')}>Categoria (Click para agregar)</label>
+                <label htmlFor="category_id" className="input-label clickeable-table" onClick={() => openModal('productCategories')}>Categoría (Click para agregar)</label>
                 <select id="category_id" {...register("category_id")} className="input-select">
                   {subCategories && subCategories.map((value: any) => {
                     return (

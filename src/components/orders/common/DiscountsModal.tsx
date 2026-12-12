@@ -44,12 +44,12 @@ export function DiscountsModal(props: DiscountsModalI) {
 
  const onSubmit = async(data: any) => {
   if (!data.quantity || !order || !discountType || !typeOfDiscount) return;
-  // descuento por porductos no lleva el id por url por que puede ser po codigo (un rango) // orders/product/discount
-  // descuentos por orden si lleva el id por parametros // orders/{id}/discount
+  // descuento por productos no lleva el id por url por que puede ser po código (un rango) // orders/product/discount
+  // descuentos por orden si lleva el id por parámetros // orders/{id}/discount
   // definido por discountType 
     let values = {
         product_id: product ? product.id : null,
-        order: order.id, // deben ir por parametros
+        order: order.id, // deben ir por parámetros
         typeOfDiscount: typeOfDiscount,
         quantityDiscount: data.quantity,
         product_cod: product ? product.cod : null,
@@ -62,7 +62,7 @@ export function DiscountsModal(props: DiscountsModalI) {
         clearElement('typeOfDiscount');
         onClose();
       } else {
-        setError({ message: `Existe un error, No se efectuo correctamente el descuento. Vuelva a intentarlo.`})
+        setError({ message: `Existe un error, No se efectuó correctamente el descuento. Vuelva a intentarlo.`})
      }
  }
 

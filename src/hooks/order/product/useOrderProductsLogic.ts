@@ -11,14 +11,14 @@ import { OrderStatus } from '@/services/enums';
 
 /**
  * Carga la lógica para la gestión de productos en una orden.
- * Obtiene el tipo de busqueda en el formulario de busqueda de productos. con @typeOfSearch 0 = por código, 1 = por descripción.
+ * Obtiene el tipo de búsqueda en el formulario de búsqueda de productos. con @typeOfSearch 0 = por código, 1 = por descripción.
  * @param initialLoad 
  */
 
 export function useOrderProductsLogic(initialLoad: boolean = false) {
   const { activeConfig, user, tenant, configurations } = useConfigStore();
   const { getElement, setElement } = useTempStorage();
-  const typeOfSearch = getElement('typeOfSearch'); // tipo de busqueda
+  const typeOfSearch = getElement('typeOfSearch'); // tipo de búsqueda
   const { loadOrder, loadOrders, setOrders } = ordersProductsStore();
   const { order } = ordersStore();
   const { openModal } = useModalStore();
@@ -59,7 +59,7 @@ export function useOrderProductsLogic(initialLoad: boolean = false) {
   }, [initialLoad, user, loadOrder, loadOrders]);
 
 
-/** Cargar Ordenes al realizar un evento de Pusher solo para los usuarios que no envia en evento */
+/** Cargar Órdenes al realizar un evento de Pusher solo para los usuarios que no envia en evento */
   useEffect(() => {
     if (!pusherEventData) return;
     if (user && user.id == pusherEventData?.userId) return;
@@ -67,7 +67,7 @@ export function useOrderProductsLogic(initialLoad: boolean = false) {
    }, [loadOrders, pusherEventData, pusherRandom, user]);
 
 
-   // verificar si exite algun producto con venta especial sin terminar el preoceso
+   // verificar si existe algun producto con venta especial sin terminar el proceso
    useEffect(() => {
       if (initialLoad && order) {
          if (order && order?.invoiceproducts && groupInvoiceProductsByCodSpecial(order).length > 0) {

@@ -31,7 +31,7 @@ export default function Page() {
     </div>
     <div className="md:col-span-6">
         <div className="flex justify-between items-center">
-          <ViewTitle text="Ultimos movimientos" />
+          <ViewTitle text="Últimos movimientos" />
           <div className="flex rounded-lg border border-bg-subtle overflow-hidden bg-bg-content shrink-0 mr-4">
             <button
               onClick={() => setShowAll(false)}

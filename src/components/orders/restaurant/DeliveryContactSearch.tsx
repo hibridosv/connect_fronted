@@ -8,7 +8,7 @@ import { OrderType, DeliveryType } from '@/services/enums';
 
 export function deliveryTypeRestaurant(type: number) {
     switch (type) {
-      case DeliveryType.DINE_IN: return "Comer Aqui";
+      case DeliveryType.DINE_IN: return "Comer Aquí";
       case DeliveryType.TAKEOUT: return "Para Llevar";
       case DeliveryType.RESTAURANT_DELIVERY: return "Delivery";
     }

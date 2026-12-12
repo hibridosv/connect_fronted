@@ -11,7 +11,7 @@ import { usePublicOrderMenuLogic } from "@/hooks/public/orders/usePublicOrderMen
 import { useParams } from "next/navigation";
 
 /**
- * Pantalla publica (sin sesion) donde el cliente del restaurante arma su pedido con el enlace que le mando el bot.
+ * Pantalla pública (sin sesión) donde el cliente del restaurante arma su pedido con el enlace que le mandó el bot.
  */
 export default function Page() {
   const params = useParams();

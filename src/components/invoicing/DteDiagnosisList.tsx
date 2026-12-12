@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
 import { FiClock, FiTool } from "react-icons/fi";
 
 /**
- * Diagnostico de un DTE rechazado (docs/pending/plan-diagnostico-dte.md de connect): causa, que hacer y un
- * enlace al registro a corregir. El diagnostico lo guarda billing (documents.diagnosis); connect agrega el
+ * Diagnóstico de un DTE rechazado (docs/pending/plan-diagnostico-dte.md de connect): causa, que hacer y un
+ * enlace al registro a corregir. El diagnóstico lo guarda billing (documents.diagnosis); connect agrega el
  * registro a corregir (target_id) en GET electronic/documents/{id}/diagnosis.
  */
 
@@ -25,7 +25,7 @@ export interface DteDiagnosisItem {
 /** el sistema lo resuelve solo (problema de Hacienda): aviso informativo, sin Reenviar */
 export const isAutomatic = (item: DteDiagnosisItem) => item.resend === 'auto';
 
-/** diagnosticos con causa conocida (sin los "unknown") */
+/** diagnósticos con causa conocida (sin los "unknown") */
 export function knownDiagnosis(diagnosis: any): DteDiagnosisItem[] {
   const list = typeof diagnosis === 'string' ? safeParse(diagnosis) : diagnosis;
   return Array.isArray(list) ? list.filter((item: any) => item?.code && item.code !== 'unknown') : [];
@@ -35,8 +35,8 @@ function safeParse(value: string) {
   try { return JSON.parse(value); } catch { return null; }
 }
 
-// campos del formulario de contacto (ContactAddSV) que corresponden a cada diagnostico, cada uno con su propia
-// indicacion (se muestra debajo del campo marcado en contacts/[id]/edit?dte=)
+// campos del formulario de contacto (ContactAddSV) que corresponden a cada diagnóstico, cada uno con su propia
+// indicación (se muestra debajo del campo marcado en contacts/[id]/edit?dte=)
 const CONTACT_FIELDS: Record<string, Record<string, string>> = {
   receptor_nit_formato: {
     document: 'Debe tener 14 dígitos, o 9 si es un DUI homologado.',
@@ -70,7 +70,7 @@ const CONTACT_FIELDS: Record<string, Record<string, string>> = {
   },
 };
 
-/** { campo: indicacion } de los campos del contacto que hay que corregir; si dos diagnosticos marcan el mismo campo, se juntan */
+/** { campo: indicación } de los campos del contacto que hay que corregir; si dos diagnósticos marcan el mismo campo, se juntan */
 export function contactFieldHints(items: DteDiagnosisItem[]): Record<string, string> {
   const hints: Record<string, string> = {};
   items.forEach((item) => {
@@ -81,7 +81,7 @@ export function contactFieldHints(items: DteDiagnosisItem[]): Record<string, str
   return hints;
 }
 
-// pantalla para corregir cada tipo de registro y el permiso del menu que la abre
+// pantalla para corregir cada tipo de registro y el permiso del menú que la abre
 // el contacto se edita en contacts/[id]/edit, que con ?dte= muestra la causa y el boton para volver a reenviar
 const TARGETS: Record<string, { label: string; permission: string; href: (id?: string | null, documentId?: string) => string | null }> = {
   contact: { label: 'Editar contacto', permission: 'directory', href: (id, documentId) => id ? `/contacts/${id}/edit${documentId ? `?dte=${documentId}` : ''}` : '/contacts/search' },

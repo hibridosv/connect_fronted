@@ -151,7 +151,7 @@ export function ProductDetailsModal(props: ProductDetailsModalProps) {
               <DetailRow label="Costo Unitario" value={numberToMoney(record.unit_cost, system)} icon={<MdOutlineAttachMoney />} isHiden={role ? excludedRoles.includes(role) : false} />
               <DetailRow label="Impuestos" value={`${record.taxes}%`} icon={<FaTag />} />
               {record.information && <DetailRow label="Información" value={record.information} icon={<MdOutlineInfo />} />} 
-              {record.tags && <DetailRow label="Stock Minimo" value={record.minimum_stock} icon={<MdProductionQuantityLimits />} />} 
+              {record.tags && <DetailRow label="Stock Mínimo" value={record.minimum_stock} icon={<MdProductionQuantityLimits />} />} 
               {record.default_discount !== null && <DetailRow label="Desc. por Defecto" value={`${record.default_discount}%`} icon={<MdOutlineAttachMoney />} />} 
               {record.default_commission !== null && <DetailRow label="Comisión por Defecto" value={`${record.default_commission}%`} icon={<MdOutlineAttachMoney />} />} 
             </div>

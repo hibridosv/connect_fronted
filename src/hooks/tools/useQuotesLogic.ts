@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react';
 
 export function useQuotesLogic(currentPage?: any, searchTerm?: any, initialLoad: boolean = false) {
   const { loadQuotes, deleteQuote, error } = quotesStore()
-  // ultima busqueda pedida; es un ref (no estado) para no volver a disparar el efecto
+  // última búsqueda pedida; es un ref (no estado) para no volver a disparar el efecto
   const lastQuery = useRef<string | null>(null);
   const router = useRouter();
   const { openLoading, closeLoading, loading: sending } = useStateStore()
@@ -21,7 +21,7 @@ export function useQuotesLogic(currentPage?: any, searchTerm?: any, initialLoad:
   useEffect(() => {
     if (initialLoad) {
         const query = String(searchTerm);
-        // busqueda nueva: vuelve a la pagina 1
+        // búsqueda nueva: vuelve a la página 1
         const page = query !== lastQuery.current ? "&page=1" : currentPage;
         lastQuery.current = query;
         loadQuotes(`tools/quotes?sort=-created_at&included=products,client&perPage=10${page}${searchTerm}`)

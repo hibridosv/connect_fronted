@@ -3,5 +3,5 @@ import { HelpContent } from './types';
 
 export * from './types';
 
-// toda la ayuda sale de help.json, en el mismo orden que el menu lateral
+// toda la ayuda sale de help.json, en el mismo orden que el menú lateral
 export const SECTIONS = (content as HelpContent).sections;

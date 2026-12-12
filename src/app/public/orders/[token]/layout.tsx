@@ -7,7 +7,7 @@ const fallback: Metadata = {
 
 /**
  * Vista previa del enlace (Open Graph) cuando el bot lo manda como texto: nombre y logo del negocio. Solo lee
- * los datos publicos del enlace; si vencio o no responde a tiempo queda la vista previa generica.
+ * los datos públicos del enlace; si venció o no responde a tiempo queda la vista previa genérica.
  */
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
   try {

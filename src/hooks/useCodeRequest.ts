@@ -8,9 +8,9 @@ const errorMessage = (error: any, fallback: string): string =>
   error?.response?.data?.message || fallback;
 
 /**
- * Codigos de un solo uso validados en el backend para acciones code-request-*.
- * Quien tiene el permiso no necesita codigo; el resto lo solicita al administrador.
- * Si el administrador extiende el codigo, no se consume y sirve hasta que vence.
+ * Códigos de un solo uso validados en el backend para acciones code-request-*.
+ * Quien tiene el permiso no necesita código; el resto lo solicita al administrador.
+ * Si el administrador extiende el código, no se consume y sirve hasta que vence.
  */
 export function useCodeRequest(permission: string) {
   const { permission: permissionsActive } = useConfigStore();
@@ -22,7 +22,7 @@ export function useCodeRequest(permission: string) {
     return !!permissionsActive && !permissionExists(permissionsActive, permission);
   }, [permissionsActive, permission]);
 
-  // Consulta si el usuario ya tiene un codigo solicitado para esta accion
+  // Consulta si el usuario ya tiene un código solicitado para esta acción
   const loadActiveRequest = async (): Promise<CodeRequest | null> => {
     setLoading(true);
     try {

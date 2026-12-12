@@ -13,7 +13,7 @@ export interface ClientsSearchI {
   placeholder?: string;
   pagination?: number;
   tempSelectedName?: string;
-  onSelect?: (item: any) => void; // funcion que se ejecuta al seleccionar contacto
+  onSelect?: (item: any) => void; // función que se ejecuta al seleccionar contacto
 }
 
 
