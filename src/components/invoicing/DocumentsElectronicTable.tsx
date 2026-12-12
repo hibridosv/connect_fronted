@@ -7,7 +7,6 @@ import useConfigStore from "@/stores/configStore";
 import useModalStore from "@/stores/modalStorage";
 import useStateStore from "@/stores/stateStorage";
 import useTempStorage from "@/stores/useTempStorage";
-import { DateTime } from "luxon";
 import { FaEdit } from "react-icons/fa";
 import { Dropdown } from "../dropDown/Dropdown";
 import { DropdownItem } from "../dropDown/DropdownItem";
@@ -44,8 +43,8 @@ export function DocumentsElectronicTable(props: DocumentsElectronicTableI) {
     const isDocumentVisible = visibleTypes.includes(record?.tipo_dte ?? "");
     const isRejected = record?.status == 3 ? true : false;
     const isDownloader =  (record?.status == 4 || record?.status == 5) ? true : false;
-    const createdAt = record?.created_at ? DateTime.fromISO(record.created_at) : null;
-    const isWithinTwoMonths = createdAt ? createdAt >= DateTime.now().minus({ months: 2 }) : false;
+    // billing marca como definitivo (is_final_rejected) el rechazo de mas de un mes: sigue en status 3 pero ya no se reenvia
+    const isFinalRejected = record?.is_final_rejected == 1;
     // causa del rechazo (diagnostico de billing) o, si no hay, el mensaje del MH
     const statusTitle = (isRejected && knownDiagnosis(record?.diagnosis)[0]?.cause) || record?.descripcion_msg;
 
@@ -86,7 +85,7 @@ export function DocumentsElectronicTable(props: DocumentsElectronicTableI) {
             <DropdownItem disabled={!isDownloader} target="_blank" href={`${API_URL}documents/download/pdf/${record?.codigo_generacion}/${record?.client_id}`}>Descargar PDF</DropdownItem>
             <DropdownItem disabled={!isDownloader} target="_blank" href={`${API_URL}documents/download/json/${record?.codigo_generacion}/${record?.client_id}`}>Descargas JSON</DropdownItem>
             <DropdownItem disabled={!isDownloader} onClick={() => { setElement('documentSelected', record); openModal('documentEmail')  }}>Reenviar Email</DropdownItem>
-            <DropdownItem disabled={!isRejected || !isWithinTwoMonths} onClick={() => { resendDocument(record?.codigo_generacion) }}>Reenviar Documento al MH</DropdownItem>
+            <DropdownItem disabled={!isRejected || isFinalRejected} onClick={() => { resendDocument(record?.codigo_generacion) }}>Reenviar Documento al MH</DropdownItem>
           </Dropdown> }
       </td>
     </tr>
