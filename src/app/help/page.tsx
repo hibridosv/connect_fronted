@@ -22,7 +22,7 @@ import {
 import { HelpIcon } from './icons';
 import { HelpGuide, HelpSection, HelpSubsection, HelpSystem, SECTIONS } from './sections';
 
-/** Texto de una subseccion donde se busca */
+/** Texto de una subsección donde se busca */
 const subsectionText = (sub: HelpSubsection) => [
   sub.title,
   sub.description,
@@ -196,7 +196,7 @@ export default function HelpPage() {
       if (system === 'products') return systemIsProducts;
       return true;
     };
-    // y las funciones activadas en Configuraciones > Principal, igual que el menu
+    // y las funciones activadas en Configuraciones > Principal, igual que el menú
     const enabled = (feature?: string) => !feature || (Array.isArray(activeConfig) && activeConfig.includes(feature));
     return SECTIONS
       .filter((s) => appliesTo(s.system) && enabled(s.feature))

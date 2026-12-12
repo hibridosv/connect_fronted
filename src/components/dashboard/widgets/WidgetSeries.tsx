@@ -31,7 +31,7 @@ export function WidgetSeries({ widget, data, loading, currency }: WidgetSeriesPr
   const previous = Array.isArray(data?.previous) ? data?.previous as number[] : null;
   const empty = current.every((value) => !value) && (!previous || previous.every((value) => !value));
   const asLine = widget.key === 'sales_by_hour';
-  // en media fila (ventas por dia) el grafico es bajo y arriba van los totales del periodo
+  // en media fila (ventas por día) el gráfico es bajo y arriba van los totales del período
   const compact = widget.size <= 2;
   const total = current.reduce((sum, value) => sum + (Number(value) || 0), 0);
   const previousTotal = previous ? previous.reduce((sum, value) => sum + (Number(value) || 0), 0) : null;

@@ -77,7 +77,7 @@ const CodeRequestRow = ({ request, onCancel, onExtend }: CodeRequestRowProps) =>
 };
 
 /**
- * Carga los codigos activos y los refresca con cada evento de Reverb.
+ * Carga los códigos activos y los refresca con cada evento de Reverb.
  * Devuelve cuantos siguen vigentes para el badge del boton.
  */
 export function useCodeRequestsLive(enabled: boolean) {
@@ -94,8 +94,8 @@ export function useCodeRequestsLive(enabled: boolean) {
 }
 
 /**
- * Codigos solicitados y activos, visible para quien tiene code-view.
- * El dashboard mantiene la lista al dia por Reverb (ver useCodeRequestsLive).
+ * Códigos solicitados y activos, visible para quien tiene code-view.
+ * El dashboard mantiene la lista al día por Reverb (ver useCodeRequestsLive).
  */
 export function CodeRequestsModal({ onClose, isShow }: CodeRequestsModalI) {
   const { requests, loading, loadRequests, cancelRequest, extendRequest } = useCodeRequestStore();

@@ -64,7 +64,7 @@ export function TipsModal(props: TipsModalI) {
         clearElement('typeOfTips');
         onClose();
       } else {
-        setError({ message: `Existe un error, No se efectuo correctamente la propina. Vuelva a intentarlo.`})
+        setError({ message: `Existe un error, No se efectuó correctamente la propina. Vuelva a intentarlo.`})
      }
  }
 

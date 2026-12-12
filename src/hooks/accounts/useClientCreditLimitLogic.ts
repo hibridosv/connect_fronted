@@ -2,7 +2,7 @@
 import accountReceivableStore from '@/stores/accounts/accountReceivableStore';
 import { useEffect } from 'react';
 
-/** Advierte si una venta a credito deja al cliente sobre su limite (no bloquea el cobro) */
+/** Advierte si una venta a crédito deja al cliente sobre su límite (no bloquea el cobro) */
 export function useClientCreditLimitLogic(clientId: string | null | undefined, total: number, enabled: boolean) {
   const { clientSummary, loadClientSummary } = accountReceivableStore();
 

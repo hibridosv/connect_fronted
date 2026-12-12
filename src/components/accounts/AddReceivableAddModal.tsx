@@ -48,7 +48,7 @@ export function AddReceivableAddModal({ onClose, isShow }: AddReceivableAddModal
       setError({ message: "No puede ingresar una cantidad mayor al saldo pendiente"});
       return;
       }
-      // en cuotas el adelanto no paga el interes de las ultimas cuotas: el credito se liquida con menos que el saldo
+      // en cuotas el adelanto no paga el interes de las últimas cuotas: el crédito se liquida con menos que el saldo
       if (installments && Number(data.quantity ?? 0) > payoff) {
       setError({ message: `El crédito se liquida hoy con ${numberToMoney(payoff, system)}; no puede abonar más`});
       return;
@@ -107,7 +107,7 @@ export function AddReceivableAddModal({ onClose, isShow }: AddReceivableAddModal
 
 
                 { watch("payment_type") != PaymentType.CASH && <div className="w-full px-3 mb-4">
-                    <label htmlFor="cash_accounts_id" className="input-label mb-2"> Cuenta de tranferencia </label>
+                    <label htmlFor="cash_accounts_id" className="input-label mb-2"> Cuenta de transferencia </label>
                     <div className="relative">
                         <select
                               defaultValue={accounts && accounts.length > 0 ? accounts[0].id : 0}
@@ -185,7 +185,7 @@ export function AddReceivableAddModal({ onClose, isShow }: AddReceivableAddModal
                     </div>
 
                     <div>
-                        <div className="text-xs text-text-muted uppercase tracking-wider font-semibold">Numero</div>
+                        <div className="text-xs text-text-muted uppercase tracking-wider font-semibold">Número</div>
                         <div className="text-base text-text-base">{ receivableRecord?.order?.invoice }</div>
                     </div>
 
@@ -200,7 +200,7 @@ export function AddReceivableAddModal({ onClose, isShow }: AddReceivableAddModal
                     </div>
 
                     <div>
-                        <div className="text-xs text-text-muted uppercase tracking-wider font-semibold">Asiganado</div>
+                        <div className="text-xs text-text-muted uppercase tracking-wider font-semibold">Asignado</div>
                         <div className="text-base text-text-base">{ formatDateAsDMY(receivableRecord?.created_at) }</div>
                     </div>
 

@@ -10,8 +10,8 @@ import { FiInfo } from 'react-icons/fi'
 
 /**
  * Aviso de DTE rechazado (docs/pending/plan-diagnostico-dte.md de connect, fase 2).
- * billing emite DteRejectedEvent en {tenant}-channel-dte solo con el document_id (los canales son publicos);
- * aqui se pide el diagnostico a connect y el toast sale solo al usuario que cobro la orden.
+ * billing emite DteRejectedEvent en {tenant}-channel-dte solo con el document_id (los canales son públicos);
+ * aquí se pide el diagnóstico a connect y el toast sale solo al usuario que cobró la orden.
  * Se monta en el Navbar para que llegue en cualquier pantalla; si pulse no estaba abierto, el rechazo sigue en Documentos.
  */
 export function useDteRejectedLogic() {
@@ -44,7 +44,7 @@ export function useDteRejectedLogic() {
           <div className="text-sm">
             <p className="font-semibold">Documento rechazado {document.numero_control ?? ''}</p>
             <p>{cause}</p>
-            {/* se cierra al navegar: el store de toasts es global y el Toaster de la otra pagina lo volvia a mostrar */}
+            {/* se cierra al navegar: el store de toasts es global y el Toaster de la otra página lo volvía a mostrar */}
             <Link href="/invoicing/rejected" onClick={() => toast.dismiss(toastId)} className="underline text-primary">Ver qué hacer</Link>
           </div>,
           { id: toastId, duration: 15000 }

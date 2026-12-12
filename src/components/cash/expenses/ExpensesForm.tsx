@@ -66,12 +66,12 @@ export function ExpensesForm({ showAll, currentPage }: ExpensesFormProps) {
                 <select id="invoice" {...register("invoice")} className="input-select" >
                   <option value="1">Ticket</option>
                   <option value="2">Factura</option>
-                  <option value="3">Credito Fiscal</option>
+                  <option value="3">Crédito Fiscal</option>
                 </select>
               </div>
               <div className="w-full md:w-1/2 px-3 mb-2">
                 <label htmlFor="invoice_number" className="input-label">
-                  Numero de Documento
+                  Número de Documento
                 </label>
                 <input type="number" id="invoice_number" {...register("invoice_number")} className="input" min={0} />
               </div>
@@ -93,8 +93,8 @@ export function ExpensesForm({ showAll, currentPage }: ExpensesFormProps) {
           </div>
 
           <div className="w-full md:w-1/2 px-3 mb-2">
-            <label htmlFor="cash_bills_categories_id" className="input-label clickeable-table" title="Agregar categoria de gasto" onClick={()=> openModal("NewCategory")}>
-              <span className="flex items-center"><span>Categoria de gasto</span> <FaPlus className="ml-2 text-success" size={12} /></span>
+            <label htmlFor="cash_bills_categories_id" className="input-label clickeable-table" title="Agregar categoría de gasto" onClick={()=> openModal("NewCategory")}>
+              <span className="flex items-center"><span>Categoría de gasto</span> <FaPlus className="ml-2 text-success" size={12} /></span>
             </label>
             <select defaultValue={ categories && categories?.length > 0 ? categories[0].id : 0 } id="cash_bills_categories_id" {...register("cash_bills_categories_id")} className="input-select" >
               {categories &&
@@ -111,7 +111,7 @@ export function ExpensesForm({ showAll, currentPage }: ExpensesFormProps) {
           {watch("payment_type") != PaymentType.CASH && (
             <div className="w-full md:w-full px-3 mb-2">
               <label htmlFor="cash_accounts_id" className="input-label">
-                Cuenta de tranferencia
+                Cuenta de transferencia
               </label>
               <select defaultValue={ accounts && accounts?.length > 0 ? accounts[0].id : 0 } id="cash_accounts_id" {...register("cash_accounts_id")} className="input-select" >
                 {accounts && accounts?.map((value: any) => {

@@ -12,7 +12,7 @@ interface CodeRequestStoreState {
 }
 
 /**
- * Codigos activos visibles para el administrador (code-view).
+ * Códigos activos visibles para el administrador (code-view).
  */
 const useCodeRequestStore = create<CodeRequestStoreState>((set, get) => ({
   requests: [],
@@ -40,7 +40,7 @@ const useCodeRequestStore = create<CodeRequestStoreState>((set, get) => ({
     }
   },
 
-  // Suma 15 minutos al vencimiento; el codigo pasa a ser reutilizable
+  // Suma 15 minutos al vencimiento; el código pasa a ser reutilizable
   extendRequest: async (id: string) => {
     try {
       const response = await createService(`code-requests/${id}/extend`, {});

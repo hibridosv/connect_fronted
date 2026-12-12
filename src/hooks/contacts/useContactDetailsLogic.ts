@@ -6,7 +6,7 @@ import { getServices } from '@/services/services';
 import useToastMessageStore from '@/stores/toastMessageStore';
 import { useCallback, useEffect, useState } from 'react';
 
-// Sin periodo se muestra todo el historial del contacto
+// Sin período se muestra todo el historial del contacto
 export function useContactDetailsLogic(id: string) {
   const [summary, setSummary] = useState<ContactSummary | null>(null);
   const [sales, setSales] = useState<any>(null);

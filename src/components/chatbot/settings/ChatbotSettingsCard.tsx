@@ -10,7 +10,7 @@ export interface ChatbotSettingsCardI {
   children: ReactNode;
 }
 
-/** Tarjeta de la configuracion del chatbot: encabezado con icono, como en Configuraciones > General */
+/** Tarjeta de la configuración del chatbot: encabezado con icono, como en Configuraciones > General */
 export function ChatbotSettingsCard({ icon, accent, title, description, animation = 'animate-slide-up', children }: ChatbotSettingsCardI) {
   return (
     <div className={`${animation} bg-bg-content rounded-lg shadow-sm border border-bg-subtle overflow-hidden transition-shadow duration-200 hover:shadow-md`}>

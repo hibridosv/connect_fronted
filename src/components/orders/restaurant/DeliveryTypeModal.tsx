@@ -21,7 +21,7 @@ export function DeliveryTypeModal(props: DeliveryTypeModalI) {
 
   const { closeModal} = useModalStore();
   const { setElement, getElement} = useTempStorage();
-  const deliveryType: number = getElement('deliveryType'); // aqui, llevar, delivery
+  const deliveryType: number = getElement('deliveryType'); // aquí, llevar, delivery
 
   const handleUpdate = async(type: any) => {
         let values: UpdateServiceInterface = {
@@ -45,7 +45,7 @@ export function DeliveryTypeModal(props: DeliveryTypeModalI) {
           <div className="bg-bg-base rounded-lg border border-bg-subtle/80">
             <ul className="divide-y divide-bg-subtle">
               <LiComponent
-                  content="Comer Aqui"
+                  content="Comer Aquí"
                   onClick={deliveryType == DeliveryType.DINE_IN ? ()=>{} :  ()=> handleUpdate(DeliveryType.DINE_IN)}
                   style={`${deliveryType == DeliveryType.DINE_IN && 'font-bold bg-primary/10 text-primary hover:bg-primary/20'}`}
                 />

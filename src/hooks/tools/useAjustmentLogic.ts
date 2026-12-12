@@ -21,7 +21,7 @@ export function useAjustmentLogic(currentPage?: any, initialLoad: boolean = fals
   const start = async () => {
       try {
         await manageAdjustment('tools/adjust', {status: 1});
-        // si otro usuario lo inicio antes, muestra quien
+        // si otro usuario lo inició antes, muestra quién
         await loadActiveAdjustment(user?.id);
       } catch (error) {
         console.error(error);

@@ -33,7 +33,7 @@ export default function Page() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-10 pb-4 md:pb-10">
       <div className="md:col-span-4 md:border-r md:border-primary">
-        <ViewTitle text="INFORMACION" />
+        <ViewTitle text="INFORMACIÓn" />
         <div className="mx-2 sm:mx-4">
           <div className="bg-bg-content rounded-lg shadow-sm border border-bg-subtle overflow-hidden">
             <div className="flex items-center gap-3 px-4 py-3 bg-bg-subtle/60 border-b border-bg-subtle">
@@ -47,10 +47,10 @@ export default function Page() {
             </div>
             <InfoRow label="Responsable" value={system?.owner} />
             <InfoRow label="Documento" value={system?.document} />
-            <InfoRow label="Telefono" value={system?.phone} />
+            <InfoRow label="Teléfono" value={system?.phone} />
             <InfoRow label="Email" value={system?.email} />
             <InfoRow label="Dirección" value={getAddress()} />
-            <InfoRow label="Pais" value={getCountryName()} />
+            <InfoRow label="País" value={getCountryName()} />
           </div>
         </div>
 

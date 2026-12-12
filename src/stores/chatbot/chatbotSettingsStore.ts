@@ -44,7 +44,7 @@ const chatbotSettingsStore = create<ChatbotSettingsStoreI>((set) => ({
     }
   },
 
-  // restaurante: "Ofrecer en WhatsApp" de un producto del menu
+  // restaurante: "Ofrecer en WhatsApp" de un producto del menú
   updateProductWhatsapp: async (productId: string, enabled: boolean) => {
     set({ saving: true });
     try {

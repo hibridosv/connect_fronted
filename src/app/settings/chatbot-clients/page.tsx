@@ -19,7 +19,7 @@ export default function Page() {
   const { settings, loading, saving, loadSettings, updateSettings } = chatbotSettingsStore();
   const { profile, loading: loadingProfile, saving: savingProfile, saveQuestionnaire, generate, saveDraft, publish } = useChatbotProfileLogic();
   const [updating, setUpdating] = useState<string | null>(null);
-  const whatsapp = useChatbotWhatsappLogic(); // canal: en Evolution muestra el estado y el QR para vincular el numero
+  const whatsapp = useChatbotWhatsappLogic(); // canal: en Evolution muestra el estado y el QR para vincular el número
 
   useEffect(() => { loadSettings(); }, [loadSettings]);
 
@@ -94,7 +94,7 @@ export default function Page() {
                       <option value={1}>Espera a que alguien lo acepte (se cancela solo a los 30 minutos)</option>
                       <option value={2}>Entra directo a cocina a nombre del usuario WhatsApp</option>
                     </select>
-                    <p className="text-xs text-text-muted mt-2">Los platillos que se ofrecen se eligen en Restaurante &gt; Productos de Menu, con la opción &quot;Ofrecer en WhatsApp&quot; de cada producto.</p>
+                    <p className="text-xs text-text-muted mt-2">Los platillos que se ofrecen se eligen en Restaurante &gt; Productos de Menú, con la opción &quot;Ofrecer en WhatsApp&quot; de cada producto.</p>
                   </div>
                 </>
               )}

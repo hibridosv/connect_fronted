@@ -33,7 +33,7 @@ const addNew = async (data: any) => {
       order_id: order ? order.id : null,
       request_type: 2, // 1: id, 2: cod
       delivery_type: DeliveryType.HERE, // delivery, recoger en tienda, ecommerce
-      order_type: OrderType.SALE, // venta, consignacion, ecommerce
+      order_type: OrderType.SALE, // venta, consignación, ecommerce
       price_type: typeOfPrice, // tipo de precio del producto
       addOrSubtract: data.addOrSubtract ? data.addOrSubtract : 1, // 1 sumar 2 restar
       special: specialSales, // determina si es venta especial, debe activarse cuando se activa el modal
@@ -96,12 +96,12 @@ const addNew = async (data: any) => {
       return await updateOrder(`orders/${id}/update`, values);
   }
 
- /* Guardar como cotizacion */ 
+ /* Guardar como cotización */ 
   const quote = async (id: string) => {
     await saveAs(`tools/quotes/${id}`, {});
   }
 
- /* Guardar como nota de remision */ 
+ /* Guardar como nota de remisión */ 
   const remissionNote = async (id: string, type: number) => {
     return await saveAs(`remissions/${id}/${type}`, {});
   }

@@ -30,7 +30,7 @@ export function InvoicePaymentMethodModal(props: InvoicePaymentMethodModalI) {
   if (!isShow || !order) return null;
   
   return (
-    <Modal show={isShow} onClose={onClose} size="xs" headerTitle="Metodo de pago" closeOnOverlayClick={false} hideCloseButton={true} >
+    <Modal show={isShow} onClose={onClose} size="xs" headerTitle="Método de pago" closeOnOverlayClick={false} hideCloseButton={true} >
       <Modal.Body>
         <div className="flex flex-col gap-4">
           <div className="bg-bg-base rounded-lg border border-bg-subtle/80">

@@ -62,7 +62,7 @@ const listItems = order?.attributes && JSON.parse(order?.attributes.clients)?.ma
     </div>
   );
 
-  // igual que "Agregar cliente a la mesa" del menu de opciones; necesita la orden creada
+  // igual que "Agregar cliente a la mesa" del menú de opciones; necesita la orden creada
   const newClient = () => (
     <div className={`group animate-scale-in flex flex-col items-center gap-1.5 ${sending ? 'opacity-50 pointer-events-none' : 'clickeable'}`}
       onClick={() => addClient(order.id)} title="Agregar cliente a la mesa" >

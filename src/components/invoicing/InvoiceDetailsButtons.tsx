@@ -36,7 +36,7 @@ export function InvoiceDetailsButtons(props: InvoiceDetailsButtonsI) {
     const isActive = order?.status == OrderStatus.PAID;
     const isDeleted = order?.status == OrderStatus.CANCELED;
     const isElectronic = order?.invoice_assigned?.is_electronic === 1;
-    // Evento de Retorno: Factura, Exportacion o Sujeto Excluido electronicos, dentro del plazo
+    // Evento de Retorno: Factura, Exportación o Sujeto Excluido electrónicos, dentro del plazo
     const isReturnEnabled = isReturnAvailable(order);
     const hasActiveReturns = activeReturns(order).length > 0;
 
@@ -129,7 +129,7 @@ export function InvoiceDetailsButtons(props: InvoiceDetailsButtonsI) {
                       // el MH no permite invalidar el documento con un Evento de Retorno validado
                       setError({ message: "Primero anule los retornos del documento" });
                     } else if (creditNotesTotal > 0) {
-                      // con notas activas connect no anula: devolveria otra vez su inventario
+                      // con notas activas connect no anula: devolvería otra vez su inventario
                       setError({ message: "Primero anule las notas de crédito del documento" });
                     } else {
                       openModal('invalidateOrder');
@@ -152,7 +152,7 @@ export function InvoiceDetailsButtons(props: InvoiceDetailsButtonsI) {
                         onConfirm={(data) => deleteOrder(order?.id, data)}
                         onClose={() => closeModal('invalidateOrder')} />
               ) : (
-                // sin factura electronica no hay Evento de Invalidacion: confirmacion simple como antes
+                // sin factura electrónica no hay Evento de Invalidacion: confirmación simple como antes
                 <DeleteModal
                         isShow={modals.invalidateOrder}
                         header="Anular documento"

@@ -8,12 +8,12 @@ const defaultFilter = `filterWhere[status]==1&filterWhere[is_restaurant]==0&filt
 
 export function useProductsSearchLogic(currentPage: any, searchTerm: string, sortBy: string, filter: string = defaultFilter) {
   const { loadProducts } = useProductStore()
-  // ultima busqueda pedida; es un ref (no estado) para no volver a disparar el efecto
+  // última búsqueda pedida; es un ref (no estado) para no volver a disparar el efecto
   const lastQuery = useRef("");
 
   useEffect(() => {
         if (searchTerm == "") {
-          // al limpiar el buscador se puede volver a pedir la misma busqueda
+          // al limpiar el buscador se puede volver a pedir la misma búsqueda
           lastQuery.current = "";
           return;
         }

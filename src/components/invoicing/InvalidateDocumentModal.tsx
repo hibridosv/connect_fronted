@@ -27,11 +27,11 @@ export interface InvalidateDocumentModalI {
 
 const MOTIVOS_DEFECTO: Record<number, string> = {
   1: "Error en la información del documento",
-  2: "Devolucion de producto",
+  2: "Devolución de producto",
   3: "Otro",
 };
 
-// documento no electronico: no hay Evento de Invalidacion, pero connect exige tipo y motivo al anular
+// documento no electronico: no hay Evento de Invalidación, pero connect exige tipo y motivo al anular
 export const SIN_INVALIDACION_MH: InvalidateDocumentData = {
   tipo_anulacion: 2,
   motivo_anulacion: MOTIVOS_DEFECTO[2],
@@ -40,7 +40,7 @@ export const SIN_INVALIDACION_MH: InvalidateDocumentData = {
 
 const MOTIVO_MAX = 200;
 
-// CAT-024: tipo de anulacion del Evento de Invalidacion
+// CAT-024: tipo de anulación del Evento de Invalidación
 const TIPOS_ANULACION: { value: number; label: string; description: string; icon: IconType }[] = [
   { value: 2, label: "Rescindir la operación", description: "La venta no se concretó, por ejemplo por devolución de producto.", icon: RiArrowGoBackLine },
   { value: 1, label: "Error en el documento", description: "Los datos del documento son incorrectos y ya se emitió uno que lo corrige.", icon: RiEdit2Line },
@@ -84,7 +84,7 @@ export function InvalidateDocumentModal(props: InvalidateDocumentModalI) {
 
   if (!isShow || !record) return null;
 
-  // la Nota de Credito trae emited_at; el documento, charged_at, cliente y tipo de documento
+  // la Nota de Crédito trae emited_at; el documento, charged_at, cliente y tipo de documento
   const fecha = record.charged_at ?? record.emited_at;
   const tituloDocumento = isReturn ? "Evento de Retorno" : isCreditNote ? "Nota de Crédito" : record.invoice_assigned?.name ?? "Documento";
   const tituloModal = isReturn ? "Anular retorno" : isCreditNote ? "Anular Nota de Crédito" : "Anular documento";
@@ -120,7 +120,7 @@ export function InvalidateDocumentModal(props: InvalidateDocumentModalI) {
             </div>
           </div>
 
-          {/* tipo de anulacion (el retorno se invalida siempre con tipo 2) */}
+          {/* tipo de anulación (el retorno se invalida siempre con tipo 2) */}
           {!isReturn && <div>
             <div className="mb-2 text-sm font-semibold text-text-base">Tipo de anulación</div>
             <div className="grid gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Tipo de anulación">

@@ -41,7 +41,7 @@ export default function Page() {
       </div>
 
       <div className="md:col-span-3">
-        <ViewTitle text={activeCommission ? 'NUEVA COMISION' : 'BUSCAR CLIENTE'} />
+        <ViewTitle text={activeCommission ? 'NUEVA COMISIÓn' : 'BUSCAR CLIENTE'} />
 
         {activeCommission ? (
           <div className="p-4">

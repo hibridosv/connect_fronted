@@ -24,7 +24,7 @@ import { FaArrowLeft } from "react-icons/fa";
 import { FiAlertTriangle, FiCheckCircle, FiFileText } from "react-icons/fi";
 
 /**
- * Editar un contacto en su propia pagina (el mismo formulario del modal de Contactos).
+ * Editar un contacto en su propia página (el mismo formulario del modal de Contactos).
  * Desde Documentos rechazados se llega con ?dte={id del documento}: al lado del formulario se muestra el documento
  * y lo que hay que corregir del contacto (con los campos marcados en el formulario) y, al guardar, el boton para volver a reenviarlo
  * (docs/pending/plan-diagnostico-dte.md de connect).
@@ -56,7 +56,7 @@ export default function Page() {
   const causes = useMemo(() => knownDiagnosis(document?.diagnosis).filter((item) => item.target === 'contact'), [document]);
   const fieldHints = useMemo(() => (causes.length ? contactFieldHints(causes) : undefined), [causes]);
 
-  // documento rechazado que trajo al usuario aqui
+  // documento rechazado que trajo al usuario aquí
   useEffect(() => {
     if (!dteId) return;
     getServices(`electronic/documents/${dteId}/diagnosis`)
@@ -64,7 +64,7 @@ export default function Page() {
       .catch(() => setDocument(null));
   }, [dteId]);
 
-  // al terminar de guardar: el store abre el detalle del contacto (flujo del modal); aqui se queda en la pagina
+  // al terminar de guardar: el store abre el detalle del contacto (flujo del modal); aquí se queda en la página
   useEffect(() => {
     if (wasSaving.current && !saving && !error) {
       setSaved(true);
@@ -173,7 +173,7 @@ export default function Page() {
                 )}
               </div>
 
-              {/* despues de guardar */}
+              {/* después de guardar */}
               <div className={`p-4 border-t border-bg-subtle ${saved ? 'bg-success/10' : 'bg-bg-subtle/30'}`}>
                 {saved ? (
                   <div className="space-y-3">

@@ -26,8 +26,8 @@ async function getEchoInstance(): Promise<Echo<'reverb'>> {
   return echoInstance;
 }
 
-// Cuantos componentes escuchan cada canal: solo se sale del canal cuando el ultimo se desmonta,
-// para no cortarle los eventos a los demas (p. ej. el Navbar y la pagina de pagos en -channel-pay)
+// Cuántos componentes escuchan cada canal: solo se sale del canal cuando el último se desmonta,
+// para no cortarle los eventos a los demas (p. ej. el Navbar y la página de pagos en -channel-pay)
 const channelSubscribers = new Map<string, number>();
 
 const useReverb = (channelName: string, eventName: string, status = false) => {

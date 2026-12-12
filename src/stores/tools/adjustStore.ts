@@ -49,7 +49,7 @@ const adjustStore = create<adjustStoreI>((set) => ({
     }
   },
 
-  /* muestra los produstos ajustados */
+  /* muestra los productos ajustados */
     loadAdjustment: async (url: string) => {
     set({ loadingAdjustment: true });
     try {

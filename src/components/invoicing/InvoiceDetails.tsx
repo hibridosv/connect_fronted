@@ -18,10 +18,10 @@ export interface InvoiceDetailsI {
   isDeletingCreditNote?: boolean;
   onDeleteReturn?: (id: string, data: InvalidateDocumentPayload) => void;
   isDeletingReturn?: boolean;
-  showCancelled?: boolean; // la pagina del documento lo muestra en la columna derecha, debajo de "Regresar"
+  showCancelled?: boolean; // la página del documento lo muestra en la columna derecha, debajo de "Regresar"
 }
 
-/** aviso de documento anulado, con quien lo anulo y cuando (los anulados antes de guardarlo no lo tienen) */
+/** aviso de documento anulado, con quién lo anuló y cuándo (los anulados antes de guardarlo no lo tienen) */
 export function DocumentCancelledAlert({ order }: { order: any }) {
   if (order?.status !== OrderStatus.CANCELED) return null;
   return (
@@ -44,7 +44,7 @@ export function InvoiceDetails(props: InvoiceDetailsI) {
   const showCodeStatus = activeConfig && activeConfig.includes("sales-show-code");
   const { getRequest, loading: loadingRequest } = useGetRequest();
     
-  if (!order) return <NothingHere text="No se encontro esta orden... " />;
+  if (!order) return <NothingHere text="No se encontró esta orden... " />;
 
   const listProducts = order?.products.map((record: any) => (
     <tr key={record.id} className="transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base">

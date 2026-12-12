@@ -82,7 +82,7 @@ export function TransferDetailsTable({
         className={`px-3 py-2 font-semibold ${
           loadingDetail ? 'text-warning' : record?.cod_receive ? 'text-success' : 'text-danger'
         }`}
-        title={record?.cod_receive ? 'Registro correcto' : 'Debe agregar un registro que coincida con el codigo del producto entrante'}
+        title={record?.cod_receive ? 'Registro correcto' : 'Debe agregar un registro que coincida con el código del producto entrante'}
       >
         {loadingDetail ? 'ESPERE ...' : record?.cod_receive ? 'CON REGISTRO' : 'SIN REGISTRO'}
       </td>

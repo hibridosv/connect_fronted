@@ -24,7 +24,7 @@ import { ProductType } from '@/services/enums';
 
   export const typeFailure = (status: number) => {
   switch (status) {
-    case 1: return <Indicator type="danger" text="Averias" />
+    case 1: return <Indicator type="danger" text="Averías" />
     case 2: return <Indicator type="success" text="Traslados" />
     case 3: return <Indicator type="info" text="Devoluciones" />
     case 4: return <Indicator type="warning" text="Cambios" />

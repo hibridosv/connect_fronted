@@ -26,7 +26,7 @@ export default function Page() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-5 pb-10">
       <div className="col-span-3">
-        <ViewTitle text="ULTIMAS FACTURAS" />
+        <ViewTitle text="ÚLTIMAS FACTURAS" />
         <div className="mr-3 sm:mt-3 px-2">
           <InvoiceSystemTable records={invoices} isLoading={loading} />
         </div>

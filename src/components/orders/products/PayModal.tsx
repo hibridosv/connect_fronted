@@ -26,7 +26,7 @@ export const nameOfPaymentType = (type: number) => {
     case PaymentType.CARD: return "Tarjeta"
     case PaymentType.TRANSFER: return "Transferencia"
     case PaymentType.CHECK: return "Cheque"
-    case PaymentType.CREDIT: return "Credito"
+    case PaymentType.CREDIT: return "Crédito"
     case PaymentType.MIXED: return "Mixto"
     default: return "N/A"
   }
@@ -76,7 +76,7 @@ export function PayModal(props: PayModalI) {
                           <Button type="submit" text={`${order?.invoice_assigned?.type == 8 ? "Crear nota de Envío" : "Cobrar"}`} disabled={collecting} preset={collecting ? Preset.saving : Preset.save} isFull />
                         </div>
                         { (payMethod == PaymentType.MIXED) && 
-                          <Alert type="danger" text="Ingrese el monto en efectivo el resto se cobrara con tarjeta" isDismissible={false} className='my-1' />
+                          <Alert type="danger" text="Ingrese el monto en efectivo el resto se cobrará con tarjeta" isDismissible={false} className='my-1' />
                         }
                     </div>
                   ) :
@@ -89,11 +89,11 @@ export function PayModal(props: PayModalI) {
                       <CreditPlanFields register={register} watch={watch} setValue={setValue} total={calculateOrderTotal(order)} /> }
                     <div className="flex justify-center mt-3">
                       { payMethod === PaymentType.CREDIT && !order?.client_id ?
-                       <Alert text="Debe agregar un cliente para continuar con el credito" type="danger" isDismissible={false} /> :
+                       <Alert text="Debe agregar un cliente para continuar con el crédito" type="danger" isDismissible={false} /> :
                        payMethod === PaymentType.CREDIT && order?.client_id && order?.client?.is_credit_block == 1 ?
-                        <Alert text="Cliente bloqueado para otorgar credito" type="danger" isDismissible={false} /> :
+                        <Alert text="Cliente bloqueado para otorgar crédito" type="danger" isDismissible={false} /> :
                         <Button type="submit" preset={collecting ? Preset.saving : Preset.primary}
-                        text={ payMethod === PaymentType.CREDIT  ? `Asignar Credito` : `Pagar con ${nameOfPaymentType(payMethod)}`} disabled={collecting} />
+                        text={ payMethod === PaymentType.CREDIT  ? `Asignar Crédito` : `Pagar con ${nameOfPaymentType(payMethod)}`} disabled={collecting} />
                       }
                     </div>
                     </>

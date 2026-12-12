@@ -37,7 +37,7 @@ export function ChangeQuantityModal(props: ChangeQuantityModalI) {
   if (!isShow || !order) return null;
 
  const onSubmit = async(data: any) => {
-    // sin cambios no se manda nada: antes seguia y restaba una unidad (quantity 0 se tomaba como 1)
+    // sin cambios no se manda nada: antes seguía y restaba una unidad (quantity 0 se tomaba como 1)
     if (product.quantity == data.quantity || !data.quantity) {
       onClose();
       return;

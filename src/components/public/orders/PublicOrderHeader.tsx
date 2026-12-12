@@ -10,7 +10,7 @@ export interface PublicOrderHeaderI {
   onChangeCategory: (name: string) => void;
 }
 
-/** Encabezado fijo: negocio, tiempo del enlace y categorias del menu */
+/** Encabezado fijo: negocio, tiempo del enlace y categorías del menú */
 export function PublicOrderHeader({ business, expiresAt, categories, activeCategory, onChangeCategory }: PublicOrderHeaderI) {
   return (
     <div className="sticky top-0 z-10 bg-bg-content border-b border-bg-subtle">

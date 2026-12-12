@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import { LuChevronDown, LuDownload, LuFileJson, LuTriangleAlert } from "react-icons/lu";
 import { TbPdf } from "react-icons/tb";
 
-// Una exportacion en proceso sin avance en 15 minutos se considera atascada (billing la borra al pedir otra)
+// Una exportación en proceso sin avance en 15 minutos se considera atascada (billing la borra al pedir otra)
 const STUCK_MINUTES = 15;
 
 const MONTHS_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
@@ -191,7 +191,7 @@ export default function Page() {
   const creating = loading.creating ?? false;
   const API_URL = process.env.NEXT_PUBLIC_URL_API;
 
-  // El registro mas reciente de cada tipo; uno en proceso sin tipo (version anterior) se toma como JSON
+  // El registro más reciente de cada tipo; uno en proceso sin tipo (versión anterior) se toma como JSON
   const latest = (type: 'json' | 'pdf') => {
     const rows = (downloads ?? []).filter((d: any) => (d.mimetype ?? 'json') === type && (d.status == 1 || d.status == 2));
     return rows.sort((a: any, b: any) => String(b.updated_at).localeCompare(String(a.updated_at)))[0] ?? null;

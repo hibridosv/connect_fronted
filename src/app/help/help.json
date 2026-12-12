@@ -454,7 +454,7 @@
                 "Haga clic en \"Cobrar\" y elija el método \"Crédito\".",
                 "Elija el tipo de crédito: \"Libre (abonos)\" para que el cliente abone cualquier monto hasta pagar, o \"Por cuotas\" para un plan de pagos con fechas.",
                 "En \"Por cuotas\": elija una plantilla (opcional), la frecuencia, el número de cuotas (hasta el máximo permitido), la primera cuota (opcional) y, si aplica, la prima con su forma de pago (Efectivo, Tarjeta o Transferencia; con transferencia elija la cuenta). Espere a que diga \"Calculando plan...\" y se muestre el plan.",
-                "Haga clic en \"Asignar Credito\". Verá el mensaje \"Crédito Otorgado Correctamente\"."
+                "Haga clic en \"Asignar Crédito\". Verá el mensaje \"Crédito Otorgado Correctamente\"."
               ]
             }
           ],
@@ -467,7 +467,7 @@
           ],
           "warnings": [
             "El botón \"Cobrar\" queda deshabilitado si no hay caja abierta, si la cuenta está suspendida o si el documento es Crédito Fiscal y falta el cliente o alguno de sus datos fiscales. Los mensajes sobre la orden indican qué falta.",
-            "Al cobrar con crédito sin cliente la ventana avisa \"Debe agregar un cliente para continuar con el credito\"; con un cliente bloqueado, \"Cliente bloqueado para otorgar crédito\"."
+            "Al cobrar con crédito sin cliente la ventana avisa \"Debe agregar un cliente para continuar con el crédito\"; con un cliente bloqueado, \"Cliente bloqueado para otorgar crédito\"."
           ],
           "tips": [
             "Con documentos electrónicos, antes de cobrar puede aparecer \"Revisa antes de cobrar\" con datos que Hacienda suele rechazar (por ejemplo, del cliente). Solo avisa: puede cobrar igual, pero conviene corregirlo con \"Editar contacto\" para evitar un rechazo.",
@@ -534,11 +534,11 @@
           "menu": "Icono de casa en la barra superior",
           "description": "A la izquierda se elige la mesa o el cliente y se marcan los productos del menú; a la derecha se ve la orden, su total y los botones para guardar o cobrar.",
           "features": [
-            "Tipo de servicio (arriba a la derecha): \"Delivery\", \"Venta Rapida\" y \"Servicio Mesa\". Solo aparecen los activados para el negocio y permitidos al usuario; el que está en uso se ve resaltado.",
+            "Tipo de servicio (arriba a la derecha): \"Delivery\", \"Venta Rápida\" y \"Servicio Mesa\". Solo aparecen los activados para el negocio y permitidos al usuario; el que está en uso se ve resaltado.",
             "Menú: iconos de categorías y productos con su foto. Al tocar una categoría se abren sus productos.",
             "Orden: cantidad, producto, precio y total de lo marcado. Un icono azul indica un producto con opciones y uno rojo una venta especial. Eliminar un producto ya enviado a cocina puede pedir código.",
             "Resumen del total: Sub total, Descuento, Extras (precio adicional de las opciones), Propina (con su porcentaje) y Total.",
-            "Barra de opciones bajo los botones (con productos en la orden): tipo de entrega (\"Comer Aqui\", \"Para Llevar\" o \"Delivery\"), tipo de documento y método de pago. Haga clic en cada uno para cambiarlo.",
+            "Barra de opciones bajo los botones (con productos en la orden): tipo de entrega (\"Comer Aquí\", \"Para Llevar\" o \"Delivery\"), tipo de documento y método de pago. Haga clic en cada uno para cambiarlo.",
             "Campo de efectivo: aparece con método efectivo o mixto; con la función activada se usa un teclado numérico en pantalla y/o el cursor se posiciona solo en el campo.",
             "Botones: Opciones, Guardar y Cobrar. El botón Guardar envía las comandas a cocina.",
             "Barra de porcentajes (si está activada): con la pantalla vacía muestra qué porcentaje de las ventas de hoy es \"Facturado\" y cuál \"No Facturado\".",
@@ -548,7 +548,7 @@
             {
               "title": "Venta rápida (para llevar o mostrador)",
               "steps": [
-                "Seleccione \"Venta Rapida\" arriba a la derecha.",
+                "Seleccione \"Venta Rápida\" arriba a la derecha.",
                 "Toque la categoría y luego los productos que pide el cliente. Si el producto tiene opciones (por ejemplo, término de la carne o tipo de bebida), elija la opción o toque \"Saltar Opción\".",
                 "Revise la orden a la derecha; toque la cantidad de un producto para agregar más unidades.",
                 "Verifique abajo el tipo de entrega, el documento y el método de pago.",
@@ -685,7 +685,7 @@
               "steps": [
                 "Escriba el \"Nombre del producto\".",
                 "Ingrese el \"Precio de costo\" y el \"Precio de venta\".",
-                "En \"Categoria\" elija la categoría donde aparecerá en el menú. Si no existe, haga clic en el texto \"Categoria (Click para agregar)\": escriba el nombre, elija su imagen y guarde.",
+                "En \"Categoría\" elija la categoría donde aparecerá en el menú. Si no existe, haga clic en el texto \"Categoría (Click para agregar)\": escriba el nombre, elija su imagen y guarde.",
                 "Si el producto lleva opciones (término, salsa, tamaño), marque en \"Modificadores\" los que apliquen. Para crear uno nuevo haga clic en \"Modificadores (Click para agregar)\".",
                 "En \"Espacio de trabajo\" elija la estación de cocina que lo prepara (cocina, bar, etc.) o \"Ninguno\" si no pasa por cocina.",
                 "Haga clic en la imagen de \"Seleccionar Imagen\", busque el icono o imagen que verá el cajero y selecciónelo.",
@@ -703,17 +703,17 @@
           "title": "Productos de Menú",
           "icon": "LuUtensilsCrossed",
           "route": "/restaurant/menu",
-          "menu": "Restaurante › Productos de Menu",
+          "menu": "Restaurante › Productos de Menú",
           "description": "Lista de todos los productos del menú, con búsqueda, y a la derecha la administración de modificadores y categorías.",
           "features": [
             "Búsqueda de productos por nombre (arriba a la derecha) y paginación de la tabla.",
             "Tabla con imagen, nombre, categoría, modificadores asignados, panel (estación), precio y costo. Los productos inhabilitados se marcan \"INHABILITADO\" y los que se ofrecen por WhatsApp llevan el icono de WhatsApp.",
-            "Menú de cada producto (icono de la columna OP): Cambiar Precio, Cambiar Costo, Cambiar Nombre, Cambiar Modificadores, Cambiar Categorias, Cambiar Panel, Cambiar Imagen, Productos a descontar, Ofrecer en WhatsApp (o Quitar de WhatsApp), Habilitar o Inhabilitar Producto y Eliminar Producto.",
+            "Menú de cada producto (icono de la columna OP): Cambiar Precio, Cambiar Costo, Cambiar Nombre, Cambiar Modificadores, Cambiar Categorías, Cambiar Panel, Cambiar Imagen, Productos a descontar, Ofrecer en WhatsApp (o Quitar de WhatsApp), Habilitar o Inhabilitar Producto y Eliminar Producto.",
             "Cambiar Modificadores: la ventana separa los \"Disponibles\" (con + para asignarlos) y los \"Asignados\" (con basurero para quitarlos).",
             "Productos a descontar: indica qué productos del inventario se descuentan al vender el platillo (receta).",
             "Inhabilitar Producto: deja de ofrecerse en ventas sin borrarlo; \"Habilitar Producto\" lo devuelve.",
             "Panel derecho \"Modificadores\": lista con el signo + para crear uno. Haga clic en el nombre para ver o agregar sus variantes; el lápiz renombra y el basurero elimina.",
-            "Panel derecho \"Categorias\": lista con el signo + para crear una. La categoría principal no se puede renombrar ni eliminar.",
+            "Panel derecho \"Categorías\": lista con el signo + para crear una. La categoría principal no se puede renombrar ni eliminar.",
             "Botón \"Ordenar iconos\" (al pie del panel derecho): cambia el orden en que aparecen las categorías y productos en la pantalla de ventas."
           ],
           "guides": [
@@ -786,7 +786,7 @@
           "title": "Listado de Órdenes",
           "icon": "LuClipboardList",
           "route": "/restaurant/orders",
-          "menu": "Restaurante › Listado de Ordenes",
+          "menu": "Restaurante › Listado de Órdenes",
           "description": "Las órdenes más recientes del restaurante, de la más nueva a la más antigua, con su estado, para dar seguimiento al servicio. Se actualiza sola cuando llegan cambios.",
           "features": [
             "Datos generales (panel derecho): órdenes pendientes (las guardadas), servicio en mesa y delivery. Cuentan las órdenes de la página que está viendo.",
@@ -878,12 +878,12 @@
               "title": "Registrar un producto nuevo",
               "steps": [
                 "En \"Tipo de Registro\" elija Producto, Servicio o Relacionado.",
-                "Escriba el \"Codigo\" (o escanéelo) y la \"Descripción\".",
-                "En un producto, ingrese la \"Cantidad\" inicial y el \"Minimo de Stock\" (para las alertas de bajas existencias).",
+                "Escriba el \"Código\" (o escanéelo) y la \"Descripción\".",
+                "En un producto, ingrese la \"Cantidad\" inicial y el \"Mínimo de Stock\" (para las alertas de bajas existencias).",
                 "Ingrese el \"Precio Costo\" (opcional) y el \"Precio de venta\", y elija si es Gravado o Exento de impuestos.",
-                "Elija la \"Categoria\" y la \"Unidad de Medida\", busque el \"Proveedor\" y, si aplica, la Ubicación y la Marca. Si alguno no existe, haga clic en su título para crearlo.",
+                "Elija la \"Categoría\" y la \"Unidad de Medida\", busque el \"Proveedor\" y, si aplica, la Ubicación y la Marca. Si alguno no existe, haga clic en su título para crearlo.",
                 "Complete los campos opcionales activados para su negocio: medida, descuento y comisión por defecto, lote, fecha de vencimiento o \"Solicitar Receta\".",
-                "Haga clic en Guardar. El producto aparece en \"Ultimos Productos\" a la derecha."
+                "Haga clic en Guardar. El producto aparece en \"Últimos Productos\" a la derecha."
               ]
             },
             {
@@ -902,9 +902,9 @@
             "Tipo de Registro: Producto, Servicio o Relacionado. Un servicio y un relacionado solo piden código, descripción, costo, precio de venta, Gravado o Exento e información; no llevan cantidad, stock, categoría, proveedor ni lote.",
             "Campos obligatorios: código, descripción, precio de venta y, en un producto, cantidad y mínimo de stock. El precio costo es opcional.",
             "Campos que aparecen según lo activado para el negocio: Ubicación, Marca, Medida, Descuento por Defecto %, Comisión por Defecto %, Fecha de vencimiento y Solicitar Receta.",
-            "Los títulos \"Categoria (Click para agregar)\", \"Proveedor (Click para agregar)\", Ubicación y Marca abren una ventana para crear uno nuevo sin salir del formulario.",
+            "Los títulos \"Categoría (Click para agregar)\", \"Proveedor (Click para agregar)\", Ubicación y Marca abren una ventana para crear uno nuevo sin salir del formulario.",
             "Lote: campo de texto para el lote de la cantidad inicial.",
-            "\"Ultimos Productos\" (panel derecho): los últimos registrados."
+            "\"Últimos Productos\" (panel derecho): los últimos registrados."
           ]
         },
         {
@@ -977,7 +977,7 @@
             "El ingreso afecta el inventario y el costo promedio al guardar. Los errores de costo o lote se corrigen en Reportes › Productos Ingresados (con permiso)."
           ],
           "features": [
-            "\"Ultimos Ingresos\" (panel derecho, sin ingreso en curso): los ingresos anteriores con documento, productos, proveedor, registro y fecha; haga clic en uno para ver su detalle."
+            "\"Últimos Ingresos\" (panel derecho, sin ingreso en curso): los ingresos anteriores con documento, productos, proveedor, registro y fecha; haga clic en uno para ver su detalle."
           ]
         },
         {
@@ -1000,7 +1000,7 @@
             }
           ],
           "features": [
-            "\"Ultimos Registros\" muestra las salidas anteriores; haga clic en una para ver su detalle."
+            "\"Últimos Registros\" muestra las salidas anteriores; haga clic en una para ver su detalle."
           ],
           "warnings": [
             "Aparece \"Registros sin terminar\" cuando otro empleado dejó una salida abierta: solo quien la abrió puede guardarla o cancelarla.",
@@ -1036,7 +1036,7 @@
           "menu": "Inventario › Bajas Existencias",
           "description": "Productos cuya existencia está en el mínimo de stock o por debajo (no incluye los productos de restaurante). Úsela para preparar sus pedidos a proveedores.",
           "tips": [
-            "Configure el \"Minimo de Stock\" de cada producto al registrarlo o editarlo para que aparezca aquí a tiempo."
+            "Configure el \"Mínimo de Stock\" de cada producto al registrarlo o editarlo para que aparezca aquí a tiempo."
           ],
           "features": [
             "Misma tabla y búsqueda que Ver Productos, con el menú de cada producto, y el total de registros en las estadísticas.",
@@ -1048,7 +1048,7 @@
           "title": "Próximos Vencimientos",
           "icon": "LuCalendarClock",
           "route": "/products/expiring",
-          "menu": "Inventario › Proximos Vencimientos",
+          "menu": "Inventario › Próximos Vencimientos",
           "description": "Lotes vencidos o próximos a vencer, con proveedor, cantidad, costo y fecha de expiración.",
           "features": [
             "Estadísticas de vencimiento: total mostrado, expirados y próximos a expirar.",
@@ -1069,7 +1069,7 @@
               "title": "Consultar el kardex de un producto",
               "steps": [
                 "Abra Inventario › Kardex y busque el producto; haga clic en él (también se llega desde Ver Productos › menú del producto › Kardex).",
-                "En \"Busqueda\" elija el rango de fechas y aplique; sin fechas la tabla indica \"Sin registros, seleccione una fecha\".",
+                "En \"Búsqueda\" elija el rango de fechas y aplique; sin fechas la tabla indica \"Sin registros, seleccione una fecha\".",
                 "Arriba se ven el código, la categoría, el stock actual y el método de cálculo (costo promedio ponderado).",
                 "Cada movimiento muestra fecha, detalle, costo, entradas (cantidad y total), salidas (cantidad y total) y saldo (cantidad y total).",
                 "Haga clic en un movimiento para ver \"Detalles de la Transacción\": venta, ingreso de producto, inventario inicial, avería (también traslados, devoluciones y cambios), ajuste de inventario, retorno o transferencia desde o hacia una sucursal.",
@@ -1121,27 +1121,27 @@
                 "Escriba el \"Nombre del Gasto\" y, si quiere, una descripción.",
                 "Elija \"Sin Comprobante\" o \"Con Comprobante\". Con comprobante, indique el tipo (Ticket, Factura, Crédito Fiscal) y su número.",
                 "Elija el tipo de pago: Efectivo, Tarjeta, Transferencia, Cheque, BTC u Otro. Si no es efectivo, seleccione la cuenta de la que salió el dinero.",
-                "Elija la categoría de gasto. Para crear una nueva haga clic en el título \"Categoria de gasto +\": escriba el nombre (por ejemplo \"Oficina\" o \"Transporte\") y guarde; la ventana también lista las categorías existentes.",
+                "Elija la categoría de gasto. Para crear una nueva haga clic en el título \"Categoría de gasto +\": escriba el nombre (por ejemplo \"Oficina\" o \"Transporte\") y guarde; la ventana también lista las categorías existentes.",
                 "Escriba la cantidad y guarde."
               ]
             },
             {
               "title": "Adjuntar la foto del comprobante",
               "steps": [
-                "En \"Ultimos movimientos\", haga clic en el icono de imagen del gasto.",
+                "En \"Últimos movimientos\", haga clic en el icono de imagen del gasto.",
                 "Seleccione una imagen JPG, PNG o WEBP y guárdela. Desde la misma ventana puede verla o eliminarla."
               ]
             },
             {
               "title": "Anular un gasto",
               "steps": [
-                "En \"Ultimos movimientos\" use el basurero de la fila del gasto y confirme.",
+                "En \"Últimos movimientos\" use el basurero de la fila del gasto y confirme.",
                 "El gasto queda en rojo (anulado) y deja de sumarse al total."
               ]
             }
           ],
           "features": [
-            "\"Ultimos movimientos\" lista los gastos de \"Hoy\" o \"Todos\" (con paginación), con fecha y hora, nombre y descripción, cantidad y tipo de pago, y el total de gastos al pie (sin contar los anulados)."
+            "\"Últimos movimientos\" lista los gastos de \"Hoy\" o \"Todos\" (con paginación), con fecha y hora, nombre y descripción, cantidad y tipo de pago, y el total de gastos al pie (sin contar los anulados)."
           ],
           "warnings": [
             "Sin caja abierta aparece \"Debe aperturar caja para agregar gastos\"."
@@ -1169,12 +1169,12 @@
             {
               "title": "Anular una remesa",
               "steps": [
-                "En \"Ultimas remesas\" use el basurero de la fila y confirme. La remesa queda en rojo y no se suma al total."
+                "En \"Últimas remesas\" use el basurero de la fila y confirme. La remesa queda en rojo y no se suma al total."
               ]
             }
           ],
           "features": [
-            "\"Ultimas remesas\": hora, descripción, cantidad y cuenta de cada remesa, y el total de remesas al pie."
+            "\"Últimas remesas\": hora, descripción, cantidad y cuenta de cada remesa, y el total de remesas al pie."
           ],
           "warnings": [
             "Sin caja abierta el formulario no se puede usar: aparece el aviso de que debe aperturar caja."
@@ -1347,9 +1347,9 @@
             {
               "title": "Registrar notas de crédito del proveedor (si está activado)",
               "steps": [
-                "En la cuenta abra \"notas de credito\". Se listan todas las notas registradas, cada una con su basurero.",
+                "En la cuenta abra \"notas de crédito\". Se listan todas las notas registradas, cada una con su basurero.",
                 "Escriba el número de la nota, la factura afectada, la fecha de emisión y la cantidad (no mayor al saldo que se muestra) y guarde. Todos los campos son obligatorios.",
-                "Una cuenta puede tener varias notas de crédito. Para eliminar una use su basurero y confirme \"Seguro que desea eliminar la nota de credito?\"; no se puede si la cuenta tiene abonos activos."
+                "Una cuenta puede tener varias notas de crédito. Para eliminar una use su basurero y confirme \"¿Seguro que desea eliminar la nota de crédito?\"; no se puede si la cuenta tiene abonos activos."
               ]
             }
           ],
@@ -1399,7 +1399,7 @@
                 "Escriba el nombre completo (obligatorio), número de documento, teléfono, dirección, email y fecha de nacimiento.",
                 "En \"Datos de contribuyente\" complete nombre del contribuyente, documento (NIT), registro (NRC), actividad económica (búsquela por código o nombre), giro, dirección, departamento y municipio.",
                 "Elija el tipo de contribuyente (Contribuyente o Gran Contribuyente) y, si aplica, marque \"Cliente Exento\".",
-                "Opcional: límite de crédito (vacío es sin límite), \"Bloquear Credito al cliente\" y vendedor asignado.",
+                "Opcional: límite de crédito (vacío es sin límite), \"Bloquear Crédito al cliente\" y vendedor asignado.",
                 "Para clientes del exterior use \"+ Agregar datos de exportación\": tipo de régimen (EX-1, EX-2, EX-3 o TA-1), recinto fiscal, régimen y país.",
                 "Guarde."
               ]
@@ -1523,7 +1523,7 @@
           "title": "Ventas por Día",
           "icon": "LuCalendarClock",
           "route": "/history/by-day",
-          "menu": "Historiales › Ventas por Dia",
+          "menu": "Historiales › Ventas por Día",
           "description": "Totales de cada día: subtotal, IVA, exento, gravado y total. Útil para cuadrar con la contabilidad."
         },
         {
@@ -1569,7 +1569,7 @@
           "title": "Órdenes Eliminadas",
           "icon": "LuTrash2",
           "route": "/history/deleted",
-          "menu": "Historiales › Ordenes Eliminadas",
+          "menu": "Historiales › Órdenes Eliminadas",
           "description": "Documentos anulados: fecha de cobro, fecha de anulación, cajero, factura, tipo de pago y total."
         },
         {
@@ -1585,7 +1585,7 @@
           "title": "Notas de Envío",
           "icon": "LuTruck",
           "route": "/history/shipping-notes",
-          "menu": "Historiales › Notas de Envio",
+          "menu": "Historiales › Notas de Envío",
           "description": "Notas de envío emitidas, con cliente, productos y total."
         },
         {
@@ -1663,7 +1663,7 @@
               "title": "Generar y pagar una comisión",
               "steps": [
                 "Busque el contacto en \"Buscar Referido\" y selecciónelo.",
-                "Haga clic en \"AGREGAR\": el panel pasa a \"NUEVA COMISION\" con las \"FACTURAS PENDIENTES DE PAGAR\" de ese referido.",
+                "Haga clic en \"AGREGAR\": el panel pasa a \"NUEVA COMISIÓn\" con las \"FACTURAS PENDIENTES DE PAGAR\" de ese referido.",
                 "En la tabla active el interruptor de cada producto que va a incluir en la comisión (las ventas al crédito pendiente no se pueden incluir).",
                 "Haga clic en \"Guardar\" para crear la comisión, o en \"Cancelar\" para salir sin crearla (Guardar se habilita cuando marcó al menos un producto).",
                 "En el listado, abra la comisión: verá el cliente referido, facturas, productos, ventas, comisión bruta, retención (10%) y total a pagar.",
@@ -2023,7 +2023,7 @@
             {
               "title": "Reimprimir o descargar un documento",
               "steps": [
-                "Escriba el número en \"Buscar documento\" o elíjalo de \"ULTIMOS DOCUMENTOS\".",
+                "Escriba el número en \"Buscar documento\" o elíjalo de \"ÚLTIMOS DOCUMENTOS\".",
                 "Abra el detalle del documento.",
                 "Haga clic en \"Imprimir\" para el ticket o en \"PDF DTE\" para el PDF electrónico."
               ]
@@ -2515,7 +2515,7 @@
             {
               "title": "Pagar una factura del servicio",
               "steps": [
-                "Revise el \"SALDO PENDIENTE\" y las \"ULTIMAS FACTURAS\" (haga clic en una para ver su detalle).",
+                "Revise el \"SALDO PENDIENTE\" y las \"ÚLTIMAS FACTURAS\" (haga clic en una para ver su detalle).",
                 "Para pagar con tarjeta, haga clic en \"Pagar factura\": se genera un enlace de pago seguro (Wompi, Banco Agrícola).",
                 "Para pagar por transferencia, use el número de cuenta indicado e incluya el concepto mostrado para identificar su factura."
               ]

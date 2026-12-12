@@ -12,7 +12,7 @@ export interface MenuItem {
   permission?: string;
   children?: MenuItem[];
   permissions?: string[];
-  feature?: string; // solo se muestra con esta configuracion principal activa (activeConfig)
+  feature?: string; // solo se muestra con esta configuración principal activa (activeConfig)
 }
 
 export const menuItems: MenuItem[] = [
@@ -23,10 +23,10 @@ export const menuItems: MenuItem[] = [
     permissions: ["restaurant-add-product", "restaurant-producs", "restaurant-screen", "restaurant-counter", "restaurant-orders"],
     children: [
       { label: "Registrar Producto", href: "/restaurant/new", permission: "restaurant-add-product" },
-      { label: "Productos de Menu", href: "/restaurant/menu", permission: "restaurant-producs" },
+      { label: "Productos de Menú", href: "/restaurant/menu", permission: "restaurant-producs" },
       { label: "Pantalla", href: "/restaurant/screen", permission: "restaurant-screen" },
       { label: "Pantalla Despacho", href: "/restaurant/counter", permission: "restaurant-counter" },
-      { label: "Listado de Ordenes", href: "/restaurant/orders", permission: "restaurant-orders" },
+      { label: "Listado de Órdenes", href: "/restaurant/orders", permission: "restaurant-orders" },
       { label: "Productos Eliminados", href: "/restaurant/deleted", permission: "restaurant-orders" },
     ],
   },
@@ -41,7 +41,7 @@ export const menuItems: MenuItem[] = [
       { label: "Descontar Productos", href: "/products/remove", permission: "inventory-failure" },
       { label: "Productos Relacionados", href: "/products/linked", permission: "inventory-linked" },
       { label: "Bajas Existencias", href: "/products/stock", permission: "inventory-stock" },
-      { label: "Proximos Vencimientos", href: "/products/expiring", permission: "inventory-expiration" },
+      { label: "Próximos Vencimientos", href: "/products/expiring", permission: "inventory-expiration" },
       { label: "Kardex", href: "/products/search?page=kardex", permission: "inventory-karex" },
       { label: "Inventario a una fecha", href: "/inventory/history", permission: "inventory-stock" },
     ],
@@ -90,10 +90,10 @@ export const menuItems: MenuItem[] = [
       { label: "Ventas por Usuario", href: "/history/by-user", permission: "histories-by-user" },
       { label: "Ventas por Cliente", href: "/history/by-customer", permission: "histories-by-client" },
       { label: "Ventas por Producto", href: "/history/by-product", permission: "histories-by-client" },
-      { label: "Ventas por Dia", href: "/history/by-day", permission: "histories-by-client" },
-      { label: "Ordenes Eliminadas", href: "/history/deleted", permission: "histories-deleted" },
+      { label: "Ventas por Día", href: "/history/by-day", permission: "histories-by-client" },
+      { label: "Órdenes Eliminadas", href: "/history/deleted", permission: "histories-deleted" },
       { label: "Listado de costos", href: "/history/costs", permission: "histories-cost" },
-      { label: "Notas de Envio", href: "/history/shipping-notes", permission: "histories-shipping-notes" },
+      { label: "Notas de Envío", href: "/history/shipping-notes", permission: "histories-shipping-notes" },
       { label: "Abonos Recibidos", href: "/history/payments", permission: "histories-payments" },
       { label: "Comisiones Pagadas", href: "/history/commissions", permission: "histories-commission-pay" },
       { label: "Historial de Acciones", href: "/history/activity", permission: "histories-activity" },

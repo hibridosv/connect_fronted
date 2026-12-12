@@ -14,7 +14,7 @@ const MAX_RESULTS = 50;
 const DIACRITICS = new RegExp(`[${String.fromCharCode(0x300)}-${String.fromCharCode(0x36f)}]`, "g"); // marcas de acento tras normalize("NFD")
 const normalize = (text: string) => text.normalize("NFD").replace(DIACRITICS, "").toLowerCase();
 
-// Select con busqueda por codigo o descripcion para el CAT-019 (~800 actividades)
+// Select con búsqueda por código o descripción para el CAT-019 (~800 actividades)
 export function EconomicActivitySelect(props: EconomicActivitySelectProps) {
   const { activities, value, onChange } = props;
   const [search, setSearch] = useState("");

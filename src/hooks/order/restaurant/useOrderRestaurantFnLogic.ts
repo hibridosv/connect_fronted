@@ -24,8 +24,8 @@ export function useOrderRestaurantFnLogic() {
   const clientOrder = getElement('clientOrder');
   const specialSales = modals.specialSales ?? false;
   const { setError } = useToastMessageStore();
-  const deliveryType: number = getElement('deliveryType'); // aqui, llevar, delivery
-  const serviceType: number = getElement('serviceType'); // aqui, mesas, delivery
+  const deliveryType: number = getElement('deliveryType'); // aquí, llevar, delivery
+  const serviceType: number = getElement('serviceType'); // aquí, mesas, delivery
   const { setMessage} = useToastMessageStore();
   const isPrintLocal = activeConfig && activeConfig.includes("print-local");
 
@@ -37,12 +37,12 @@ const addNew = async (producId: any, quantity = 1) => {
     let values = {
       product_id: producId,
       request_type: 1, // 1: id, 2: cod
-      delivery_type: deliveryType, // 1: Aqui, 2: Llevar, 3: delivery
+      delivery_type: deliveryType, // 1: Aquí, 2: Llevar, 3: delivery
       delivery_client: clientOrder ? clientOrder?.id : null, // id del cliente delivery
-      order_type: serviceType, // 1. rapida, 2. Mesas, 3. Delivery
+      order_type: serviceType, // 1. rápida, 2. Mesas, 3. Delivery
       price_type: typeOfPrice, // tipo de precio del producto
-      clients_quantity: 1, // Numero de clientes
-      client_active: clientActive, // Cliente activo para asignar producto (numero de cliente)
+      clients_quantity: 1, // Número de clientes
+      client_active: clientActive, // Cliente activo para asignar producto (número de cliente)
       quantity,
       restaurant_table_id: selectedTable,
       special: specialSales,
@@ -51,8 +51,8 @@ const addNew = async (producId: any, quantity = 1) => {
           
 }
 
-/** GUardar la orden y manda comandas a imprimir si asi se necesita, no sale de la orden*/
-  // va en la misma cola que agregar productos para que una respuesta vieja del guardado no pise un producto recien agregado
+/** GUardar la orden y manda comandas a imprimir si así se necesita, no sale de la orden*/
+  // va en la misma cola que agregar productos para que una respuesta vieja del guardado no pise un producto recién agregado
   const save = (id: string, withOrder: boolean = false) => enqueueProductRequest(async () => {
       await saveOrder(`orders/restaurant/${id}/save`, { with_order: withOrder });
       const { error: saveError, order: savedOrder } = ordersStore.getState();
@@ -80,7 +80,7 @@ const addNew = async (producId: any, quantity = 1) => {
   const addClient = async (id: string) => {
       const success = await updateOrder(`orders/restaurant/${id}/add-client`, {});
       if (!success) return;
-      // deja activo el cliente recien agregado (el backend le asigna el numero mas alto)
+      // deja activo el cliente recién agregado (el backend le asigna el número más alto)
       try {
         const clients: number[] = JSON.parse(ordersStore.getState().order?.attributes?.clients ?? '[]');
         if (clients.length > 0) setElement('clientActive', Math.max(...clients));
@@ -93,7 +93,7 @@ const addNew = async (producId: any, quantity = 1) => {
       if (success) setElement('clientActive', 1);
   }
 
-  /** cambia el cliente al producto al dicidir orden */
+  /** cambia el cliente al producto al decidir orden */
   const changeClient = async (id: string) => {
       await updateOrder(`orders/product/${id}/client`, { client: clientActive });
   }
@@ -105,7 +105,7 @@ const addNew = async (producId: any, quantity = 1) => {
       return await updateOrder(`orders/restaurant/${id}/name-table`, values);
   }
 
-  /** Agrega el envio a la orden de delivery */
+  /** Agrega el envío a la orden de delivery */
   const shipping = async (id: string, amount: number) => {
       return await updateOrder(`orders/restaurant/${id}/shipping`, { amount });
   }
@@ -116,12 +116,12 @@ const addNew = async (producId: any, quantity = 1) => {
       await updateOrder(`orders/restaurant/${id}/option`, values, false);
   }
 
-  /** Agrega una opcion del catalogo a un producto ya marcado (va en la cola de productos) */
+  /** Agrega una opción del catálogo a un producto ya marcado (va en la cola de productos) */
   const addProductOption = (id: string, productId: string, variantId: string) => enqueueProductRequest(() =>
       productOption(`orders/restaurant/${id}/product/${productId}/options`, { variant_id: variantId })
   );
 
-  /** Quita una opcion de un producto */
+  /** Quita una opción de un producto */
   const removeProductOption = (id: string, optionId: string) => enqueueProductRequest(() =>
       productOption(`orders/restaurant/${id}/product-options/${optionId}`)
   );
@@ -172,7 +172,7 @@ const pay = async (data: any) => {
             }
     let values = {
       cash: data.cash || 0,
-      payment_type: payMethodNew, // efectivo, tarjeta, transferencia, cheque, credito
+      payment_type: payMethodNew, // efectivo, tarjeta, transferencia, cheque, crédito
       invoice_type_id: order?.invoice_type_id,
       client_active: clientActive, // Cliente activo para asignar producto
       client_number: null
@@ -195,7 +195,7 @@ const paySplit = async (data: any) => {
             }
     let values = {
       cash: data.cash || 0,
-      payment_type: payMethod, // efectivo, tarjeta, transferencia, cheque, credito
+      payment_type: payMethod, // efectivo, tarjeta, transferencia, cheque, crédito
       invoice_type_id: order?.invoice_type_id,
       client_active: clientActive, // Cliente activo para asignar producto
       client_number: clientActive

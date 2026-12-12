@@ -26,7 +26,7 @@ export function CreateReturnModal(props: CreateReturnModalI) {
   const { loadingOrder, fetchOrder } = useInvoiceDetailsStore();
   const [quantities, setQuantities] = useState<Record<string, string>>({});
   const [isSending, setIsSending] = useState(false);
-  // motivo del ultimo intento fallido: queda visible en el modal (el toast desaparece a los pocos segundos)
+  // motivo del último intento fallido: queda visible en el modal (el toast desaparece a los pocos segundos)
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // los productos agrupados (group_by) no van como items en el DTE, no se pueden retornar
@@ -48,7 +48,7 @@ export function CreateReturnModal(props: CreateReturnModalI) {
   }, [isShow, record?.id]);
 
   const quantityOf = (product: any) => Number(quantities[product.id]) || 0;
-  // el total de la linea incluye impuestos y descuento: se toma la parte proporcional a la cantidad retornada
+  // el total de la línea incluye impuestos y descuento: se toma la parte proporcional a la cantidad retornada
   const lineTotal = (product: any) => {
     const quantity = Number(product.quantity) || 0;
     return quantity ? (Number(product.total) * quantityOf(product)) / quantity : 0;

@@ -15,7 +15,7 @@ export default function Page() {
         </div>
     </div>
     <div className="md:col-span-6">
-        <ViewTitle text="Ultimas remesas" />
+        <ViewTitle text="Últimas remesas" />
         <div className="p-4">
           <RemittancesTable />
         </div>

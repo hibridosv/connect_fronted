@@ -68,7 +68,7 @@ export function TableCard({ record }: TableCardProps) {
               <>
                 <TbClock className="w-3 h-3 shrink-0 text-danger" />
                 <span className="text-2xs font-semibold tabular-nums">
-                  {/* la mesa unida cuenta el tiempo desde que se ocupo la principal */}
+                  {/* la mesa unida cuenta el tiempo desde que se ocupó la principal */}
                   <TablesTime record={principal ?? record} isShow={true} rowSearch="updated_at" />
                 </span>
               </>

@@ -38,7 +38,7 @@ const transferAcceptStore = create<TransferAcceptStoreI>((set, get) => ({
     const tenant = useConfigStore.getState().tenant;
     set({ loading: true });
     try {
-      // Solo las ultimas 50; la tabla y el resumen esperan una lista, no la paginacion
+      // Solo las últimas 50; la tabla y el resumen esperan una lista, no la paginación
       const response = await getServices(`transfers?sort=-created_at&filter[to_tenant_id]==${tenant.id}&included=products,to,from&perPage=50&page=1`);
       set({ transfers: response.data.data.data });
     } catch (error) {
@@ -133,7 +133,7 @@ const transferAcceptStore = create<TransferAcceptStoreI>((set, get) => ({
     }
   },
 
-  // Recarga el detalle sin mostrar errores: el toast ya dice si la accion se hizo o no
+  // Recarga el detalle sin mostrar errores: el toast ya dice si la acción se hizo o no
   reloadSelected: async () => {
     const selected = get().selectedTransfer;
     if (!selected) return;

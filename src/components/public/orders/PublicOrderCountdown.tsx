@@ -5,7 +5,7 @@ export interface PublicOrderCountdownI {
   expiresAt: number;
 }
 
-/** Cuenta regresiva del enlace: se pone roja en el ultimo minuto */
+/** Cuenta regresiva del enlace: se pone roja en el último minuto */
 export function PublicOrderCountdown({ expiresAt }: PublicOrderCountdownI) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {

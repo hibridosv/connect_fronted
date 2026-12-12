@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useDownloadLink } from '../useDownloadLink';
 import useToastMessageStore from '@/stores/toastMessageStore';
 
-// Avance de una exportacion que billing avisa por Reverb (ExportProgressEvent), por id de descarga
+// Avance de una exportación que billing avisa por Reverb (ExportProgressEvent), por id de descarga
 export interface DownloadProgress { processed: number; total: number }
 
 export function useDownloadsLogic(url: string) {

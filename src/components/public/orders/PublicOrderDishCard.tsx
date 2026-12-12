@@ -11,7 +11,7 @@ export interface PublicOrderDishCardI {
   onChoose: (dish: PublicDish) => void;
 }
 
-/** Tarjeta de un platillo del menu: foto, descripcion, precio y boton para agregar */
+/** Tarjeta de un platillo del menu: foto, descripción, precio y boton para agregar */
 export function PublicOrderDishCard({ dish, index, quantity, justAdded, money, onChoose }: PublicOrderDishCardI) {
   return (
     <button onClick={() => onChoose(dish)} style={{ animationDelay: `${Math.min(index, 10) * 40}ms` }}

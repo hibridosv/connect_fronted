@@ -13,7 +13,7 @@ export interface ChatbotWhatsappConnectionI {
   onLogout: () => Promise<boolean>;
 }
 
-/** Evolution: vincular el numero del negocio escaneando el QR, o desvincularlo para usar otro */
+/** Evolution: vincular el número del negocio escaneando el QR, o desvincularlo para usar otro */
 export function ChatbotWhatsappConnection({ connection, qr, loadingQr, closing, onLogout }: ChatbotWhatsappConnectionI) {
   const [confirming, setConfirming] = useState(false);
   const linked = connection.status === 'open';

@@ -105,7 +105,7 @@ export function RestaurantMenuTable() {
           <DropdownItem onClick={() => handleOpenCategoryModal(record)}>
             <span className="flex justify-items-start">
               <span className="mt-1"><BiCategory /></span>
-              <span className="ml-2">Cambiar Categorias</span>
+              <span className="ml-2">Cambiar Categorías</span>
             </span>
           </DropdownItem>
           <DropdownItem onClick={() => handleOpenPanelModal(record)}>
@@ -158,7 +158,7 @@ export function RestaurantMenuTable() {
             <tr>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle">IMG</th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Nombre </th>
-              <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Categoria </th>
+              <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Categoría </th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Modificadores</th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Panel</th>
               <th scope="col" className="px-6 py-3 font-bold tracking-wider border-r border-bg-subtle whitespace-nowrap">Precio</th>

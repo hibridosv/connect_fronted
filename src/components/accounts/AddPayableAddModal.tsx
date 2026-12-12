@@ -93,7 +93,7 @@ export function AddPayableAddModal({ onClose, isShow }: AddPayableModal) {
 
 
                 { watch("payment_type") != PaymentType.CASH && <div className="w-full px-3 mb-4">
-                    <label htmlFor="cash_accounts_id" className="input-label mb-2"> Cuenta de tranferencia </label>
+                    <label htmlFor="cash_accounts_id" className="input-label mb-2"> Cuenta de transferencia </label>
                     <div className="relative">
                         <select
                               defaultValue={accounts && accounts.length > 0 ? accounts[0].id : 0}
@@ -193,10 +193,10 @@ export function AddPayableAddModal({ onClose, isShow }: AddPayableModal) {
         <div className="flex justify-end gap-4">
         {
           activeConfig && activeConfig.includes("payable-credit-notes") && 
-          <Button preset={payableRecord?.notes?.length ? Preset.accept : Preset.add} text={payableRecord?.notes?.length ? `Notas de credito (${payableRecord.notes.length})` : "Agregar Nota de credito"}
+          <Button preset={payableRecord?.notes?.length ? Preset.accept : Preset.add} text={payableRecord?.notes?.length ? `Notas de crédito (${payableRecord.notes.length})` : "Agregar Nota de crédito"}
           onClick={()=>{openModal('creditNoteAdd'); }} />
         }
-        {/* el servidor solo impide eliminar con abonos activos; las notas activas tambien son abonos */}
+        {/* el servidor solo impide eliminar con abonos activos; las notas activas también son abonos */}
         { !payableRecord?.payments?.some((payment: any) => payment.status == ActiveStatus.ACTIVE) &&
         <Button preset={deleting ? Preset.loading : Preset.danger}  text="ELIMINAR CUENTA" style="mr-2" onClick={deletePayableAccount} disabled={deleting} />}
         <Button onClick={onClose} preset={Preset.close} disabled={deleting} />

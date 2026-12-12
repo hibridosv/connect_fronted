@@ -154,7 +154,7 @@ const ordersRestaurantsStore = create<ordersRestaurantsStoreI>(() => ({
     },
 
   saveOrder: async (url, data) => {
-    // Solo guarada el estadp de la orden para enviar comandas
+    // Solo guarada el estado de la orden para enviar comandas
         ordersStore.setState({ saving: true });
         try {
             const response = await updateService(url, data);
@@ -243,7 +243,7 @@ const ordersRestaurantsStore = create<ordersRestaurantsStoreI>(() => ({
   },
 
 
-  // agrega (con data) o quita (sin data) una opcion de un producto ya marcado
+  // agrega (con data) o quita (sin data) una opción de un producto ya marcado
   productOption: async (url: string, data?: any) => {
     ordersStore.setState({ sending: true });
     try {

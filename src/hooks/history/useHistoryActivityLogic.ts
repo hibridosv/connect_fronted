@@ -7,7 +7,7 @@ import { DateTime } from 'luxon';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import useToastMessageStore from '@/stores/toastMessageStore';
 
-// Historial de acciones: filtros (modulo, accion, usuario) en el DateRange y paginado
+// Historial de acciones: filtros (modulo, acción, usuario) en el DateRange y paginado
 export function useHistoryActivityLogic(currentPage: string) {
     const [ history, setHistory ] = useState<any>(null);
     const [ filters, setFilters ] = useState<ActivityLogFilters | null>(null);

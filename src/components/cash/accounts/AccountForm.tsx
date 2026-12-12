@@ -21,7 +21,7 @@ export function AccountForm() {
               <div className="flex flex-wrap -mx-3 mb-6">
 
               <div className="w-full md:w-full px-3 mb-2">
-                    <label htmlFor="account" className="input-label">Nombre o numero de cuenta *</label>
+                    <label htmlFor="account" className="input-label">Nombre o número de cuenta *</label>
                     <input type="text" id="account" {...register("account")} className="input" />
                 </div>
 

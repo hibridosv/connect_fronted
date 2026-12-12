@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { AiFillCloseCircle } from "react-icons/ai";
 import { TbPointFilled } from "react-icons/tb";
 
-const SHIPPING_COD = 9999999998; // envio de delivery
+const SHIPPING_COD = 9999999998; // envío de delivery
 const EXTRAS_COD = 9999999999; // venta especial / extras
 
 export interface ProductOptionsEditModalI {
@@ -22,7 +22,7 @@ export interface ProductOptionsEditModalI {
   isShow: boolean;
 }
 
-/** Agrega o quita opciones del catalogo a un producto que ya esta en la orden */
+/** Agrega o quita opciones del catálogo a un producto que ya esta en la orden */
 export function ProductOptionsEditModal(props: ProductOptionsEditModalI) {
   const { onClose, isShow } = props;
   const { order, sending } = ordersStore();
@@ -57,7 +57,7 @@ export function ProductOptionsEditModal(props: ProductOptionsEditModalI) {
     if (!product || sending) return;
     const previousIds = order.invoiceproducts.map((record: any) => record.id);
     const added = await addProductOption(order.id, product.id, variantId);
-    // si el producto estaba agrupado el backend separa una unidad: se sigue con la linea nueva
+    // si el producto estaba agrupado el backend separa una unidad: se sigue con la línea nueva
     if (added && product.quantity > 1) {
       const newLine = ordersStore.getState().order?.invoiceproducts?.find((record: any) => !previousIds.includes(record.id));
       if (newLine) setProductId(newLine.id);

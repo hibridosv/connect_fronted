@@ -39,7 +39,7 @@ export function TransfersForm() {
 
 
                 <div className="w-full md:w-full px-3 mb-2">
-                    <label htmlFor="cash_accounts_id" className="input-label"> Cuenta de tranferencia </label>
+                    <label htmlFor="cash_accounts_id" className="input-label"> Cuenta de transferencia </label>
                     <select defaultValue={accounts && accounts && accounts.length > 0 ? accounts[0].id : 0} 
                     id="cash_accounts_id" {...register("cash_accounts_id", { required: true })} className="input-select" >
                         {accounts?.map((value: any) => {

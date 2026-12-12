@@ -49,7 +49,7 @@ export default function Page() {
           {
             loading &&
             <div className="flex flex-col items-center">
-            <Alert type="info" text="En este momento se estan importanto los productos, por favor no salga de esta pagina y espere que el proceso haya finalizado, es probable que esto tarde unos pocos minutos"  className="m-4"  />
+            <Alert type="info" text="En este momento se están importando los productos, por favor no salga de esta página y espere que el proceso haya finalizado, es probable que esto tarde unos pocos minutos"  className="m-4"  />
             <Spinner size={24} color="current" />
             </div>
           }
@@ -67,7 +67,7 @@ export default function Page() {
 
         {
           !loading &&uploads?.data && uploads.data.length === 0 &&
-            <Alert type="info" text="La importacion finalizó pero sin nuevos productos agregados, es posible que estos productos ya esten registrados en su sistema, por favor revise su inventario"  className="m-4" />
+            <Alert type="info" text="La importación finalizó pero sin nuevos productos agregados, es posible que estos productos ya estén registrados en su sistema, por favor revise su inventario"  className="m-4" />
           }
         </div>
         <div className="flex flex-col items-center col-span-3 m-4">

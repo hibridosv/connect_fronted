@@ -21,7 +21,7 @@ export default function Page() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-10 pb-4 md:pb-10">
     <div className="md:col-span-7 md:border-r md:border-primary">
-        <ViewTitle text="Listado de ordenes por usuario" />
+        <ViewTitle text="Listado de órdenes por usuario" />
         <div className="p-4">
           <HistoryByUserTable records={history} isLoading={isLoading} />
         </div>

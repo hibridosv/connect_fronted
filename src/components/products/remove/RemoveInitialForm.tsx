@@ -19,7 +19,7 @@ export function RemoveInitialForm() {
                     <div className="md:col-span-2">
                         <label htmlFor="type" className="block text-sm font-bold text-text-muted mb-1">Tipo de Salida</label>
                         <select id="type" {...register("type")} className="input-select" >
-                            <option value={1}> Averia </option>
+                            <option value={1}> Avería </option>
                             <option  value={2}> Traslado </option>
                             <option  value={3}> Devolución </option>
                             <option  value={4}> Cambio </option>

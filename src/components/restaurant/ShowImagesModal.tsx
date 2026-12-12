@@ -16,7 +16,7 @@ export interface ShowImagesModalI {
   onClose: () => void;
   isShow: boolean;
   nameImage?: string;
-  onSelect?: (item: any) => void; // funcion que se ejecuta al seleccionar imagen
+  onSelect?: (item: any) => void; // función que se ejecuta al seleccionar imagen
 }
 
 
@@ -80,7 +80,7 @@ export function ShowImagesModal(props: ShowImagesModalI) {
       </Modal.Body>
       <Modal.Footer>
         <div className="flex items-center justify-between w-full">
-            <SearchInput handleSearchTerm={handleSearchTerm} placeholder="Buscar imagenes" animating={loading} />
+            <SearchInput handleSearchTerm={handleSearchTerm} placeholder="Buscar imágenes" animating={loading} />
             <Button onClick={onClose} preset={Preset.close} disabled={false} /> 
         </div>
       </Modal.Footer>

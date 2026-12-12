@@ -16,7 +16,7 @@ import { CreditBalanceStatus, CreditFrequency, CreditModality, InstallmentStatus
 
   export const isInstallments = (credit: any): boolean => Number(credit?.modality) === CreditModality.INSTALLMENTS;
 
-  // lo que el cliente paga: total menos retencion y notas de credito (amount); en cuotas, la prima mas las cuotas con su interes y la mora
+  // lo que el cliente paga: total menos retención y notas de crédito (amount); en cuotas, la prima más las cuotas con su interes y la mora
   export const creditTotal = (credit: any): number => isInstallments(credit)
     ? Number(credit?.down_payment ?? 0) + Number(credit?.total_amount ?? 0)
       + (credit?.installments ?? []).reduce((total: number, installment: any) => total + Number(installment.late_fee ?? 0), 0)
@@ -31,18 +31,18 @@ import { CreditBalanceStatus, CreditFrequency, CreditModality, InstallmentStatus
 
   export const overdueInstallments = (credit: any): any[] => pendingInstallments(credit).filter((installment: any) => installment.due_date < today());
 
-  // las que vencen hoy o antes: el abono las cubre primero; lo demas es adelanto y va a las ultimas cuotas
+  // las que vencen hoy o antes: el abono las cubre primero; lo demas es adelanto y va a las últimas cuotas
   export const dueInstallments = (credit: any): any[] => pendingInstallments(credit).filter((installment: any) => installment.due_date <= today());
 
   export const nextInstallment = (credit: any): any | null => pendingInstallments(credit)[0] ?? null;
 
-  // lo que se cobra en el abono: las cuotas vencidas y la proxima por vencer; las demas se pueden adelantar o no
+  // lo que se cobra en el abono: las cuotas vencidas y la próxima por vencer; las demas se pueden adelantar o no
   export const installmentsToShow = (credit: any): any[] => {
     const upcoming = pendingInstallments(credit).find((installment: any) => installment.due_date > today());
     return [...dueInstallments(credit), ...(upcoming ? [upcoming] : [])];
   };
 
-  // lo que liquida el credito hoy: lo vencido mas el capital pendiente de las cuotas que aun no vencen (su interes se condona)
+  // lo que liquida el crédito hoy: lo vencido más el capital pendiente de las cuotas que aún no vencen (su interés se condona)
   export const payoffAmount = (credit: any): number => {
     const cents = pendingInstallments(credit).reduce((total: number, installment: any) => total + (installment.due_date <= today()
       ? Math.round(Number(installment.balance) * 100)
@@ -52,7 +52,7 @@ import { CreditBalanceStatus, CreditFrequency, CreditModality, InstallmentStatus
 
   export const sumBalance = (installments: any[]): number => Math.round(installments.reduce((total, installment) => total + Number(installment.balance), 0) * 100) / 100;
 
-  // frecuencia => campo de la configuracion de creditos que la habilita
+  // frecuencia => campo de la configuración de créditos que la habilita
   export const frequencySettings: Record<number, 'allow_daily' | 'allow_weekly' | 'allow_biweekly' | 'allow_monthly'> = {
     [CreditFrequency.DAILY]: 'allow_daily',
     [CreditFrequency.WEEKLY]: 'allow_weekly',

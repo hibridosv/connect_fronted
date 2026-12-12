@@ -7,7 +7,7 @@ export interface CodeRequest {
   // Extendido por el administrador: no se consume al usarlo y sirve hasta que vence
   reusable: boolean;
   extensions: number;
-  // El usuario ya valido el codigo reutilizable; pasa sin volver a escribirlo
+  // El usuario ya validó el código reutilizable; pasa sin volver a escribirlo
   verified: boolean;
   // Solo viene en el listado del administrador (code-view)
   code?: string;

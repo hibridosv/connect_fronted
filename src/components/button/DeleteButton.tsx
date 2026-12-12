@@ -7,8 +7,8 @@ export interface DeleteButtonProps {
   id: string;
   disabled: boolean;
   onDeleteConfirm: (id: string) => void;
-  onDelete?: () => void; // funcion que se ejecuta al hacer click en eliminar, se pasa el id del elemento a eliminar
-  url?: string; // url relativa, se concatenará con el id para formar la url completa eje: products/${id} si no se provee solo se parasa  el id al onDeleteConfirm
+  onDelete?: () => void; // función que se ejecuta al hacer click en eliminar, se pasa el id del elemento a eliminar
+  url?: string; // url relativa, se concatenará con el id para formar la url completa eje: products/${id} si no se provee solo se pasa  el id al onDeleteConfirm
   urlFull?: string; // url completa para casos especiales, si se provee esta prop, se usará en lugar de concatenar url + id
   text?: string;
   header?: string;

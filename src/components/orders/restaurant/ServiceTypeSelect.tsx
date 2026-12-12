@@ -75,7 +75,7 @@ export function ServiceTypeSelect(props: ServiceTypeSelectI) {
           }
           { isQuick && permissionQuick &&
           <div className={`w-full font-medium clickeable-table ${serviceType == OrderType.QUICK_SALE ? 'bg-bg-subtle text-text-base cursor-not-allowed' : 'bg-secondary text-text-inverted'} items-center text-center`} 
-          onClick={sending ? ()=>{} : ()=> handleSelected(OrderType.QUICK_SALE)}>Venta Rapida</div> 
+          onClick={sending ? ()=>{} : ()=> handleSelected(OrderType.QUICK_SALE)}>Venta Rápida</div> 
           }
           { isHere && permissionHere &&
           <div className={`w-full font-medium clickeable-table ${serviceType == OrderType.TABLE_SERVICE ? 'bg-bg-subtle text-text-base' : 'bg-secondary text-text-inverted'} items-center text-center`} 

@@ -73,7 +73,7 @@ export function ContactDetailsSV(props: ContactDetailsSVPropd) {
 
           {record?.id_number && (
             <div>
-              <div className="text-text-muted text-xs uppercase font-medium">Numero de documento</div>
+              <div className="text-text-muted text-xs uppercase font-medium">Número de documento</div>
               <div className="text-text-base text-sm font-semibold">{formatDuiWithAll(record?.id_number)}</div>
             </div>
           )}
@@ -179,7 +179,7 @@ export function ContactDetailsSV(props: ContactDetailsSVPropd) {
 
           {activeConfig && activeConfig.includes("contact-country") && record?.country && (
             <div>
-              <div className="text-text-muted text-xs uppercase font-medium">Pais</div>
+              <div className="text-text-muted text-xs uppercase font-medium">País</div>
               <div className="text-text-base text-sm font-semibold">{getCountryNameByCode(`${record?.country}`, countries)}</div>
             </div>
           )}

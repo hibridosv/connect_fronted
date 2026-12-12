@@ -39,7 +39,7 @@ export default function Page() {
           </div>
       </div>
       <div className="md:col-span-6">
-          <ViewTitle text="Ultimos Registros" />
+          <ViewTitle text="Últimos Registros" />
           <div className="p-4">
             <LastRegistersTable />
             { !product &&  <Pagination records={products} handlePageNumber={handlePageNumber } /> }

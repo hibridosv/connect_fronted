@@ -29,7 +29,7 @@ export async function postFormData(endpoint: string, formData: FormData) {
 }
 
 export async function postForPrint(url = '', method = 'POST', data = {}) {
-    // Esta peticion debe llevar toda la url por parametros
+    // Esta petición debe llevar toda la url por parámetros
         try {
           await fetch(`${url}`, {
             method: method,

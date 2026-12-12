@@ -23,7 +23,7 @@ export interface ActivityLog {
   subject_id: string | null;
   user_id: string;
   is_root: boolean;
-  // Codigo de autorizacion usado para desbloquear la accion (ya va en la descripcion)
+  // Código de autorización usado para desbloquear la acción (ya va en la descripción)
   code_request_id: string | null;
   code_request?: { id: string; permission: string } | null;
   properties: ActivityLogChanges | null;

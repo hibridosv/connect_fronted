@@ -73,7 +73,7 @@ export function HistoryClosureTable(props: HistoryClosureTableI) {
         </table>
           <div className="w-full flex justify-center gap-4 p-4 mx-4 my-4 bg-bg-content rounded-lg shadow-sm border border-bg-subtle text-center">
             <div>
-                <p className="text-sm text-text-muted">Numero total cortes: </p>
+                <p className="text-sm text-text-muted">Número total cortes: </p>
                 <p className="text-lg font-semibold text-text-base">{ records.length }</p>
             </div>
           </div>

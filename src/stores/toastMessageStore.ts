@@ -7,7 +7,7 @@ interface ToastMessageState {
   clearMessage: () => void;
   setError: (error: any) => void;
   clearError: () => void;
-  // aviso neutro, p. ej. una busqueda sin resultados (type 'empty' de connect)
+  // aviso neutro, p. ej. una búsqueda sin resultados (type 'empty' de connect)
   setInfo: (info: string | null) => void;
   clearInfo: () => void;
 }

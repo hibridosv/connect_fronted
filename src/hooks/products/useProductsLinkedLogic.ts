@@ -10,7 +10,7 @@ import { ProductType, ActiveStatus } from '@/services/enums';
 
 export function useProductLinkedLogic(currentPage: any, searchTerm: string, sortBy: string, product: any, isShow: boolean) {
   const { loadProducts } = useProductStore()
-  // ultima busqueda pedida; es un ref (no estado) para no volver a disparar el efecto
+  // última búsqueda pedida; es un ref (no estado) para no volver a disparar el efecto
   const lastQuery = useRef<string | null>(null);
   const [ products, setProducts ] = useState([]) as any;
   const { openLoading, closeLoading } = useStateStore();
@@ -38,7 +38,7 @@ export function useProductLinkedLogic(currentPage: any, searchTerm: string, sort
             setProducts([]);
         } else {
             const query = `${searchTerm}|${sortBy}`;
-            // busqueda u orden nuevo: vuelve a la pagina 1
+            // búsqueda u orden nuevo: vuelve a la página 1
             const page = query !== lastQuery.current ? "&page=1" : currentPage;
             lastQuery.current = query;
             fetchData(`products?sort=${sortBy}&filterWhere[status]==${ActiveStatus.ACTIVE}&filterWhere[is_restaurant]==0&filterWhere[product_type]=!${ProductType.COMPOUND}&perPage=10${page}${searchTerm}`)

@@ -6,9 +6,9 @@ import restauranMenuStore from '@/stores/orders/restauranMenuStore'
 import { useEffect } from 'react'
 
 /**
- * Escucha los cambios del menu del restaurante hechos por otros usuarios y lo marca para recargar.
- * Se monta en el Navbar para que el menu guardado en el storage no quede desactualizado aunque el usuario no este en la pantalla de ordenes.
- * El usuario que hizo el cambio se ignora: manageRestaurantStore ya limpia su menu.
+ * Escucha los cambios del menú del restaurante hechos por otros usuarios y lo marca para recargar.
+ * Se monta en el Navbar para que el menú guardado en el storage no quede desactualizado aunque el usuario no este en la pantalla de órdenes.
+ * El usuario que hizo el cambio se ignora: manageRestaurantStore ya limpia su menú.
  */
 export function useMenuSyncLogic() {
   const { tenant, user } = useConfigStore()

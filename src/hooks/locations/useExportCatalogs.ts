@@ -5,7 +5,7 @@ export interface CatalogEntry {
   name: string;
 }
 
-// Catalogo CAT-027 del Ministerio de Hacienda (recinto fiscal: aduanas y zonas francas)
+// Catálogo CAT-027 del Ministerio de Hacienda (recinto fiscal: aduanas y zonas francas)
 export const useRecintosFiscales = () => {
   const [recintos, setRecintos] = useState<CatalogEntry[] | null>(null);
 
@@ -19,7 +19,7 @@ export const useRecintosFiscales = () => {
   return { recintos };
 };
 
-// Catalogo CAT-028 del Ministerio de Hacienda (regimen de exportacion)
+// Catálogo CAT-028 del Ministerio de Hacienda (regimen de exportación)
 export const useRegimenesExportacion = () => {
   const [regimenes, setRegimenes] = useState<CatalogEntry[] | null>(null);
 

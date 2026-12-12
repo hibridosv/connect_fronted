@@ -40,7 +40,7 @@ const restauranMenuStore = create(
       },
 
 
-    // Marca el menu como desactualizado sin borrarlo: se sigue mostrando y useMenuLogic lo vuelve a descargar
+    // Marca el menú como desactualizado sin borrarlo: se sigue mostrando y useMenuLogic lo vuelve a descargar
     invalidate: () => {
         set({ isLoaded: false });
       },

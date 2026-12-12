@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-10 pb-4 md:pb-10">
     <div className="md:col-span-7 md:border-r md:border-primary">
-        <ViewTitle text="Notas de envio" />
+        <ViewTitle text="Notas de envío" />
         <div className="p-4">
           <HistoryShippingNoteTable records={history} isLoading={isLoading} />
         </div>

@@ -66,11 +66,11 @@ const ErrorItem = ({ error }: { error: string }) => (
 export function DocumentErrorsModal(props: DocumentErrorsModalProps) {
   const { onClose, isShow, document, onResend } = props;
   const errors = useDocumentErrors(document);
-  // con un diagnostico conocido, el mensaje del MH queda plegado debajo de la causa y que hacer
+  // con un diagnóstico conocido, el mensaje del MH queda plegado debajo de la causa y que hacer
   const diagnosis = knownDiagnosis(document?.diagnosis);
   const hasDiagnosis = diagnosis.length > 0;
-  // se reenvia a mano si el diagnostico lo permite: 'no' lo resuelve soporte y 'auto' el sistema (problema de Hacienda)
-  // un rechazo definitivo (is_final_rejected, de mas de un mes) ya no se reenvia
+  // se reenvia a mano si el diagnóstico lo permite: 'no' lo resuelve soporte y 'auto' el sistema (problema de Hacienda)
+  // un rechazo definitivo (is_final_rejected, de más de un mes) ya no se reenvia
   const canResend = !!onResend && !document?.is_final_rejected && hasDiagnosis && diagnosis.every((item) => item.resend === 'after_fix' || item.resend === 'as_is');
 
   return (

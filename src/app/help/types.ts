@@ -1,6 +1,6 @@
-// Tipos del manual de usuario de la pagina de ayuda (el contenido vive en help.json)
+// Tipos del manual de usuario de la página de ayuda (el contenido vive en help.json)
 
-/** Sistema para el que aplica una seccion (si no se indica, aplica a todos) */
+/** Sistema para el que aplica una sección (si no se indica, aplica a todos) */
 export type HelpSystem = 'products' | 'restaurant';
 
 /** Procedimiento paso a paso */
@@ -14,9 +14,9 @@ export interface HelpSubsection {
   title: string;
   /** Nombre del icono (ver icons.tsx) */
   icon: string;
-  /** Ruta de la pagina; solo rutas sin parametros para poder abrirla desde la guia */
+  /** Ruta de la página; solo rutas sin parámetros para poder abrirla desde la guía */
   route?: string;
-  /** Donde se encuentra en el menu lateral */
+  /** Dónde se encuentra en el menú lateral */
   menu?: string;
   description: string;
   guides?: HelpGuide[];
@@ -25,7 +25,7 @@ export interface HelpSubsection {
   tips?: string[];
   warnings?: string[];
   system?: HelpSystem;
-  /** Solo se muestra con esta configuracion principal activa (activeConfig), igual que el menu */
+  /** Solo se muestra con esta configuración principal activa (activeConfig), igual que el menú */
   feature?: string;
 }
 
@@ -37,7 +37,7 @@ export interface HelpSection {
   color: string;
   description?: string;
   system?: HelpSystem;
-  /** Solo se muestra con esta configuracion principal activa (activeConfig), igual que el menu */
+  /** Solo se muestra con esta configuración principal activa (activeConfig), igual que el menú */
   feature?: string;
   subsections: HelpSubsection[];
 }

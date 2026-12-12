@@ -14,7 +14,7 @@ interface ChatbotWhatsappStoreI {
   logout: () => Promise<boolean>;
 }
 
-/** Canal de WhatsApp del negocio. En Evolution connect pide a billing el estado y el QR para vincular el numero */
+/** Canal de WhatsApp del negocio. En Evolution connect pide a billing el estado y el QR para vincular el número */
 const chatbotWhatsappStore = create<ChatbotWhatsappStoreI>((set) => ({
   connection: null,
   qr: null,
@@ -48,7 +48,7 @@ const chatbotWhatsappStore = create<ChatbotWhatsappStoreI>((set) => ({
     }
   },
 
-  // desvincula el numero actual; despues se pide un QR nuevo
+  // desvincula el número actual; después se pide un QR nuevo
   logout: async () => {
     set({ closing: true });
     try {
