@@ -11,6 +11,7 @@ import { useForm } from "react-hook-form";
 import { OrderSpecialSalesTable } from "../common/OrderSpecialSalesTable";
 import { groupInvoiceProductsByCodSpecial } from "../utils";
 import { RestaurantMenu } from "./RestaurantMenu";
+import { OperationType } from '@/services/enums';
 
 export interface SpecialSalesRestaurantModalI {
   onClose: () => void;
@@ -29,9 +30,9 @@ export function SpecialSalesRestaurantModal(props: SpecialSalesRestaurantModalI)
   const { register, handleSubmit, formState: { errors } } = useForm({ mode: 'onTouched' });
   let special = order && order?.invoiceproducts && groupInvoiceProductsByCodSpecial(order);
   let optionsRadioButton: Option[] = [
-      { id: 1, name: "Gravado" },
-      { id: 2, name: "Exento" },
-      { id: 3, name: "No Sujeto" },
+      { id: OperationType.TAXED, name: "Gravado" },
+      { id: OperationType.EXEMPT, name: "Exento" },
+      { id: OperationType.NOT_SUBJECT, name: "No Sujeto" },
   ];
   const option = getElement('optionSelected');
 

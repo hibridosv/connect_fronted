@@ -18,12 +18,13 @@ import { countItemsWithStatus, getTotalOfItem } from "@/lib/utils";
 import accountReceivableStore from "@/stores/accounts/accountReceivableStore";
 import useModalStore from "@/stores/modalStorage";
 import useTempStorage from "@/stores/useTempStorage";
+import { CreditBalanceStatus } from '@/services/enums';
 
 export default function Page() {
   let optionsRadioButton: Option[] = [
     { id: 2, name: "Todos" },
-    { id: 0, name: "Pagadas" },
-    { id: 1, name: "Pendientes" },
+    { id: CreditBalanceStatus.PAID, name: "Pagadas" },
+    { id: CreditBalanceStatus.PENDING, name: "Pendientes" },
   ];
 
   const {currentPage, handlePageNumber} = usePagination("&page=1");

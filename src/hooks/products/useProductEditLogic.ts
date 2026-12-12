@@ -6,6 +6,7 @@ import useProductStore from '@/stores/products/productStore'
 import useStateStore from '@/stores/stateStorage'
 import useToastMessageStore from '@/stores/toastMessageStore'
 import { useEffect } from 'react'
+import { ProductType } from '@/services/enums';
 
 export function useProductEditLogic(id?: string, setValue?: any) {
 const { loadProduct, product } = useProductStore();
@@ -48,10 +49,10 @@ const { loadProduct, product } = useProductStore();
     openLoading("productForm");
       // el codigo, el stock y el tipo no se editan aqui; el costo solo en servicios
       const { cod, quantity, product_type, ...data } = formData;
-      if (product?.product_type != 2) delete data.unit_cost;
-      if (product?.product_type != 1) data.minimum_stock = 1;
+      if (product?.product_type != ProductType.SERVICE) delete data.unit_cost;
+      if (product?.product_type != ProductType.PRODUCT) data.minimum_stock = 1;
       // el checkbox solo existe con la config product-expires y en productos (tipo 1); sin ella no se toca el valor del producto
-      if (hasExpiresConfig && product?.product_type == 1) data.expires = data.expires ? 1 : 0; else delete data.expires;
+      if (hasExpiresConfig && product?.product_type == ProductType.PRODUCT) data.expires = data.expires ? 1 : 0; else delete data.expires;
     data.taxes = getCountryProperty(parseInt(system?.country)).taxes;
     try {
       const response = await updateService(`products/${id}`, data);

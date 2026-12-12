@@ -5,6 +5,7 @@ import SkeletonTable from "@/components/skeleton/skeleton-table";
 import { formatDate, formatHourAsHM } from "@/lib/date-formats";
 import { getTotalOfItem, numberToMoney } from "@/lib/utils";
 import useConfigStore from "@/stores/configStore";
+import { ActiveStatus } from '@/services/enums';
 
 
 export interface HistoryPaymentsTableI {
@@ -23,7 +24,7 @@ export function HistoryPaymentsTable(props: HistoryPaymentsTableI) {
   }
 
   const listItems = records.map((record: any) => (
-    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == 0 && '!bg-danger/20'}`}>
+    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == ActiveStatus.INACTIVE && '!bg-danger/20'}`}>
       <td className="px-3 py-2 whitespace-nowrap font-medium text-primary hover:underline">
         { formatDate(record?.created_at) } { formatHourAsHM(record?.created_at)}
       </td>

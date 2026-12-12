@@ -7,16 +7,17 @@ import { useCreditSettingsLogic } from '@/hooks/settings/useCreditSettingsLogic'
 import SettingsCreditTemplates from './SettingsCreditTemplates';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { CreditFrequency, InterestMethod, LateFeeType } from '@/services/enums';
 
 interface SettingsCreditFormProps {
   changes: boolean;
 }
 
 const frequencies = [
-  { name: 'allow_daily', label: 'Diaria' },
-  { name: 'allow_weekly', label: 'Semanal' },
-  { name: 'allow_biweekly', label: 'Cada 15 días' },
-  { name: 'allow_monthly', label: 'Mensual' },
+  { name: 'allow_daily', value: CreditFrequency.DAILY, label: 'Diaria' },
+  { name: 'allow_weekly', value: CreditFrequency.WEEKLY, label: 'Semanal' },
+  { name: 'allow_biweekly', value: CreditFrequency.BIWEEKLY, label: 'Cada 15 días' },
+  { name: 'allow_monthly', value: CreditFrequency.MONTHLY, label: 'Mensual' },
 ];
 
 export default function SettingsCreditForm({ changes }: SettingsCreditFormProps) {
@@ -61,8 +62,8 @@ export default function SettingsCreditForm({ changes }: SettingsCreditFormProps)
   );
 
   const allowedFrequencies = frequencies
-    .map((frequency, index) => (settings[frequency.name as keyof typeof settings] ? index + 1 : 0))
-    .filter((frequency) => frequency > 0);
+    .filter((frequency) => settings[frequency.name as keyof typeof settings])
+    .map((frequency) => frequency.value);
 
   return (
     <div>
@@ -131,12 +132,12 @@ export default function SettingsCreditForm({ changes }: SettingsCreditFormProps)
                 <p className="text-text-muted">Ej.: $600 en 6 cuotas mensuales al 3 %: simple $118 por cuota ($108 de interés); sobre saldo $110.76 ($64.56).</p>
               </>)}
               <select id="interest_method" className="input-select" disabled={disabled} {...register('interest_method', { valueAsNumber: true })}>
-                <option value={0}>Sin interés</option>
-                <option value={1}>Simple (sobre el monto inicial)</option>
-                <option value={2}>Sobre saldo</option>
+                <option value={InterestMethod.NONE}>Sin interés</option>
+                <option value={InterestMethod.SIMPLE}>Simple (sobre el monto inicial)</option>
+                <option value={InterestMethod.DECLINING}>Sobre saldo</option>
               </select>
             </div>
-            {interestMethod > 0 && <div>
+            {interestMethod > InterestMethod.NONE && <div>
               {labelWithTip('interest_rate', 'Tasa mensual (%)', <>
                 <p>Siempre es mensual. En otras frecuencias se convierte: semanal = tasa × 12 / 52, cada 15 días = tasa × 12 × 15 / 365, diaria = tasa × 12 / 365.</p>
               </>)}
@@ -152,14 +153,14 @@ export default function SettingsCreditForm({ changes }: SettingsCreditFormProps)
                 <p>Un usuario con permiso puede condonarla desde el abono.</p>
               </>)}
               <select id="late_fee_type" className="input-select" disabled={disabled} {...register('late_fee_type', { valueAsNumber: true })}>
-                <option value={0}>Sin mora</option>
-                <option value={1}>Monto fijo por cuota vencida</option>
-                <option value={2}>Porcentaje de la cuota vencida</option>
+                <option value={LateFeeType.NONE}>Sin mora</option>
+                <option value={LateFeeType.FIXED}>Monto fijo por cuota vencida</option>
+                <option value={LateFeeType.PERCENT}>Porcentaje de la cuota vencida</option>
               </select>
             </div>
-            {lateFeeType > 0 && <>
+            {lateFeeType > LateFeeType.NONE && <>
               <div>
-                <label htmlFor="late_fee_value" className="input-label">{lateFeeType === 1 ? 'Monto' : 'Porcentaje (%)'}</label>
+                <label htmlFor="late_fee_value" className="input-label">{lateFeeType === LateFeeType.FIXED ? 'Monto' : 'Porcentaje (%)'}</label>
                 <input id="late_fee_value" type="number" step="any" min={0} className="input" disabled={disabled} {...register('late_fee_value', { valueAsNumber: true })} />
               </div>
               <div>

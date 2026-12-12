@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react';
 import { useGetRequest } from '../request/useGetRequest';
+import { OrderStatus } from '@/services/enums';
 
 export function useSearchDocumentLogic(currentPage: any, searchTerm: string) {
   const { getRequest, responseData, loading } = useGetRequest();
@@ -15,7 +16,7 @@ export function useSearchDocumentLogic(currentPage: any, searchTerm: string) {
         // busqueda nueva: vuelve a la pagina 1
         const page = query !== lastQuery.current ? "&page=1" : currentPage;
         lastQuery.current = query;
-        getRequest(`orders?filterWhereIn[status]=3,4&included=invoiceAssigned,client,casheir&sort=-charged_at&perPage=15${page}${searchTerm}`, false)
+        getRequest(`orders?filterWhereIn[status]=${OrderStatus.PAID},${OrderStatus.CANCELED}&included=invoiceAssigned,client,casheir&sort=-charged_at&perPage=15${page}${searchTerm}`, false)
   }, [currentPage, searchTerm, getRequest])
 
   return { loading, responseData};

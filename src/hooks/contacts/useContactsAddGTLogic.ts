@@ -4,6 +4,7 @@ import useContactStore from '@/stores/ContactStore';
 import useToastMessageStore from '@/stores/toastMessageStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect } from 'react';
+import { ActiveStatus } from '@/services/enums';
 
 export function useContactsAddGTLogic(isShow: boolean, record: any, setValue: any, param: string = '') {
   const { createContact, loadContacts, updateContact } = useContactStore();
@@ -43,7 +44,7 @@ export function useContactsAddGTLogic(isShow: boolean, record: any, setValue: an
       }
       const url = getElement('isFromProducts')
         ? 'contacts?sort=-created_at&filterWhere[is_provider]==1&perPage=100&page=1'
-        : `contacts?sort=-created_at&included=employee&filterWhere[status]==1${param}&perPage=25&page=1`;
+        : `contacts?sort=-created_at&included=employee&filterWhere[status]==${ActiveStatus.ACTIVE}${param}&perPage=25&page=1`;
       await loadContacts(url);
       clearElement('isFromProducts');
     } catch (error) {

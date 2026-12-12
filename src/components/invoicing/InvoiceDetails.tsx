@@ -9,6 +9,7 @@ import { InvoiceDetailsSkeleton } from "../skeleton/InvoiceDetailsSkeleton";
 import { CreditNotesTable } from "./CreditNotesTable";
 import { ReturnsTable } from "./ReturnsTable";
 
+import { OrderStatus } from '@/services/enums';
 export interface InvoiceDetailsI {
   isLoading: boolean;
   order: any;
@@ -22,7 +23,7 @@ export interface InvoiceDetailsI {
 
 /** aviso de documento anulado, con quien lo anulo y cuando (los anulados antes de guardarlo no lo tienen) */
 export function DocumentCancelledAlert({ order }: { order: any }) {
-  if (order?.status !== 4) return null;
+  if (order?.status !== OrderStatus.CANCELED) return null;
   return (
     <Alert
       type="danger"

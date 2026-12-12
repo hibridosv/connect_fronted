@@ -14,6 +14,7 @@ import useTempStorage from "@/stores/useTempStorage";
 import { FaPen } from "react-icons/fa";
 import { MdBallot } from "react-icons/md";
 import { commissionTotal, sumarDiscount, sumarTotales } from "../utils";
+import { OperationType } from '@/services/enums';
 
 
 export interface OrderProductsTableI {
@@ -64,7 +65,7 @@ export function OrderProductsTable(props: OrderProductsTableI) {
             {/* { record.product.slice(0, 50) } */}
             <span className={`${!isOtherSales && 'clickeable-table ' } w-full`} 
             onClick={ isOtherSales ? ()=>{} : ()=> { openModal('productDetailsList'); setElement('productDetailsOnNavbar', record.cod); }}>
-            { record.product.slice(0, 50) } { record.operation_type == 2 && <span title="Exento" className="text-danger">(E)</span> }
+            { record.product.slice(0, 50) } { record.operation_type == OperationType.EXEMPT && <span title="Exento" className="text-danger">(E)</span> }
             </span>
             { isChangeName && <span title="Cambiar Nombre del producto" className="ml-2 clickeable-table" 
             onClick={()=> { setElement('rowToUpdate', 'product'); openModal('changeRow'); setElement('productSelected', record); }}><FaPen color="black" /></span> }

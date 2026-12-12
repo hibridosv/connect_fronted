@@ -1,6 +1,7 @@
 import { Switch } from '@/components/button/Switch';
 import useQuantityUnitStore from '@/stores/products/QuantityUnitStore';
 import { useEffect, useState } from 'react';
+import { ActiveStatus } from '@/services/enums';
 
 export default function SettingsQuantityUnitList() {
   const { quantityUnits, loading, loadQuantityUnits, updateQuantityUnit } = useQuantityUnitStore();
@@ -13,7 +14,7 @@ export default function SettingsQuantityUnitList() {
 
   const handleToggle = async (unit: any) => {
     setUpdatingId(unit.id);
-    const newStatus = unit.status === 1 ? 0 : 1;
+    const newStatus = unit.status === ActiveStatus.ACTIVE ? ActiveStatus.INACTIVE : ActiveStatus.ACTIVE;
     await updateQuantityUnit(unit.id, { status: newStatus });
     setUpdatingId(null);
   };
@@ -31,9 +32,9 @@ export default function SettingsQuantityUnitList() {
           <div key={unit.id} className={`flex items-center justify-between py-2.5 px-2 hover:bg-bg-subtle/30 transition-colors ${updatingId === unit.id ? 'opacity-60' : ''}`}>
             <span className="text-sm text-text-base">{unit.name}</span>
             <Switch
-              checked={unit.status === 1}
+              checked={unit.status === ActiveStatus.ACTIVE}
               onChange={() => handleToggle(unit)}
-              label={unit.status === 1 ? 'Activo' : 'Inactivo'}
+              label={unit.status === ActiveStatus.ACTIVE ? 'Activo' : 'Inactivo'}
               sizing="sm"
               disabled={updatingId === unit.id}
             />

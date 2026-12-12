@@ -16,6 +16,7 @@ import { RiMenuSearchFill } from "react-icons/ri";
 import { Dropdown } from "../dropDown/Dropdown";
 import { DropdownDivider } from "../dropDown/DropdownDivider";
 import { DropdownItem } from "../dropDown/DropdownItem";
+import { ActiveStatus } from '@/services/enums';
 
 
 
@@ -58,7 +59,7 @@ export function RestaurantMenuTable() {
           <span className="mt-1 ml-2">{record.menu_order?.special === 1 && <FaStar size={8} className="text-info" /> }</span>
           { record.restaurant?.whatsapp_enabled === 1 && <span className="mt-0.5 ml-2 text-success" title="Disponible en WhatsApp"><FaWhatsapp size={14} /></span> }
         </div>
-        { record.menu_order?.status === 0 && <div className="uppercase text-danger">Inhabilitado</div> }
+        { record.menu_order?.status === ActiveStatus.INACTIVE && <div className="uppercase text-danger">Inhabilitado</div> }
       </td>
       <td className="px-3 py-2 text-left whitespace-nowrap" >
         { record?.category?.name}
@@ -133,9 +134,9 @@ export function RestaurantMenuTable() {
           </DropdownItem>
           <DropdownDivider />
           <DropdownItem onClick={() => handleToggleStatus(record)}>
-            <span className={`flex justify-items-start font-semibold ${record.menu_order?.status === 0 ? 'text-success' : 'text-danger'}`}>
-              <span className="mt-1">{record.menu_order?.status === 0 ? <FaCheckCircle /> : <IoMdCloseCircleOutline />}</span>
-              <span className="ml-2">{record.menu_order?.status === 0 ? 'Habilitar Producto' : 'Inhabilitar Producto'}</span>
+            <span className={`flex justify-items-start font-semibold ${record.menu_order?.status === ActiveStatus.INACTIVE ? 'text-success' : 'text-danger'}`}>
+              <span className="mt-1">{record.menu_order?.status === ActiveStatus.INACTIVE ? <FaCheckCircle /> : <IoMdCloseCircleOutline />}</span>
+              <span className="ml-2">{record.menu_order?.status === ActiveStatus.INACTIVE ? 'Habilitar Producto' : 'Inhabilitar Producto'}</span>
             </span>
           </DropdownItem>
           <DropdownItem onClick={() => handleOpenDeleteModal(record)}>

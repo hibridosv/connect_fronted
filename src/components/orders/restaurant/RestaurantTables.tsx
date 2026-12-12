@@ -4,6 +4,7 @@ import ordersStore from '@/stores/orders/ordersStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect } from 'react';
 import { TableCard } from './TableCard';
+import { OrderType } from '@/services/enums';
 
 export function RestaurantTables() {
   const { order, tables } = ordersStore();
@@ -29,7 +30,7 @@ export function RestaurantTables() {
     // eslint-disable-next-line
   }, [tables]);
 
-  if (order?.invoiceproducts || serviceType != 2 || !selectedTables || selectedTable) return <></>;
+  if (order?.invoiceproducts || serviceType != OrderType.TABLE_SERVICE || !selectedTables || selectedTable) return <></>;
 
   const activeZoneId = selectedTables[0]?.restaurant_table_location_id;
 

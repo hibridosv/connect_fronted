@@ -8,6 +8,7 @@ import useConfigStore from "@/stores/configStore";
 import { DeleteButton } from "../button/DeleteButton";
 import { nameOfPaymentType } from "../orders/products/PayModal";
 import { statusPayment } from "./utils";
+import { PaymentType, ActiveStatus } from '@/services/enums';
 
 
 export interface AccountsPayablePaymentsTableI {
@@ -28,7 +29,7 @@ export function AccountsPayablePaymentsTable(props: AccountsPayablePaymentsTable
   const reversed = [...records].reverse();
 
   const listItems = reversed.map((record: any) => (
-    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == 0 && '!bg-danger/10'}`}>
+    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == ActiveStatus.INACTIVE && '!bg-danger/10'}`}>
       <td className="px-2 whitespace-nowrap font-medium text-primary">
         {formatDateAsDMY(record?.created_at)}  {formatHourAsHM(record?.created_at)}
       </td>
@@ -46,8 +47,8 @@ export function AccountsPayablePaymentsTable(props: AccountsPayablePaymentsTable
       </td>
       <td className={`px-2 flex justify-center whitespace-nowrap`}>
         <DeleteButton id={record.id} 
-        disabled={record.payment_type == 0 ||
-                  record?.status == 0 || 
+        disabled={record.payment_type == PaymentType.OTHER ||
+                  record?.status == ActiveStatus.INACTIVE || 
                   isDisabled || 
                   getFirstElement(reversed, "account_type", record?.account_type)?.id != record.id ||
                   deleting }

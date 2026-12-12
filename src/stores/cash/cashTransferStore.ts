@@ -2,6 +2,7 @@ import { createService, deleteService, getServices } from '@/services/services';
 import { create } from 'zustand';
 import useToastMessageStore from '../toastMessageStore';
 import cashAccountStore from './cashAccountStore';
+import { ActiveStatus } from '@/services/enums';
 
 
 
@@ -44,7 +45,7 @@ const cashTransferStore = create<cashTransferStoreI>((set) => ({
             const response = await createService("cash/transfers", data);
             set({ transfers: response.data.data, error: false });
             useToastMessageStore.getState().setMessage(response);
-            cashAccountStore.getState().loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==1`);
+            cashAccountStore.getState().loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==${ActiveStatus.ACTIVE}`);
             return true;
         } catch (error) {
             useToastMessageStore.getState().setError(error);
@@ -62,7 +63,7 @@ const cashTransferStore = create<cashTransferStoreI>((set) => ({
             const response = await deleteService(url); 
             set({ transfers: response.data.data, error: false });
             useToastMessageStore.getState().setMessage(response);
-            cashAccountStore.getState().loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==1`);
+            cashAccountStore.getState().loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==${ActiveStatus.ACTIVE}`);
         } catch (error) {
             useToastMessageStore.getState().setError(error);
             set({ error: true})

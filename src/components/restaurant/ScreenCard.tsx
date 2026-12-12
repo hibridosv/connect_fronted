@@ -9,6 +9,7 @@ import { FaClock, FaLock } from 'react-icons/fa';
 import { TbPointFilled } from 'react-icons/tb';
 import { deliveryTypeMap } from './utils';
 
+import { OrderStatus, OrderType, DeliveryType, ProductStationStatus } from '@/services/enums';
 interface ScreenCardProps {
   order: any;
   activeStation: number;
@@ -23,14 +24,14 @@ export function ScreenCard({ order, activeStation, processData }: ScreenCardProp
 
   const handleProcessOrder = () => {
     if (hasMultipleStations) return;
-    processData({ order: order?.id, status: 2, url: 'screen/order/process' });
+    processData({ order: order?.id, status: ProductStationStatus.DONE, url: 'screen/order/process' });
   };
 
   const handleProcessProduct = (productId: number) => {
     processData({
       order: order?.id,
       product: productId,
-      status: 2,
+      status: ProductStationStatus.DONE,
       url: 'screen/product/process',
     });
   };
@@ -56,12 +57,12 @@ export function ScreenCard({ order, activeStation, processData }: ScreenCardProp
               />
             )}
           </h3>
-          {order.status === 6 && (
+          {order.status === OrderStatus.DELETED && (
             <span className="status-warning text-xs font-bold px-2 py-1 rounded">ELIMINADA</span>
           )}
         </div>
         <p className="text-base font-semibold text-primary mt-1">
-          {order.order_type === 2 ? tableNames(order) : order.client?.name}
+          {order.order_type === OrderType.TABLE_SERVICE ? tableNames(order) : order.client?.name}
         </p>
         <div className="text-xs text-text-muted flex items-center mt-2">
           <FaClock size={12} className="text-danger mr-2 animate-spin" />
@@ -111,7 +112,7 @@ export function ScreenCard({ order, activeStation, processData }: ScreenCardProp
             <span className="font-medium truncate">{order.employee?.name}</span>
           </li>
           <li className="flex items-center overflow-hidden">
-            {order.delivery_type === 1 ? (
+            {order.delivery_type === DeliveryType.DINE_IN ? (
               <BiRestaurant className="mr-2 flex-shrink-0" size={16} />
             ) : (
               <BiCar className="mr-2 flex-shrink-0" size={16} />

@@ -13,6 +13,7 @@ import { CgSpinner } from "react-icons/cg";
 import { MdLock, MdLockOpen } from "react-icons/md";
 import { groupInvoiceProductsByCodAll, sumarOptionsTotal } from "../utils";
 
+import { OrderStatus } from '@/services/enums';
 export interface OrderDetailsModalI {
   onClose: () => void;
   isShow: boolean;
@@ -61,7 +62,7 @@ export function OrderDetailsModal(props: OrderDetailsModalI) {
   };
 
   // status 1: la tiene abierta opened_by, status 2: guardada y libre para abrir
-  const isOpened = order?.status == 1;
+  const isOpened = order?.status == OrderStatus.IN_PROCESS;
   const isMine = isOpened && order?.opened_by_id === user?.id;
   const tables = [order?.table, ...(order?.joinedTables ?? [])].filter(Boolean).map((table: any) => table.name).join(', ');
   const extras = order ? sumarOptionsTotal(order.invoiceproducts) : 0;

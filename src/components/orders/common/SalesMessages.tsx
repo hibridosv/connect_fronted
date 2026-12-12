@@ -7,6 +7,7 @@ import ordersStore from "@/stores/orders/ordersStore";
 import useTempStorage from "@/stores/useTempStorage";
 import { DteWarnings } from "./DteWarnings";
 import { hasLargeTaxpayerRetention, sumarTotalRetentionRenta, sumarTotalRetentionSujetoExcluido } from "../utils";
+import { PaymentType } from '@/services/enums';
 
 
 
@@ -14,7 +15,7 @@ export function SalesMessages() {
   const { order } = ordersStore();
   const { cashdrawer, tenant, system } = useConfigStore();
   const { getElement} = useTempStorage();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
 
   if (!order) return <></>
   
@@ -25,7 +26,7 @@ export function SalesMessages() {
     }
   let fieldsRequired = validateFields();
   let isSuspended = tenant?.status == 2 ? true : false;
-  const isCreditActive = payMethod == 5 && !order?.client_id;
+  const isCreditActive = payMethod == PaymentType.CREDIT && !order?.client_id;
 
   // Solo productos: líneas vendidas con precio neto (con descuento, sin IVA) menor al costo
   const belowCostProducts = isRestaurant(tenant?.system) ? [] : (order?.invoiceproducts ?? []).filter((p: any) => {
@@ -55,7 +56,7 @@ export function SalesMessages() {
               )}
             </div>
         
-        { (payMethod == 7 && isRestaurant(tenant?.system)) && 
+        { (payMethod == PaymentType.MIXED && isRestaurant(tenant?.system)) && 
           <Alert type="danger" text="Ingrese el monto en efectivo el resto se cobrara con tarjeta" isDismissible={false} className='my-1' />
         }
 

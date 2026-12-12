@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import cashAccountStore from '@/stores/cash/cashAccountStore';
 import cashTransferStore from '@/stores/cash/cashTransferStore';
+import { ActiveStatus } from '@/services/enums';
 
 
 export function useCashHistoryLogic(currentPage: string) {
@@ -9,7 +10,7 @@ export function useCashHistoryLogic(currentPage: string) {
 
 
     useEffect(() => {
-        loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==1`);
+        loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==${ActiveStatus.ACTIVE}`);
     }, [loadAccount]);
 
     useEffect(() => {

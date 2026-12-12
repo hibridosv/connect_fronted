@@ -6,6 +6,7 @@ import useStateStore from '@/stores/stateStorage';
 import useToastMessageStore from '@/stores/toastMessageStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect, useRef, useState } from 'react';
+import { ProductType, ActiveStatus } from '@/services/enums';
 
 export function useProductLinkedLogic(currentPage: any, searchTerm: string, sortBy: string, product: any, isShow: boolean) {
   const { loadProducts } = useProductStore()
@@ -40,14 +41,14 @@ export function useProductLinkedLogic(currentPage: any, searchTerm: string, sort
             // busqueda u orden nuevo: vuelve a la pagina 1
             const page = query !== lastQuery.current ? "&page=1" : currentPage;
             lastQuery.current = query;
-            fetchData(`products?sort=${sortBy}&filterWhere[status]==1&filterWhere[is_restaurant]==0&filterWhere[product_type]=!3&perPage=10${page}${searchTerm}`)
+            fetchData(`products?sort=${sortBy}&filterWhere[status]==${ActiveStatus.ACTIVE}&filterWhere[is_restaurant]==0&filterWhere[product_type]=!${ProductType.COMPOUND}&perPage=10${page}${searchTerm}`)
         }
     }
   }, [loadProducts, currentPage, searchTerm, sortBy, product, openLoading, closeLoading, isShow]);
 
 
     useEffect(() => {
-        if (isShow && product && product.id && product.product_type == 3 && productId != product.id) {
+        if (isShow && product && product.id && product.product_type == ProductType.COMPOUND && productId != product.id) {
             fetchDataLinked(product.id);
         }
   }, [product, isShow, fetchDataLinked, productId])

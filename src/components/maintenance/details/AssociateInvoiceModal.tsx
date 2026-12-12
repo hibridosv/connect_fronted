@@ -6,6 +6,7 @@ import { numberToMoney } from "@/lib/utils";
 import { getServices } from "@/services/services";
 import useConfigStore from "@/stores/configStore";
 import { useState } from "react";
+import { OrderStatus } from '@/services/enums';
 
 export interface AssociateInvoiceModalProps {
   isShow: boolean;
@@ -26,7 +27,7 @@ export function AssociateInvoiceModal({ isShow, onClose, contactId, onAssociate,
     if (!term.trim()) return;
     setSearching(true);
     try {
-      const response = await getServices(`orders?filterWhereIn[status]=3,4&filterWhere[client_id]==${contactId}&filter[invoice]=${encodeURIComponent(term.trim())}&included=invoiceAssigned&sort=-charged_at&perPage=10`);
+      const response = await getServices(`orders?filterWhereIn[status]=${OrderStatus.PAID},${OrderStatus.CANCELED}&filterWhere[client_id]==${contactId}&filter[invoice]=${encodeURIComponent(term.trim())}&included=invoiceAssigned&sort=-charged_at&perPage=10`);
       setResults(response.data.data?.data ?? []);
     } catch {
       setResults([]);

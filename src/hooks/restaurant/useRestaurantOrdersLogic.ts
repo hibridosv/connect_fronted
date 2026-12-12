@@ -3,6 +3,7 @@ import useReverb from '@/hooks/useReverb';
 import useConfigStore from '@/stores/configStore';
 import restaurantOrdersStore from '@/stores/restaurant/restaurantOrdersStore';
 import { useEffect } from 'react';
+import { OrderStatus, OrderType } from '@/services/enums';
 
 export function useRestaurantOrdersLogic(currentPage: string) {
   const { orders, loading, loadOrders } = restaurantOrdersStore();
@@ -32,8 +33,8 @@ export function useRestaurantOrdersLogic(currentPage: string) {
   return {
     orders,
     loading,
-    pendingCount: countByField('status', 2),
-    tableServiceCount: countByField('order_type', 2),
-    deliveryCount: countByField('order_type', 3),
+    pendingCount: countByField('status', OrderStatus.SAVED),
+    tableServiceCount: countByField('order_type', OrderType.TABLE_SERVICE),
+    deliveryCount: countByField('order_type', OrderType.DELIVERY),
   };
 }

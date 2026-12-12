@@ -7,6 +7,7 @@ import { NothingHere } from "../NothingHere";
 import SkeletonTable from "../skeleton/skeleton-table";
 import { ProductsLinkedModal } from "./new/ProductsLinkedModal";
 import { productTypeIcon } from "./utils";
+import { ProductType } from '@/services/enums';
 
 export interface ProductLinkedProps {
   isShow: boolean;
@@ -43,12 +44,12 @@ export function ProductLinked(props: ProductLinkedProps) {
   return (
 
         <div className="text-text-base"> 
-          { record.product_type == 2 && (
+          { record.product_type == ProductType.SERVICE && (
           <div className="p-3 text-center bg-info/10 text-info rounded-lg">
             Este producto es un servicio, por lo que no tiene detalles adicionales.
           </div>
           )}
-          { record.product_type == 3 && (  
+          { record.product_type == ProductType.COMPOUND && (  
           <div className="p-4 bg-bg-content rounded-lg shadow-sm border border-bg-subtle">
             <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-semibold text-text-base">Productos Vinculados</h3>

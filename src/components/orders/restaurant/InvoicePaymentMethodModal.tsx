@@ -6,6 +6,7 @@ import useConfigStore from "@/stores/configStore";
 import useModalStore from "@/stores/modalStorage";
 import ordersStore from "@/stores/orders/ordersStore";
 import useTempStorage from "@/stores/useTempStorage";
+import { PaymentType } from '@/services/enums';
 
 export interface InvoicePaymentMethodModalI {
   onClose: () => void;
@@ -19,7 +20,7 @@ export function InvoicePaymentMethodModal(props: InvoicePaymentMethodModalI) {
   const { closeModal} = useModalStore();
   const { payMethods } = useConfigStore();
   const { setElement, getElement} = useTempStorage();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
   
   const handleUpdate = (type: any) => {
     setElement('payMethod', type);

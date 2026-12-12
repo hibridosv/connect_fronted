@@ -6,6 +6,7 @@ import { numberToMoney } from "@/lib/utils";
 import useConfigStore from "@/stores/configStore";
 import cashTransferStore from "@/stores/cash/cashTransferStore";
 import { Indicator } from "@/components/Indicators";
+import { ActiveStatus } from '@/services/enums';
 
 
 export function TransfersTable() {
@@ -27,7 +28,7 @@ export function TransfersTable() {
         return (
             <tr 
             key={record.id} 
-            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === 0 ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
+            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === ActiveStatus.INACTIVE ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
             
             <td className="px-3 py-2 text-left" >
                { transactionType(record?.transaction_type) }
@@ -43,7 +44,7 @@ export function TransfersTable() {
             </td>
             <td className="px-3 py-2 flex justify-center">
               { deleting ? <Spinner size={20} /> :
-                <DeleteButton id={record.id} url="cash/transfers" onDeleteConfirm={deleteTransfer} disabled={(record.status == 0 ? true : false) || deleting} />
+                <DeleteButton id={record.id} url="cash/transfers" onDeleteConfirm={deleteTransfer} disabled={(record.status == ActiveStatus.INACTIVE ? true : false) || deleting} />
               }
             </td>
             </tr>

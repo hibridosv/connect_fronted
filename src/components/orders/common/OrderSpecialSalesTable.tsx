@@ -5,6 +5,7 @@ import { useOrderFnLogic } from "@/hooks/order/product/useOrderFnLogic";
 import { AiFillCloseCircle } from "react-icons/ai";
 import { MdDelete } from "react-icons/md";
 import { groupInvoiceProductsByCodSpecial } from "../utils";
+import { ProductLineStatus } from '@/services/enums';
 
 
 export interface OrderSpecialSalesTableI {
@@ -22,7 +23,7 @@ export function OrderSpecialSalesTable(props: OrderSpecialSalesTableI) {
     return <NothingHere width="150" height="150" text="Agregue un producto"/>;
   }
   const listItems = special && special.map((record: any) => (
-    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == 2 && '!bg-danger/20'}`}>
+    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == ProductLineStatus.PAID && '!bg-danger/20'}`}>
       <td className={`px-3 py-2 whitespace-nowrap font-medium text-primary ${onQuantityClick ? 'clickeable-table' : ''}`}
         onClick={ onQuantityClick ? () => onQuantityClick(record) : undefined }>
         { record.quantity }

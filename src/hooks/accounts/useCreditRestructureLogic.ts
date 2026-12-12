@@ -3,6 +3,7 @@ import { frequencySettings } from '@/components/accounts/utils';
 import accountReceivableStore from '@/stores/accounts/accountReceivableStore';
 import creditSettingsStore from '@/stores/settings/creditSettingsStore';
 import { useEffect, useMemo } from 'react';
+import { CreditFrequency } from '@/services/enums';
 
 export interface CreditRestructureValues {
   frequency?: string;
@@ -22,7 +23,7 @@ export function useCreditRestructureLogic(creditId: string | undefined, values: 
   const enabled = !!(settings?.installments_available && settings?.installments_enabled);
 
   const frequencies = useMemo(
-    () => (enabled && settings ? [1, 2, 3, 4].filter((option) => settings[frequencySettings[option]]) : []),
+    () => (enabled && settings ? [CreditFrequency.DAILY, CreditFrequency.WEEKLY, CreditFrequency.BIWEEKLY, CreditFrequency.MONTHLY].filter((option) => settings[frequencySettings[option]]) : []),
     [enabled, settings]
   );
 

@@ -14,6 +14,7 @@ import { Buttons } from "./Buttons";
 import { PayButton } from "./Buttons/PayButton";
 import { PrintOrderButton } from "./Buttons/PrintOrderButton";
 import { SaveButton } from "./Buttons/SaveButton";
+import { PaymentType } from '@/services/enums';
 
 interface Props {
   order: any;
@@ -27,14 +28,14 @@ export function RestaurantButtons({ order, isSplit = false}: Props) {
   const { cashdrawer, activeConfig, tenant } =useConfigStore();
   const { register, handleSubmit, reset, setFocus, setValue, watch, formState: { errors } } = useForm();
   const { getElement} = useTempStorage();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
   const [input, setInput] = useState('');
   const [showInput, setShowInput] = useState<boolean>(false);
   const [keyboard, setKeyboard] = useState<any>(null);
 
 
   useEffect(() => {
-    if ((payMethod == 1 || payMethod == 7) && activeConfig && activeConfig.includes("input-sales-focus")) {
+    if ((payMethod == PaymentType.CASH || payMethod == PaymentType.MIXED) && activeConfig && activeConfig.includes("input-sales-focus")) {
         setFocus('cash')
     }
   }, [setFocus, order, payMethod, activeConfig])
@@ -87,7 +88,7 @@ const handleKeyboardChange = (inputValue: string) => {
         <SalesMessages />
 
         <form id="restaurant-pay-form" onSubmit={handleSubmit(handlePay)}>
-        { (payMethod == 1 || payMethod == 7) && cashdrawer && <>
+        { (payMethod == PaymentType.CASH || payMethod == PaymentType.MIXED) && cashdrawer && <>
           { activeConfig && activeConfig.includes("input-sales-keyboard") ? <div>
           { showInput &&
             <Keyboard inputName='cash' display={{'{bksp}': '<'}} layout={{ default: ["1 2 3", "4 5 6", "7 8 9", ". 0 {bksp}"] }}  onKeyPress={handleKeyPress} keyboardRef={r => setKeyboard(r)}/> }

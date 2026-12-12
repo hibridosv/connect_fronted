@@ -24,6 +24,7 @@ import useTempStorage from "@/stores/useTempStorage";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { ProductType } from '@/services/enums';
 
 export default function Page() {
   const params = useParams();
@@ -74,7 +75,7 @@ export default function Page() {
                 <label htmlFor="description" className="input-label">Descripción</label>
                 <input type="text" id="description" {...register("description", { required: true })} className="input" />
               </div>
-              { product && product.product_type == 1 && (<>
+              { product && product.product_type == ProductType.PRODUCT && (<>
               <div className="w-full md:w-1/2 px-3 mb-2">
                 <label htmlFor="quantity" className="input-label">Cantidad</label>
                 <input type="number" step="any" readOnly id="quantity" {...register("quantity", { required: true })} className="input-disabled" />
@@ -85,7 +86,7 @@ export default function Page() {
                 <input type="number" step="any" id="minimum_stock" {...register("minimum_stock", { required: true, min: 0 })} className="input" />
               </div> </>)}
 
-              { product && product.product_type == 2 && (
+              { product && product.product_type == ProductType.SERVICE && (
               <div className="w-full md:w-1/3 px-3 mb-2">
                 <label htmlFor="unit_cost" className="input-label">Precio Costo</label>
                 <input type="number" step={"any"} id="unit_cost" {...register("unit_cost")} className="input" />
@@ -99,7 +100,7 @@ export default function Page() {
                   <option  value={0}> Exento </option>
                 </select>
               </div>
-              { product && product.product_type == 1 && (<>
+              { product && product.product_type == ProductType.PRODUCT && (<>
               <div className="w-full md:w-1/3 px-3 mb-2">
                 <label htmlFor="category_id" className="input-label clickeable-table" onClick={() => openModal('productCategories')}>Categoria (Click para agregar)</label>
                 <select id="category_id" {...register("category_id")} className="input-select">

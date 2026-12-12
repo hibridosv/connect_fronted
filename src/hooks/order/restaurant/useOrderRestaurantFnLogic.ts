@@ -9,6 +9,7 @@ import ordersRestaurantsStore from '@/stores/orders/ordersRestaurantsStore';
 import ordersStore from '@/stores/orders/ordersStore';
 import useToastMessageStore from '@/stores/toastMessageStore';
 import useTempStorage from '@/stores/useTempStorage';
+import { PaymentType } from '@/services/enums';
 
 export function useOrderRestaurantFnLogic() {
   const { saveOrder, payOrder, updateOrder, deleteOrder, addOrder, deleteProduct, selectOrder, saveAs, payOrderSplit, productOption, updateTables } = ordersRestaurantsStore();
@@ -16,7 +17,7 @@ export function useOrderRestaurantFnLogic() {
   const { activeConfig, system } = useConfigStore();
   const { getElement, setElement } = useTempStorage();
   const {modals} = useModalStore();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
   const typeOfPrice = getElement('typeOfPrice') ?? 1;
   const clientActive = getElement('clientActive') ?? 1;
   const selectedTable = getElement('selectedTable') ?? null;
@@ -165,9 +166,9 @@ const addNew = async (producId: any, quantity = 1) => {
 const pay = async (data: any) => {
     if (ordersStore.getState().collecting) return;
     let payMethodNew = payMethod;
-            if (payMethod == 7 && data.cash >= calculateOrderTotal(order)) {
-              setElement('payMethod', 1);
-              payMethodNew = 1;
+            if (payMethod == PaymentType.MIXED && data.cash >= calculateOrderTotal(order)) {
+              setElement('payMethod', PaymentType.CASH);
+              payMethodNew = PaymentType.CASH;
             }
     let values = {
       cash: data.cash || 0,
@@ -188,9 +189,9 @@ const pay = async (data: any) => {
 const paySplit = async (data: any) => {
     if (ordersStore.getState().collecting) return;
     let payMethodNew = payMethod;
-            if (payMethod == 7 && data.cash >= calculateOrderTotal(order)) {
-              setElement('payMethod', 1);
-              payMethodNew = 1;
+            if (payMethod == PaymentType.MIXED && data.cash >= calculateOrderTotal(order)) {
+              setElement('payMethod', PaymentType.CASH);
+              payMethodNew = PaymentType.CASH;
             }
     let values = {
       cash: data.cash || 0,

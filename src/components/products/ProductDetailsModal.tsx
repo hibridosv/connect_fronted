@@ -12,6 +12,7 @@ import { ProductImagesViewer } from "./images/ProductImagesViewer";
 import { ProductAvailabilityModal } from "./ProductAvailabilityModal";
 import { ProductLinked } from "./ProductLinked";
 import { excludedRoles } from "./utils";
+import { ProductType, ActiveStatus } from '@/services/enums';
 
 export interface ProductDetailsModalProps {
   onClose: () => void;
@@ -42,7 +43,7 @@ export function ProductDetailsModal(props: ProductDetailsModalProps) {
 
   // Helper para badge de estado
   const StatusBadge = ({ status }: { status: number }) => {
-    const isActive = status == 1;
+    const isActive = status == ActiveStatus.ACTIVE;
     const bgColor = isActive ? 'bg-success/20' : 'bg-danger/20';
     const textColor = isActive ? 'text-success' : 'text-danger';
     const text = isActive ? 'Activo' : 'Inactivo';
@@ -59,9 +60,9 @@ export function ProductDetailsModal(props: ProductDetailsModalProps) {
     let icon = null;
     let color = 'text-info'; // Default para desconocido
     switch (type) {
-      case 1: label = 'Producto'; icon = <FaBox />; color = 'text-primary'; break;
-      case 2: label = 'Servicio'; icon = <MdOutlineHomeRepairService />; color = 'text-info'; break;
-      case 3: label = 'Relacionado'; icon = <FaTag />; color = 'text-success'; break;
+      case ProductType.PRODUCT: label = 'Producto'; icon = <FaBox />; color = 'text-primary'; break;
+      case ProductType.SERVICE: label = 'Servicio'; icon = <MdOutlineHomeRepairService />; color = 'text-info'; break;
+      case ProductType.COMPOUND: label = 'Relacionado'; icon = <FaTag />; color = 'text-success'; break;
       default: label = 'Desconocido'; icon = <MdOutlineInfo />; break;
     }
     return (
@@ -132,7 +133,7 @@ export function ProductDetailsModal(props: ProductDetailsModalProps) {
           </div>
 
           {/* Sección 3: Categorización y Ubicación */}
-          { record.product_type == 1 && (<>
+          { record.product_type == ProductType.PRODUCT && (<>
           <div className="space-y-2">
             <h4 className="text-md font-semibold text-text-base border-b border-bg-subtle pb-1">Clasificación</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -166,7 +167,7 @@ export function ProductDetailsModal(props: ProductDetailsModalProps) {
           </div>
           </>)}
 
-          { record.product_type == 2 && (
+          { record.product_type == ProductType.SERVICE && (
           <div className="space-y-2">
             <h4 className="text-md font-semibold text-text-base border-b border-bg-subtle pb-1">Detalles Adicionales</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

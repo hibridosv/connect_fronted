@@ -1,6 +1,7 @@
 'use client'
 import useProductStore from '@/stores/products/productStore';
 import { useEffect, useRef } from 'react';
+import { ActiveStatus } from '@/services/enums';
 
 export function useProductLogic(currentPage: any, searchTerm: string, sortBy: string) {
   const { loadProducts } = useProductStore()
@@ -12,7 +13,7 @@ export function useProductLogic(currentPage: any, searchTerm: string, sortBy: st
         // busqueda u orden nuevo: vuelve a la pagina 1
         const page = query !== lastQuery.current ? "&page=1" : currentPage;
         lastQuery.current = query;
-        loadProducts(`products?sort=${sortBy}&filterWhere[status]==1&filterWhere[is_restaurant]==0&included=prices,category,quantityUnit,provider,brand,location&perPage=15${page}${searchTerm}`)
+        loadProducts(`products?sort=${sortBy}&filterWhere[status]==${ActiveStatus.ACTIVE}&filterWhere[is_restaurant]==0&included=prices,category,quantityUnit,provider,brand,location&perPage=15${page}${searchTerm}`)
   }, [loadProducts, currentPage, searchTerm, sortBy])
 
 }

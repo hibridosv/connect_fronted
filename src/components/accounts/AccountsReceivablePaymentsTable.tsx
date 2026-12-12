@@ -12,6 +12,7 @@ import { ButtonDownloadGet } from "../button/button-download-get";
 import { DeleteButton } from "../button/DeleteButton";
 import { nameOfPaymentType } from "../orders/products/PayModal";
 import { statusPayment } from "./utils";
+import { ActiveStatus } from '@/services/enums';
 
 
 export interface AccountsReceivablePaymentsTableI {
@@ -33,7 +34,7 @@ export function AccountsReceivablePaymentsTable(props: AccountsReceivablePayment
 
   const listItems = reversed.map((record: any) => {
     return (
-    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == 0 && '!bg-danger/10'}`}>
+    <tr key={record.id} className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${record?.status == ActiveStatus.INACTIVE && '!bg-danger/10'}`}>
       <td className="px-2 whitespace-nowrap font-medium text-primary">
         {formatDateAsDMY(record?.created_at)}  {formatHourAsHM(record?.created_at)}
       </td>
@@ -46,12 +47,12 @@ export function AccountsReceivablePaymentsTable(props: AccountsReceivablePayment
       <td className="px-2 text-left whitespace-nowrap" >
         { nameOfPaymentType(record?.payment_type) }
       </td>
-      <td className={`px-2 text-center whitespace-nowrap ${record?.status == 0 && 'cursor-help' }`} title={`${record?.status == 0 ? `Borrada por: ${record?.deleted_by?.name} el dia ${formatDateAsDMY(record?.deleted_at)}` : ``}`}>
+      <td className={`px-2 text-center whitespace-nowrap ${record?.status == ActiveStatus.INACTIVE && 'cursor-help' }`} title={`${record?.status == ActiveStatus.INACTIVE ? `Borrada por: ${record?.deleted_by?.name} el dia ${formatDateAsDMY(record?.deleted_at)}` : ``}`}>
         { statusPayment(record?.status) }
       </td>
       <td className={`px-2 flex justify-start whitespace-nowrap`}>
         <DeleteButton id={record.id} 
-        disabled={record?.status == 0 || deleting }
+        disabled={record?.status == ActiveStatus.INACTIVE || deleting }
         url="accounts/payment" 
         onDeleteConfirm={deletePayment} />
         {

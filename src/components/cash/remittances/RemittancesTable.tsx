@@ -6,6 +6,7 @@ import { formatDate, formatHourAsHM } from "@/lib/date-formats";
 import { numberToMoney } from "@/lib/utils";
 import cashRemittancesStore from "@/stores/cash/cashRemittancesStore";
 import useConfigStore from "@/stores/configStore";
+import { ActiveStatus } from '@/services/enums';
 
 
 export function RemittancesTable() {
@@ -19,13 +20,13 @@ export function RemittancesTable() {
 
     let total = 0;
     const listItems = remittances && remittances.map((record: any) => {
-        if (record.status === 1) {
+        if (record.status === ActiveStatus.ACTIVE) {
             total += record.quantity;
         }
         return (
             <tr 
             key={record.id} 
-            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === 0 ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
+            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === ActiveStatus.INACTIVE ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
             
             <td className="px-3 py-2 text-center" >
                 { formatDate(record?.created_at) } { formatHourAsHM(record?.created_at) }
@@ -42,7 +43,7 @@ export function RemittancesTable() {
             </td>
             <td className="px-3 py-2 flex justify-center">
               { deleting ? <Spinner size={20} /> :
-                <DeleteButton id={record.id} url="cash/remittances" onDeleteConfirm={deleteRemittance} disabled={record.status === 0 || deleting} />
+                <DeleteButton id={record.id} url="cash/remittances" onDeleteConfirm={deleteRemittance} disabled={record.status === ActiveStatus.INACTIVE || deleting} />
               }
             </td>
             </tr>

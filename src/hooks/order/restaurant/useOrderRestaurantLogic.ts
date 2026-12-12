@@ -8,6 +8,7 @@ import ordersRestaurantsStore from '@/stores/orders/ordersRestaurantsStore';
 import ordersStore from '@/stores/orders/ordersStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect, useRef } from 'react';
+import { OrderStatus, OrderType, DeliveryType, PaymentType } from '@/services/enums';
 
 /**
  * Carga la lógica para la gestión de productos en una orden.
@@ -38,13 +39,13 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
   useEffect(() => {
         if (initialLoad && activeConfig) {
             if (!serviceType) {
-               setElement('serviceType', 1);
+               setElement('serviceType', OrderType.QUICK_SALE);
             }
             if (!deliveryType) {
                if (activeConfig?.includes("sales-quick-here")) {
-                  setElement('deliveryType', 1); // comer aqui
+                  setElement('deliveryType', DeliveryType.DINE_IN); // comer aqui
                } else {
-                  setElement('deliveryType', 2); // llevar
+                  setElement('deliveryType', DeliveryType.TAKEOUT); // llevar
                }
             }
            if (!clientActive) {
@@ -61,10 +62,10 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
 
     const loadInitialData = async () => {
       orderLoaded.current = true;
-      await loadOrder(`orders/find?filterWhere[status]==1&filterWhere[opened_by_id]==${user?.id}&included=products,invoiceproducts,delivery,client,invoiceAssigned,employee,invoiceproducts.attributes.workstation,attributes,table,joinedTables,invoiceproducts.options.option`, false);
+      await loadOrder(`orders/find?filterWhere[status]==${OrderStatus.IN_PROCESS}&filterWhere[opened_by_id]==${user?.id}&included=products,invoiceproducts,delivery,client,invoiceAssigned,employee,invoiceproducts.attributes.workstation,attributes,table,joinedTables,invoiceproducts.options.option`, false);
       const currentOrder = ordersStore.getState().order;
-      if (!currentOrder && serviceType == 3) {
-        loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2&filterWhere[order_type]==3`, false);
+      if (!currentOrder && serviceType == OrderType.DELIVERY) {
+        loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}&filterWhere[order_type]==${OrderType.DELIVERY}`, false);
       }
     };
 
@@ -76,11 +77,11 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
   useEffect(() => {
     if (!pusherEventData) return;
     if (user && user.id == pusherEventData?.userId) return;
-    if (serviceType == 2) {
+    if (serviceType == OrderType.TABLE_SERVICE) {
        loadTables(`tables?included=tables`, true);
     }
-    if (serviceType == 3) {
-      loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2&filterWhere[order_type]==3`, false);
+    if (serviceType == OrderType.DELIVERY) {
+      loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}&filterWhere[order_type]==${OrderType.DELIVERY}`, false);
     }
    }, [loadOrders, pusherEventData, pusherRandom, user, loadTables, serviceType]);
 
@@ -92,8 +93,8 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
             setElement('lastOrderId', order.id);
 
             setElement('clientActive', 1)
-            setElement('payMethod', 1);
-            setElement("deliveryType", order?.delivery_type ?? 2)
+            setElement('payMethod', PaymentType.CASH);
+            setElement("deliveryType", order?.delivery_type ?? DeliveryType.TAKEOUT)
          }
 
          if (order && order?.invoiceproducts && groupInvoiceProductsByCodSpecial(order).length > 0) {
@@ -105,7 +106,7 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
          }
 
 
-         if (serviceType == 2 && selectedTable != order?.attributes?.restaurant_table_id) {
+         if (serviceType == OrderType.TABLE_SERVICE && selectedTable != order?.attributes?.restaurant_table_id) {
             setElement('selectedTable', order?.attributes?.restaurant_table_id);
          }
 
@@ -125,21 +126,21 @@ export function useOrderRestaurantLogic(initialLoad: boolean = false) {
 
 
    useEffect(() => {
-    if (!order && serviceType == 2 && selectedTable === undefined) {
+    if (!order && serviceType == OrderType.TABLE_SERVICE && selectedTable === undefined) {
        loadTables(`tables?included=tables`, true); 
     }
 
-    if (!order && serviceType == 3) {
-       loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2&filterWhere[order_type]==3`, false);
+    if (!order && serviceType == OrderType.DELIVERY) {
+       loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}&filterWhere[order_type]==${OrderType.DELIVERY}`, false);
     }
 
     if (!order) {
-         if (serviceType == 1) { // si es venta rapida se asigna para llevar
-            setElement('deliveryType', 2);
-         } else if (serviceType == 2) { // si es servicio a mesas se asigna comer aqui
-            setElement('deliveryType', 1);
+         if (serviceType == OrderType.QUICK_SALE) { // si es venta rapida se asigna para llevar
+            setElement('deliveryType', DeliveryType.TAKEOUT);
+         } else if (serviceType == OrderType.TABLE_SERVICE) { // si es servicio a mesas se asigna comer aqui
+            setElement('deliveryType', DeliveryType.DINE_IN);
          } else {
-            setElement('deliveryType', 3); // delivery
+            setElement('deliveryType', DeliveryType.RESTAURANT_DELIVERY); // delivery
          }
     }
 

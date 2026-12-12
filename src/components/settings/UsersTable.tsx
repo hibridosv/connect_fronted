@@ -11,6 +11,7 @@ import useModalStore from '@/stores/modalStorage';
 import useTempStorage from '@/stores/useTempStorage';
 import { BiLoader } from 'react-icons/bi';
 import { FiSettings } from 'react-icons/fi';
+import { ActiveStatus } from '@/services/enums';
 
 interface UsersTableProps {
   showAll: boolean;
@@ -29,10 +30,10 @@ export function UsersTable({ showAll, onForcePasswordChange }: UsersTableProps) 
   const data = users?.data ?? users;
   if (!data || data.length === 0) return <NothingHere text="No se encontraron usuarios" />;
 
-  const filteredUsers = showAll ? data : data.filter((u: any) => u.status !== 0);
+  const filteredUsers = showAll ? data : data.filter((u: any) => u.status !== ActiveStatus.INACTIVE);
 
   const handleAction = (user: any, modal: string) => {
-    if (user.status === 0) return;
+    if (user.status === ActiveStatus.INACTIVE) return;
     setElement(modal, user);
     openModal(modal);
   };
@@ -62,7 +63,7 @@ export function UsersTable({ showAll, onForcePasswordChange }: UsersTableProps) 
             return (
             <tr
               key={user.id}
-              className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${user.status === 0 ? 'opacity-50 bg-danger/10' : ''}`}
+              className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle text-text-base ${user.status === ActiveStatus.INACTIVE ? 'opacity-50 bg-danger/10' : ''}`}
             >
               <td className="px-2 py-1 font-medium truncate">
                 {user.name}
@@ -75,16 +76,16 @@ export function UsersTable({ showAll, onForcePasswordChange }: UsersTableProps) 
                   <BiLoader className="animate-spin mx-auto" />
                 ) : (
                   <Dropdown label={<FiSettings size={16} />}>
-                    <DropdownItem disabled={user.status === 0 || !editable} onClick={() => handleAction(user, 'editUser')}>Editar</DropdownItem>
-                    <DropdownItem disabled={user.status === 0 || !editable} onClick={() => handleAction(user, 'editUserPassword')}>Cambiar password</DropdownItem>
+                    <DropdownItem disabled={user.status === ActiveStatus.INACTIVE || !editable} onClick={() => handleAction(user, 'editUser')}>Editar</DropdownItem>
+                    <DropdownItem disabled={user.status === ActiveStatus.INACTIVE || !editable} onClick={() => handleAction(user, 'editUserPassword')}>Cambiar password</DropdownItem>
                     {canForcePassword && (
-                      <DropdownItem disabled={user.status === 0 || saving} onClick={() => onForcePasswordChange(user.id, !user.must_change_password)}>
+                      <DropdownItem disabled={user.status === ActiveStatus.INACTIVE || saving} onClick={() => onForcePasswordChange(user.id, !user.must_change_password)}>
                         {user.must_change_password ? 'Quitar cambio obligatorio de password' : 'Obligar cambio de password'}
                       </DropdownItem>
                     )}
-                    <DropdownItem disabled={user.status === 0 || !manageable} onClick={() => handleAction(user, 'editUserRole')}>Cambiar rol</DropdownItem>
+                    <DropdownItem disabled={user.status === ActiveStatus.INACTIVE || !manageable} onClick={() => handleAction(user, 'editUserRole')}>Cambiar rol</DropdownItem>
                     <DropdownDivider />
-                    <DropdownItem disabled={user.status === 0 || !manageable} onClick={() => handleAction(user, 'deleteUser')}>
+                    <DropdownItem disabled={user.status === ActiveStatus.INACTIVE || !manageable} onClick={() => handleAction(user, 'deleteUser')}>
                       <span className="text-danger font-semibold">Eliminar</span>
                     </DropdownItem>
                   </Dropdown>

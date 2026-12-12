@@ -7,6 +7,7 @@ import { Button, Preset } from "../button/button";
 import Modal from "../modal/Modal";
 import { NothingHere } from "../NothingHere";
 
+import { OrderStatus } from '@/services/enums';
 export interface RemissionNoteModalI {
   onClose: () => void;
   isShow: boolean;
@@ -29,8 +30,8 @@ export function RemissionNoteModal(props: RemissionNoteModalI) {
     const order = document;
     const showCodeStatus = activeConfig && activeConfig.includes("sales-show-code");
     // igual que RemissionNote::canCharge(): sin facturar, o facturada con su orden eliminada o anulada
-    const canCharge = [1, 2].includes(order?.status) || (order?.status === 5 && (!order?.order || [4, 6].includes(order.order.status)));
-    const isElectronic = order?.invoice_assigned?.is_electronic === 1 && order?.status !== 4;
+    const canCharge = [OrderStatus.IN_PROCESS, OrderStatus.SAVED].includes(order?.status) || (order?.status === OrderStatus.ON_HOLD && (!order?.order || [OrderStatus.CANCELED, OrderStatus.DELETED].includes(order.order.status)));
+    const isElectronic = order?.invoice_assigned?.is_electronic === 1 && order?.status !== OrderStatus.CANCELED;
 
     
   if (!isShow || !document || !order) return null;
@@ -97,8 +98,8 @@ export function RemissionNoteModal(props: RemissionNoteModalI) {
             <div className="space-y-3">
               {order?.invoice_assigned?.type === 9 && <Alert text="Este Documento tiene una numeración temporal." />}
               {order?.invoice_assigned?.is_electronic === 1 && <Alert text="Este Documento se envió electrónicamente." />}
-              {order?.status === 4 && <Alert text="Este Documento ha sido anulado." type="danger" />}
-              {order?.status === 5 && !canCharge && <Alert text="Esta nota de remisión ya fue facturada." type="info" />}
+              {order?.status === OrderStatus.CANCELED && <Alert text="Este Documento ha sido anulado." type="danger" />}
+              {order?.status === OrderStatus.ON_HOLD && !canCharge && <Alert text="Esta nota de remisión ya fue facturada." type="info" />}
             </div>
           </div>
           {order?.invoice_assigned?.is_electronic === 1 && onElectronic && (

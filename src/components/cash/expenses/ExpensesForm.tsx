@@ -8,6 +8,7 @@ import useConfigStore from "@/stores/configStore";
 import useModalStore from "@/stores/modalStorage";
 import { useForm } from "react-hook-form";
 import { FaPlus } from "react-icons/fa";
+import { PaymentType } from '@/services/enums';
 
 interface ExpensesFormProps {
   showAll: boolean;
@@ -81,13 +82,13 @@ export function ExpensesForm({ showAll, currentPage }: ExpensesFormProps) {
             <label htmlFor="payment_type" className="input-label">
               Tipo de pago
             </label>
-            <select defaultValue="1" id="payment_type" {...register("payment_type")} className="input-select" >
-              <option value="1">Efectivo</option>
-              <option value="2">Tarjeta</option>
-              <option value="3">Transferencia</option>
-              <option value="4">Cheque</option>
-              <option value="6">BTC</option>
-              <option value="0">Otro</option>
+            <select defaultValue={PaymentType.CASH} id="payment_type" {...register("payment_type")} className="input-select" >
+              <option value={PaymentType.CASH}>Efectivo</option>
+              <option value={PaymentType.CARD}>Tarjeta</option>
+              <option value={PaymentType.TRANSFER}>Transferencia</option>
+              <option value={PaymentType.CHECK}>Cheque</option>
+              <option value={PaymentType.BTC}>BTC</option>
+              <option value={PaymentType.OTHER}>Otro</option>
             </select>
           </div>
 
@@ -107,7 +108,7 @@ export function ExpensesForm({ showAll, currentPage }: ExpensesFormProps) {
             </select>
           </div>
 
-          {watch("payment_type") != 1 && (
+          {watch("payment_type") != PaymentType.CASH && (
             <div className="w-full md:w-full px-3 mb-2">
               <label htmlFor="cash_accounts_id" className="input-label">
                 Cuenta de tranferencia

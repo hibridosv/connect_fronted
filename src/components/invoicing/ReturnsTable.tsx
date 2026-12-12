@@ -7,6 +7,7 @@ import { useState } from "react";
 import { RiDeleteBin2Line } from "react-icons/ri";
 import { Alert } from "../Alert/Alert";
 import { InvalidateDocumentModal } from "./InvalidateDocumentModal";
+import { ActiveStatus } from '@/services/enums';
 
 interface ReturnsTableProps {
   returns: any[];
@@ -46,7 +47,7 @@ export function ReturnsTable({ returns, orderStatus, onDeleteReturn, isDeletingR
           </thead>
           <tbody className="divide-y divide-bg-subtle">
             {returns.map((item) => {
-              const isCancelled = item.status === 0;
+              const isCancelled = item.status === ActiveStatus.INACTIVE;
               const cancelledBy = item.deleted_by?.name;
               const cancelledAt = item.deleted_at ? `${formatDateAsDMY(item.deleted_at)} ${formatHourAsHM(item.deleted_at)}` : '';
               const hoverTitle = isCancelled && (cancelledBy || cancelledAt)

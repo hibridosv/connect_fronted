@@ -1,5 +1,6 @@
 import manageRestaurantStore from '@/stores/restaurant/manageRestaurantStore';
 import { useEffect } from 'react';
+import { ActiveStatus } from '@/services/enums';
 
 
 
@@ -16,7 +17,7 @@ export function useRestaurantAddProductLogic(isShow: boolean) {
             loadOptions("restaurant/options?included=variants");
         }
         if (!workStations && isShow) {
-            loadWorkStations("restaurant/workstations?filterWhere[status]==1");
+            loadWorkStations(`restaurant/workstations?filterWhere[status]==${ActiveStatus.ACTIVE}`);
         }
     // eslint-disable-next-line
     }, [loadCategories, loadOptions, loadWorkStations, isShow]);

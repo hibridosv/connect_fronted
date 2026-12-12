@@ -20,11 +20,12 @@ import useStateStore from "@/stores/stateStorage";
 import useTempStorage from "@/stores/useTempStorage";
 import { useForm } from "react-hook-form";
 import { LuBox, LuLink, LuWrench } from "react-icons/lu";
+import { ProductType } from '@/services/enums';
 
 const PRODUCT_TYPES = [
-  { value: 1, label: 'Producto', icon: LuBox },
-  { value: 2, label: 'Servicio', icon: LuWrench },
-  { value: 3, label: 'Relacionado', icon: LuLink },
+  { value: ProductType.PRODUCT, label: 'Producto', icon: LuBox },
+  { value: ProductType.SERVICE, label: 'Servicio', icon: LuWrench },
+  { value: ProductType.COMPOUND, label: 'Relacionado', icon: LuLink },
 ];
 
 export default function Page() {
@@ -82,7 +83,7 @@ export default function Page() {
                   <label htmlFor="description" className="input-label">Descripción</label>
                   <input type="text" id="description" {...register("description", { required: true })} className="input" />
                 </div>
-                { productType === 1 && (<>
+                { productType === ProductType.PRODUCT && (<>
                 <div className="w-full md:w-1/2 px-3 mb-2">
                   <label htmlFor="quantity" className="input-label">Cantidad</label>
                   <input type="number" step="any" id="quantity" {...register("quantity", { required: true, min: 0 })} className="input" />
@@ -112,7 +113,7 @@ export default function Page() {
                     <option  value={0}> Exento </option>
                   </select>
                 </div>
-                { productType === 1 && (<>
+                { productType === ProductType.PRODUCT && (<>
                 <div className="w-full md:w-1/3 px-3 mb-2">
                   <label htmlFor="category_id" className="input-label " onClick={() => openModal('productCategories')}>Categoria (Click para agregar)</label>
                   <select id="category_id" {...register("category_id")} className="input-select">

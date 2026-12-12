@@ -7,6 +7,7 @@ import { RiDeleteBin2Line } from "react-icons/ri";
 import { Alert } from "../Alert/Alert";
 import { DeleteModal } from "../DeleteModal";
 import { InvalidateDocumentModal, SIN_INVALIDACION_MH } from "./InvalidateDocumentModal";
+import { ActiveStatus } from '@/services/enums';
 
 interface CreditNotesTableProps {
   creditnotes: any[];
@@ -21,7 +22,7 @@ export function CreditNotesTable({ creditnotes, orderStatus, onDeleteCreditNote,
   const API_URL = process.env.NEXT_PUBLIC_URL_API;
   const [selectedCreditNote, setSelectedCreditNote] = useState<any | null>(null);
 
-  const activeCreditNotes = creditnotes.filter((cn) => cn.status === 1);
+  const activeCreditNotes = creditnotes.filter((cn) => cn.status === ActiveStatus.ACTIVE);
   const hasTips = creditnotes.some((cn) => Number(cn.tips ?? 0) > 0);
 
   
@@ -46,7 +47,7 @@ export function CreditNotesTable({ creditnotes, orderStatus, onDeleteCreditNote,
           </thead>
           <tbody className="divide-y divide-bg-subtle">
             {creditnotes.map((creditnote) => {
-              const isCancelled = creditnote.status === 0;
+              const isCancelled = creditnote.status === ActiveStatus.INACTIVE;
               const cancelledBy = creditnote.deleted_by?.name;
               const cancelledAt = creditnote.deleted_at ? `${formatDateAsDMY(creditnote.deleted_at)} ${formatHourAsHM(creditnote.deleted_at)}` : '';
               const hoverTitle = isCancelled && (cancelledBy || cancelledAt)

@@ -8,6 +8,7 @@ import productAddStore from "@/stores/products/productAddStore";
 import useToastMessageStore from "@/stores/toastMessageStore";
 import useTempStorage from "@/stores/useTempStorage";
 import { useForm } from "react-hook-form";
+import { PaymentType } from '@/services/enums';
 
 export function AddInitialForm() {
     const { expensesCategories: categories, accounts} = useProductAddLogic();
@@ -123,12 +124,12 @@ export function AddInitialForm() {
                             <div>
                                 <label htmlFor="bills_payment_type" className="block text-sm font-bold text-text-muted mb-1">Tipo de pago</label>
                                 <select id="bills_payment_type" {...register("bills_payment_type")} className="input-select">
-                                    <option value="1">Efectivo</option>
-                                    <option value="2">Tarjeta</option>
-                                    <option value="3">Transferencia</option>
-                                    <option value="4">Cheque</option>
-                                    <option value="6">BTC</option>
-                                    <option value="0">Otro</option>
+                                    <option value={PaymentType.CASH}>Efectivo</option>
+                                    <option value={PaymentType.CARD}>Tarjeta</option>
+                                    <option value={PaymentType.TRANSFER}>Transferencia</option>
+                                    <option value={PaymentType.CHECK}>Cheque</option>
+                                    <option value={PaymentType.BTC}>BTC</option>
+                                    <option value={PaymentType.OTHER}>Otro</option>
                                 </select>
                             </div>
                             <div>
@@ -139,7 +140,7 @@ export function AddInitialForm() {
                                     ))}                                
                                 </select>
                             </div>
-                            {watch("bills_payment_type") != 1 ? (
+                            {watch("bills_payment_type") != PaymentType.CASH ? (
                                 <div>
                                     <label htmlFor="bills_cash_accounts_id" className="block text-sm font-bold text-text-muted mb-1">Cuenta de transferencia</label>
                                     <select id="bills_cash_accounts_id" {...register("bills_cash_accounts_id")} className="input-select">

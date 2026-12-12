@@ -6,6 +6,7 @@ import screenOrdersStore from '@/stores/restaurant/screenOrdersStore';
 import manageRestaurantStore from '@/stores/restaurant/manageRestaurantStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect } from 'react';
+import { ActiveStation, OrderStatus, ProductStationStatus, ActiveStatus } from '@/services/enums';
 
 const ACTIVE_STATION_KEY = 'restaurantScreenActiveStation';
 
@@ -27,7 +28,7 @@ export function useScreenOrdersLogic() {
 
   useEffect(() => {
     if (!workStations) {
-      loadWorkStations('restaurant/workstations?filterWhere[status]==1');
+      loadWorkStations(`restaurant/workstations?filterWhere[status]==${ActiveStatus.ACTIVE}`);
     }
   }, [workStations, loadWorkStations]);
 
@@ -39,7 +40,7 @@ export function useScreenOrdersLogic() {
 
   useEffect(() => {
     loadOrders(
-      `orders?included=employee,client,table,joinedTables,invoiceproducts.attributes,invoiceproducts.options.option,products.attributes,products.options.option,attributes&filterWhereIn[status]=1,2,3,5&filterWhere[active_station]==1`
+      `orders?included=employee,client,table,joinedTables,invoiceproducts.attributes,invoiceproducts.options.option,products.attributes,products.options.option,attributes&filterWhereIn[status]=${OrderStatus.IN_PROCESS},${OrderStatus.SAVED},${OrderStatus.PAID},${OrderStatus.ON_HOLD}&filterWhere[active_station]==${ActiveStation.ON}`
     );
   }, [pusherEvent, loadOrders]);
 
@@ -76,14 +77,14 @@ export function filterProductsOrInvoiceProducts(data: any, stationId: number) {
   const items = data.products?.length > 0 ? data.products : data.invoiceproducts || [];
   return items.filter((item: any) =>
     item.attributes?.work_station_id === stationId &&
-    item.attributes?.show_station == 1
+    item.attributes?.show_station == ProductStationStatus.SHOWING
   );
 }
 
 export function getOrderStationIds(data: any): number[] {
   const items = data.products?.length > 0 ? data.products : data.invoiceproducts || [];
   const stationIds = items
-    .filter((item: any) => item.attributes?.work_station_id != null && item.attributes?.show_station == 1)
+    .filter((item: any) => item.attributes?.work_station_id != null && item.attributes?.show_station == ProductStationStatus.SHOWING)
     .map((item: any) => item.attributes.work_station_id);
 
   return Array.from(new Set(stationIds));

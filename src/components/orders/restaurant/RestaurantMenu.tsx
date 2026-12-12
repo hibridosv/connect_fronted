@@ -6,6 +6,7 @@ import { URL } from '@/constants';
 import restauranMenuStore from '@/stores/orders/restauranMenuStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { ImageMenu } from './ImageMenu';
+import { OrderType } from '@/services/enums';
 
 
 export function RestaurantMenu() {
@@ -16,7 +17,7 @@ export function RestaurantMenu() {
   const clientOrder = getElement('clientOrder');
   const selectedTable = getElement('selectedTable');
 
-  if ((serviceType == 2 && selectedTables && !selectedTable) || (serviceType == 3 && !clientOrder)) return <></>;
+  if ((serviceType == OrderType.TABLE_SERVICE && selectedTables && !selectedTable) || (serviceType == OrderType.DELIVERY && !clientOrder)) return <></>;
 
   const imageLoader = ({ src, width, quality }: any) => {
       return `${URL}/images/ico/${src}?w=${width}&q=${quality || 75}`

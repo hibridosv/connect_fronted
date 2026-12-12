@@ -7,6 +7,7 @@ import { getTotalPercentage, numberToMoney } from '@/lib/utils';
 import useConfigStore from '@/stores/configStore';
 import commissionsStore from '@/stores/tools/commissionsStore';
 import { useEffect, useState } from 'react';
+import { CreditBalanceStatus } from '@/services/enums';
 
 interface CommissionsProductsTableProps {
   referredId: string;
@@ -70,7 +71,7 @@ export function CommissionsProductsTable({ referredId }: CommissionsProductsTabl
   };
 
   const listItems = localOrders.map((record: any) => {
-    const isCredit = record?.credit && record?.credit?.status === 1;
+    const isCredit = record?.credit && record?.credit?.status === CreditBalanceStatus.PENDING;
     const unpaid = hasUnpaidProducts(record?.products);
     const checked = !unpaid;
 

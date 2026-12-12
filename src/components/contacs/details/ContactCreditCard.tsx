@@ -6,6 +6,7 @@ import { numberToMoney } from '@/lib/utils';
 import useConfigStore from '@/stores/configStore';
 import Link from 'next/link';
 import { FiAlertTriangle, FiCreditCard } from 'react-icons/fi';
+import { CreditModality } from '@/services/enums';
 
 export interface ContactCreditCardProps {
   credit: ContactSummaryCredit | undefined;
@@ -78,7 +79,7 @@ export function ContactCreditCard({ credit }: ContactCreditCardProps) {
                 <div>
                   <span className="font-semibold text-text-base">#{item.invoice ?? '--'}</span>
                   <span className="text-text-muted ml-2">
-                    {item.modality == 2 ? `${item.installments_count ?? ''} cuotas` : item.expiration ? `Vence ${formatDateAsDMY(item.expiration)}` : 'Libre'}
+                    {item.modality == CreditModality.INSTALLMENTS ? `${item.installments_count ?? ''} cuotas` : item.expiration ? `Vence ${formatDateAsDMY(item.expiration)}` : 'Libre'}
                   </span>
                 </div>
                 <span className="font-semibold tabular-nums text-text-base">{numberToMoney(item.balance, system)}</span>

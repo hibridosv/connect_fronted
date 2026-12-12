@@ -8,6 +8,7 @@ import useConfigStore from '@/stores/configStore';
 import ordersStore from '@/stores/orders/ordersStore';
 import useToastMessageStore from '@/stores/toastMessageStore';
 import useStateStore from '@/stores/useTempStorage';
+import { OrderType } from '@/services/enums';
 
 export interface ServiceTypeSelectI {
   order: Order;
@@ -42,20 +43,20 @@ export function ServiceTypeSelect(props: ServiceTypeSelectI) {
   if (countFeatures() === 0) return <></>;
 
     const handleSelected = async (option: number)=>{
-    if (serviceType == 1) {
-      if (option == 1 ) return;
+    if (serviceType == OrderType.QUICK_SALE) {
+      if (option == OrderType.QUICK_SALE) return;
       if(order?.invoiceproducts){
         setError({message :"Debe facturar o eliminar la orden activa"});
         return false;
       }
     }
-    if (serviceType == 2) {
+    if (serviceType == OrderType.TABLE_SERVICE) {
       if(order?.invoiceproducts){
         await saveAndOut(order.id)
       }
       clearElement('selectedTable');
     }
-    if (serviceType == 3) {
+    if (serviceType == OrderType.DELIVERY) {
       if(order?.invoiceproducts){
         await saveAndOut(order.id)
       }
@@ -69,16 +70,16 @@ export function ServiceTypeSelect(props: ServiceTypeSelectI) {
   return (
         <div className="flex justify-around w-full h-7 shadow-md">
           { isDelivery && permissionDelivery &&
-          <div className={`w-full font-medium clickeable-table ${serviceType == 3 ? 'bg-bg-subtle text-text-base' : 'bg-secondary text-text-inverted'} items-center text-center`} 
-          onClick={sending ? ()=>{} : ()=> handleSelected(3)}>Delivery</div> 
+          <div className={`w-full font-medium clickeable-table ${serviceType == OrderType.DELIVERY ? 'bg-bg-subtle text-text-base' : 'bg-secondary text-text-inverted'} items-center text-center`} 
+          onClick={sending ? ()=>{} : ()=> handleSelected(OrderType.DELIVERY)}>Delivery</div> 
           }
           { isQuick && permissionQuick &&
-          <div className={`w-full font-medium clickeable-table ${serviceType == 1 ? 'bg-bg-subtle text-text-base cursor-not-allowed' : 'bg-secondary text-text-inverted'} items-center text-center`} 
-          onClick={sending ? ()=>{} : ()=> handleSelected(1)}>Venta Rapida</div> 
+          <div className={`w-full font-medium clickeable-table ${serviceType == OrderType.QUICK_SALE ? 'bg-bg-subtle text-text-base cursor-not-allowed' : 'bg-secondary text-text-inverted'} items-center text-center`} 
+          onClick={sending ? ()=>{} : ()=> handleSelected(OrderType.QUICK_SALE)}>Venta Rapida</div> 
           }
           { isHere && permissionHere &&
-          <div className={`w-full font-medium clickeable-table ${serviceType == 2 ? 'bg-bg-subtle text-text-base' : 'bg-secondary text-text-inverted'} items-center text-center`} 
-          onClick={sending ? ()=>{} : ()=> handleSelected(2)}>Servicio Mesa</div> 
+          <div className={`w-full font-medium clickeable-table ${serviceType == OrderType.TABLE_SERVICE ? 'bg-bg-subtle text-text-base' : 'bg-secondary text-text-inverted'} items-center text-center`} 
+          onClick={sending ? ()=>{} : ()=> handleSelected(OrderType.TABLE_SERVICE)}>Servicio Mesa</div> 
           }
     </div>
 );

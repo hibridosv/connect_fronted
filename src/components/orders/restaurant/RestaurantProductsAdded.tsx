@@ -14,6 +14,7 @@ import { AiFillCloseCircle } from "react-icons/ai";
 import { CgSpinner } from "react-icons/cg";
 import { MdDelete, MdInfo } from "react-icons/md";
 import { groupInvoiceProductsByCodAll, isProductPendientToSend, orderHasSentProducts } from "../utils";
+import { OrderType } from '@/services/enums';
 
 
 
@@ -28,7 +29,7 @@ export function RestaurantProductsAdded({ order } : any) {
   const { setError } = useToastMessageStore();
   const serviceType: number = getElement('serviceType');
 
-  if (serviceType == 3 && !order) return <></>;
+  if (serviceType == OrderType.DELIVERY && !order) return <></>;
 
 
     const imageLoader = ({ src, width, quality }: any) => {

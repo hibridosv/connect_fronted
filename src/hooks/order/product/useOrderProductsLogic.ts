@@ -7,6 +7,7 @@ import ordersProductsStore from '@/stores/orders/ordersProductsStore';
 import ordersStore from '@/stores/orders/ordersStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect, useRef } from 'react';
+import { OrderStatus } from '@/services/enums';
 
 /**
  * Carga la lógica para la gestión de productos en una orden.
@@ -47,10 +48,10 @@ export function useOrderProductsLogic(initialLoad: boolean = false) {
 
     const loadInitialData = async () => {
       orderLoaded.current = true;
-      await loadOrder(`orders/find?filterWhere[status]==1&filterWhere[opened_by_id]==${user?.id}&included=products,invoiceproducts,delivery,client,invoiceAssigned,employee,referred`, false);
+      await loadOrder(`orders/find?filterWhere[status]==${OrderStatus.IN_PROCESS}&filterWhere[opened_by_id]==${user?.id}&included=products,invoiceproducts,delivery,client,invoiceAssigned,employee,referred`, false);
       const currentOrder = ordersStore.getState().order;
       if (!currentOrder) {
-        loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+        loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
       }
     };
 
@@ -62,7 +63,7 @@ export function useOrderProductsLogic(initialLoad: boolean = false) {
   useEffect(() => {
     if (!pusherEventData) return;
     if (user && user.id == pusherEventData?.userId) return;
-    loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+    loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
    }, [loadOrders, pusherEventData, pusherRandom, user]);
 
 

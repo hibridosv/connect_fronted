@@ -12,6 +12,7 @@ import { BiArrowFromLeft } from "react-icons/bi";
 import { Indicator } from "../Indicators";
 
 
+import { OrderStatus } from '@/services/enums';
 export interface InvoicingSearchTableI {
   records: any;
   isLoading?: boolean;
@@ -42,7 +43,7 @@ export function InvoicingSearchTable(props: InvoicingSearchTableI) {
         { record?.invoice ?? "--" }
       </td>
       <td className={`px-3 py-2 text-center whitespace-nowrap font-bold`}>
-        { record?.status == 3 ? <Indicator text="Pagado" type="success" /> : <Indicator text="Anulado" type="danger" /> }
+        { record?.status == OrderStatus.PAID ? <Indicator text="Pagado" type="success" /> : <Indicator text="Anulado" type="danger" /> }
       </td>
       <td className={`px-3 py-2 text-center whitespace-nowrap font-bold`}>
         { record?.client?.name ? record?.client?.name : "N/A" }

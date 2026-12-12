@@ -2,6 +2,7 @@
 import { frequencySettings } from '@/components/accounts/utils';
 import creditSettingsStore from '@/stores/settings/creditSettingsStore';
 import { useEffect, useMemo } from 'react';
+import { CreditFrequency, CreditModality } from '@/services/enums';
 
 export interface CreditPlanValues {
   modality?: string;
@@ -23,7 +24,7 @@ export function useCreditPlanLogic(values: CreditPlanValues, total: number) {
   const enabled = !!(settings?.installments_available && settings?.installments_enabled);
 
   const frequencies = useMemo(
-    () => (enabled && settings ? [1, 2, 3, 4].filter((option) => settings[frequencySettings[option]]) : []),
+    () => (enabled && settings ? [CreditFrequency.DAILY, CreditFrequency.WEEKLY, CreditFrequency.BIWEEKLY, CreditFrequency.MONTHLY].filter((option) => settings[frequencySettings[option]]) : []),
     [enabled, settings]
   );
 
@@ -33,7 +34,7 @@ export function useCreditPlanLogic(values: CreditPlanValues, total: number) {
   );
 
   useEffect(() => {
-    if (!enabled || modality !== '2' || !frequency || !installments_count) {
+    if (!enabled || modality !== String(CreditModality.INSTALLMENTS) || !frequency || !installments_count) {
       clearPlan();
       return;
     }

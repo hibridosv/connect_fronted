@@ -9,6 +9,7 @@ import useModalStore from '@/stores/modalStorage';
 import useTempStorage from '@/stores/useTempStorage';
 import { useRouter } from 'next/navigation';
 import { orderHasShipping } from '../utils';
+import { OrderType } from '@/services/enums';
 
 export interface ButtonsI {
   order: Order;
@@ -63,13 +64,13 @@ export function Buttons(props: ButtonsI) {
             <div className='button-options-sales' onClick={()=>{ setIsOpen(false); openModal('specialSales'); }}> Venta Especial </div>}
             <div className='button-options-sales' onClick={()=>{ setIsOpen(false); openModal('productOptionsEdit') }}> Agregar/Quitar opciones</div>
             <div className='button-options-sales' onClick={()=>{ setIsOpen(false); save(order.id, true) }}> Imprimir pre cuenta</div>
-            { serviceType == 3 && order.order_type == 3 && !orderHasShipping(order) &&
+            { serviceType == OrderType.DELIVERY && order.order_type == OrderType.DELIVERY && !orderHasShipping(order) &&
               <div className='button-options-sales' onClick={()=>{ setIsOpen(false); openModal('shipping') }}> Agregar envío</div>}
-            { serviceType == 2 &&
+            { serviceType == OrderType.TABLE_SERVICE &&
               <div className='button-options-sales' onClick={()=>{ setIsOpen(false); addClient(order.id) }}> Agregar cliente a la mesa</div>}
-            { serviceType == 2 &&
+            { serviceType == OrderType.TABLE_SERVICE &&
               <div className='button-options-sales' onClick={()=>{ setIsOpen(false); setElement('renameTable', null); openModal('addName'); }}> Agregar nombre a la mesa</div>}
-            { serviceType == 2 && isSpliter &&
+            { serviceType == OrderType.TABLE_SERVICE && isSpliter &&
               <div className='button-options-sales' onClick={()=>{ setIsOpen(false); router.push(`/orders/restaurant/split`) }}> Dividir Cuenta</div>}
             { system?.country == 3 &&
             <div className='button-options-sales' onClick={()=>{ setIsOpen(false); }}> Buscar por NIT</div> }

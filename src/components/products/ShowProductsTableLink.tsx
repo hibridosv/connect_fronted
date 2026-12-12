@@ -6,6 +6,7 @@ import { numberToMoney } from "@/lib/utils";
 import useConfigStore from "@/stores/configStore";
 import { useRouter } from 'next/navigation';
 import { productTypeIcon } from './utils';
+import { ActiveStatus } from '@/services/enums';
 
 
 export interface ShowProductsTableLinkProps {
@@ -26,7 +27,7 @@ export function ShowProductsTableLink(props: ShowProductsTableLinkProps) {
 
   const listItems = records.map((product: Product) => (
     <tr key={product.id} onClick={link ? () => router.push(`/products/${product.id}/${link}`) : ()=>{}}
-      className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${product.status === 0 ? 'bg-danger/10 text-danger' : 'text-text-base'} ${ link && 'clickeable-table'}`}>
+      className={`transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${product.status === ActiveStatus.INACTIVE ? 'bg-danger/10 text-danger' : 'text-text-base'} ${ link && 'clickeable-table'}`}>
       <td className="px-3 py-2 whitespace-nowrap font-medium text-primary hover:underline">
         {product.cod}
       </td>

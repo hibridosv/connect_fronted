@@ -1,11 +1,12 @@
 import { FaLayerGroup } from "react-icons/fa";
 import { MdOutlineHomeRepairService } from "react-icons/md";
 import { Indicator } from "../Indicators";
+import { ProductType } from '@/services/enums';
 
   export const productTypeIcon = (type: number) => {
     switch (type) {
-      case 2: return <span title="Servicio" className="mr-2 text-info"><MdOutlineHomeRepairService size={14} /></span>;
-      case 3: return <span title="Relacionado" className="mr-2 text-success"><FaLayerGroup size={12} /></span>;
+      case ProductType.SERVICE: return <span title="Servicio" className="mr-2 text-info"><MdOutlineHomeRepairService size={14} /></span>;
+      case ProductType.COMPOUND: return <span title="Relacionado" className="mr-2 text-success"><FaLayerGroup size={12} /></span>;
       default: return null;
     }
   };

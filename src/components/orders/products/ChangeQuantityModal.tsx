@@ -7,6 +7,7 @@ import useToastMessageStore from "@/stores/toastMessageStore";
 import useTempStorage from "@/stores/useTempStorage";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { OrderType, DeliveryType } from '@/services/enums';
 
 export interface ChangeQuantityModalI {
   onClose: () => void;
@@ -56,8 +57,8 @@ export function ChangeQuantityModal(props: ChangeQuantityModalI) {
       product_id: product.cod,
       order_id: order && order.id ? order.id : null,
       request_type: 2,
-      delivery_type: 1,
-      order_type: 1,
+      delivery_type: DeliveryType.HERE,
+      order_type: OrderType.SALE,
       price_type: typeOfPrice,
       addOrSubtract: addOrSubtract, // 1 sumar 2 restar
       quantity: quantity,
