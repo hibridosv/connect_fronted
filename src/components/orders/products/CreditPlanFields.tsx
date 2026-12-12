@@ -8,6 +8,7 @@ import cashAccountStore from "@/stores/cash/cashAccountStore";
 import useConfigStore from "@/stores/configStore";
 import { useEffect } from "react";
 import { UseFormRegister, UseFormSetValue, UseFormWatch } from "react-hook-form";
+import { CreditModality, PaymentType } from '@/services/enums';
 
 export interface CreditPlanFieldsI {
   register: UseFormRegister<any>;
@@ -32,10 +33,10 @@ export function CreditPlanFields({ register, watch, setValue, total }: CreditPla
 
   useEffect(() => {
     if (enabled && settings) {
-      setValue('credit.modality', '1');
+      setValue('credit.modality', String(CreditModality.FREE));
       setValue('credit.frequency', String(frequencies[frequencies.length - 1] ?? ''));
       setValue('credit.installments_count', Math.min(3, settings.max_installments));
-      setValue('credit.down_payment_type', '1');
+      setValue('credit.down_payment_type', String(PaymentType.CASH));
     }
   }, [enabled, settings, frequencies, setValue]);
 
@@ -48,14 +49,14 @@ export function CreditPlanFields({ register, watch, setValue, total }: CreditPla
     <div className="mt-4 space-y-3 text-sm">
       <div className="flex justify-center gap-6">
         <label className="flex items-center gap-2 clickeable">
-          <input type="radio" value="1" {...register('credit.modality')} /> Libre (abonos)
+          <input type="radio" value={CreditModality.FREE} {...register('credit.modality')} /> Libre (abonos)
         </label>
         <label className="flex items-center gap-2 clickeable">
-          <input type="radio" value="2" {...register('credit.modality')} /> Por cuotas
+          <input type="radio" value={CreditModality.INSTALLMENTS} {...register('credit.modality')} /> Por cuotas
         </label>
       </div>
 
-      {credit.modality === '2' && <>
+      {credit.modality === String(CreditModality.INSTALLMENTS) && <>
         {templates.length > 0 && <div>
           <label htmlFor="credit_template" className="input-label">Plantilla</label>
           <select id="credit_template" className="input-select" defaultValue="" onChange={(event) => applyTemplate(event.target.value)}>
@@ -85,15 +86,15 @@ export function CreditPlanFields({ register, watch, setValue, total }: CreditPla
           {Number(credit.down_payment) > 0 && <div>
             <label htmlFor="credit_down_payment_type" className="input-label">Pago de la prima</label>
             <select id="credit_down_payment_type" className="input-select" {...register('credit.down_payment_type')}>
-              <option value={1}>Efectivo</option>
-              <option value={2}>Tarjeta</option>
-              <option value={3}>Transferencia</option>
-              <option value={4}>Cheque</option>
-              <option value={6}>BTC</option>
-              <option value={0}>Otro</option>
+              <option value={PaymentType.CASH}>Efectivo</option>
+              <option value={PaymentType.CARD}>Tarjeta</option>
+              <option value={PaymentType.TRANSFER}>Transferencia</option>
+              <option value={PaymentType.CHECK}>Cheque</option>
+              <option value={PaymentType.BTC}>BTC</option>
+              <option value={PaymentType.OTHER}>Otro</option>
             </select>
           </div>}
-          {Number(credit.down_payment) > 0 && credit.down_payment_type !== '1' && <div>
+          {Number(credit.down_payment) > 0 && credit.down_payment_type !== String(PaymentType.CASH) && <div>
             <label htmlFor="credit_cash_account" className="input-label">Cuenta</label>
             <select id="credit_cash_account" className="input-select" {...register('credit.cash_accounts_id')}>
               {accounts?.map((account: any) => <option key={account.id} value={account.id}>{account.account} | {account.bank}</option>)}

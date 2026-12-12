@@ -7,6 +7,7 @@ import useConfigStore from "@/stores/configStore";
 import ordersStore from "@/stores/orders/ordersStore";
 import useTempStorage from "@/stores/useTempStorage";
 import { nameOfPaymentType } from "./PayModal";
+import { PaymentType } from '@/services/enums';
 
 export interface PayedModal {
   onClose: () => void;
@@ -18,7 +19,7 @@ export function PayedModal(props: PayedModal) {
   const { system, activeConfig } = useConfigStore();
   const { getElement, clearElement  } = useTempStorage();
   const orderPayed = getElement('paymentSuccess') ?? null;
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
   const { sending } = ordersStore();
 
   if (!isShow || !orderPayed) return null;
@@ -54,14 +55,14 @@ export function PayedModal(props: PayedModal) {
 
           <div className="flex justify-center mt-6 text-text-muted text-lg">TOTAL</div>
           <div className="flex justify-center text-7xl mb-6 font-bold text-primary">{numberToMoney(orderPayed?.total - orderPayed?.retention, system)}</div>
-          { payMethod === 1 && orderPayed?.invoice_assigned?.type != 8 ? <>
+          { payMethod === PaymentType.CASH && orderPayed?.invoice_assigned?.type != 8 ? <>
           <div className="flex justify-center text-text-muted text-lg">CAMBIO</div>
           <div className="flex justify-center text-7xl mb-6 text-danger font-bold">{numberToMoney(orderPayed?.change, system)}
           </div></> : 
           <div className='flex justify-center text-center text-xl font-semibold uppercase text-info'>
-            { payMethod === 5 ? 
+            { payMethod === PaymentType.CREDIT ? 
             <span>Crédito Otorgado Correctamente</span> : orderPayed?.invoice_assigned?.type == 8 ? <span>Nota de Envío Realizada</span> :
-            <span>Pago Realizado con { payMethod == 7 && 'pago '} {nameOfPaymentType(payMethod)}</span> }
+            <span>Pago Realizado con { payMethod == PaymentType.MIXED && 'pago '} {nameOfPaymentType(payMethod)}</span> }
           </div>}
         
         </div>

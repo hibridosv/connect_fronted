@@ -6,6 +6,7 @@ import useModalStore from '../modalStorage';
 import useToastMessageStore from '../toastMessageStore';
 import useTempStorage from '../useTempStorage';
 import ordersStore from './ordersStore';
+import { OrderStatus } from '@/services/enums';
 
 interface ordersProductsStoreI {
   addOrder: (url: string, data: any) => Promise<boolean>;
@@ -32,7 +33,7 @@ const ordersProductsStore = create<ordersProductsStoreI>(() => ({
               successSound()
             } else {
               ordersStore.setState({ order: null, error: false });
-              ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+              ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
             }
             return true;
         } catch (error) {
@@ -102,7 +103,7 @@ const ordersProductsStore = create<ordersProductsStoreI>(() => ({
             const response = await createService(url, data);
             ordersStore.setState({ order: null, error: false });
             useTempStorage.getState().setElement("paymentSuccess", response.data.data);
-            ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+            ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
             useToastMessageStore.getState().setMessage(response);
             useModalStore.getState().closeModal('payOrder');
             useModalStore.getState().openModal('paymentSuccess');
@@ -121,7 +122,7 @@ const ordersProductsStore = create<ordersProductsStoreI>(() => ({
         try {
             const response = await createService(url, data);
             ordersStore.setState({ order: null, error: false });
-            ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+            ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
             useToastMessageStore.getState().setMessage(response);
         } catch (error) {
             useToastMessageStore.getState().setError(error);
@@ -136,7 +137,7 @@ const ordersProductsStore = create<ordersProductsStoreI>(() => ({
     try {
       const response = await deleteService(url);
       ordersStore.setState({ order: null, error: false });
-      ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+      ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
       useToastMessageStore.getState().setMessage(response);
     } catch (error) {
       useToastMessageStore.getState().setError(error);
@@ -169,7 +170,7 @@ const ordersProductsStore = create<ordersProductsStoreI>(() => ({
         try {
             const response = await updateService(url, data);
             ordersStore.setState({ order: null, error: false });
-            ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+            ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
             useToastMessageStore.getState().setMessage(response);
             return true;
         } catch (error) {
@@ -190,7 +191,7 @@ const ordersProductsStore = create<ordersProductsStoreI>(() => ({
         useToastMessageStore.getState().setMessage(response);
       } else {
         ordersStore.setState({ order: null, error: false });
-        ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==2`, false);
+        ordersProductsStore.getState().loadOrders(`orders?included=employee,client,invoiceproducts&filterWhere[status]==${OrderStatus.SAVED}`, false);
       }
     } catch (error) {
       useToastMessageStore.getState().setError(error);

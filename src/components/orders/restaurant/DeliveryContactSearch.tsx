@@ -3,13 +3,14 @@ import { ClientsSearch } from "@/components/search/ClientsSearch";
 import { ShowClientSearched } from "@/components/search/ShowClientSearched";
 import useModalStore from "@/stores/modalStorage";
 import useTempStorage from "@/stores/useTempStorage";
+import { OrderType, DeliveryType } from '@/services/enums';
 
 
 export function deliveryTypeRestaurant(type: number) {
     switch (type) {
-      case 1: return "Comer Aqui";
-      case 2: return "Para Llevar";
-      case 3: return "Delivery";
+      case DeliveryType.DINE_IN: return "Comer Aqui";
+      case DeliveryType.TAKEOUT: return "Para Llevar";
+      case DeliveryType.RESTAURANT_DELIVERY: return "Delivery";
     }
 }
 
@@ -19,7 +20,7 @@ export function DeliveryContactSearch( { order }: any ) {
   const serviceType: number = getElement('serviceType');
 
 
-  if (serviceType != 3 || order?.invoiceproducts) return <></>
+  if (serviceType != OrderType.DELIVERY || order?.invoiceproducts) return <></>
 
   const handleSelect = () =>{
     const client = getElement('clientSelectedByDelivery');

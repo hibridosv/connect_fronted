@@ -3,6 +3,7 @@ import useMaintenanceStore from '@/stores/maintenance/maintenanceStore';
 import useMaintenanceTypesStore from '@/stores/maintenance/maintenanceTypesStore';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { ActiveStatus } from '@/services/enums';
 
 export function useMaintenanceNewLogic() {
   const router = useRouter();
@@ -10,7 +11,7 @@ export function useMaintenanceNewLogic() {
   const { loadTypes, types, loading: loadingTypes } = useMaintenanceTypesStore();
 
   useEffect(() => {
-    loadTypes('maintenance-types?sort=name&filterWhere[status]==1');
+    loadTypes(`maintenance-types?sort=name&filterWhere[status]==${ActiveStatus.ACTIVE}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -1,6 +1,7 @@
 'use client'
 import useContactStore from '@/stores/ContactStore';
 import { useEffect, useRef } from 'react';
+import { ActiveStatus } from '@/services/enums';
 
 export function useContactSearchLogic(currentPage: any, searchTerm: string, sortBy: string, param: string, pagination: number) {
   const { loadContacts } = useContactStore()
@@ -16,7 +17,7 @@ export function useContactSearchLogic(currentPage: any, searchTerm: string, sort
         const query = `${searchTerm}|${sortBy}|${param}|${pagination}`;
         if (query != lastQuery.current) {
           lastQuery.current = query;
-          loadContacts(`contacts?sort=-created_at&included=employee&filterWhere[status]==1${param}&perPage=${pagination}&page=1${searchTerm}`)
+          loadContacts(`contacts?sort=-created_at&included=employee&filterWhere[status]==${ActiveStatus.ACTIVE}${param}&perPage=${pagination}&page=1${searchTerm}`)
         }
   }, [loadContacts, searchTerm, sortBy, pagination, param])
 

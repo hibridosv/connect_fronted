@@ -1,6 +1,7 @@
 import { DateTime } from "luxon";
 import { getDateFromStringOrDate } from "./date-formats";
 
+import { OrderStatus, ActiveStatus } from '@/services/enums';
 /**
  * Evento de Retorno (DTE 18): solo para Factura (2), Factura de Sujeto Excluido (4) y Factura de Exportación (11)
  * emitidas electrónicamente, dentro de 3 meses desde la emisión. billing revisa el caso de 2 años de algunas
@@ -10,11 +11,11 @@ export const RETURN_DOCUMENT_TYPES = [2, 4, 11];
 export const RETURN_MONTHS = 3;
 
 export function activeReturns(order: any): any[] {
-  return (order?.returns ?? []).filter((item: any) => item.status === 1);
+  return (order?.returns ?? []).filter((item: any) => item.status === ActiveStatus.ACTIVE);
 }
 
 export function isReturnAvailable(order: any): boolean {
-  if (!order || order.status !== 3) return false;
+  if (!order || order.status !== OrderStatus.PAID) return false;
   if (order.invoice_assigned?.is_electronic !== 1) return false;
   if (!RETURN_DOCUMENT_TYPES.includes(Number(order.invoice_assigned?.type))) return false;
   if (!order.charged_at) return false;

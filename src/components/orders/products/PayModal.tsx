@@ -13,6 +13,7 @@ import { useForm } from "react-hook-form";
 import { HiCurrencyDollar } from "react-icons/hi2";
 import { CreditPlanFields } from "./CreditPlanFields";
 import { OrderTotal } from "./OrderTotal";
+import { PaymentType, ActiveStatus } from '@/services/enums';
 
 export interface PayModalI {
   onClose: () => void;
@@ -21,12 +22,12 @@ export interface PayModalI {
 
 export const nameOfPaymentType = (type: number) => {
   switch (type) {
-    case 1: return "Efectivo"
-    case 2: return "Tarjeta"
-    case 3: return "Transferencia"
-    case 4: return "Cheque"
-    case 5: return "Credito"
-    case 7: return "Mixto"
+    case PaymentType.CASH: return "Efectivo"
+    case PaymentType.CARD: return "Tarjeta"
+    case PaymentType.TRANSFER: return "Transferencia"
+    case PaymentType.CHECK: return "Cheque"
+    case PaymentType.CREDIT: return "Credito"
+    case PaymentType.MIXED: return "Mixto"
     default: return "N/A"
   }
 }
@@ -37,9 +38,9 @@ export function PayModal(props: PayModalI) {
   const { order, collecting, sending } = ordersStore();
   const { register, handleSubmit, reset, setFocus, setValue, watch, formState: { errors } } = useForm();
   const { setElement, getElement} = useTempStorage();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
   const { pay } = useOrderFnLogic();
-  const { summary: creditSummary, exceedsLimit } = useClientCreditLimitLogic(order?.client_id, order ? calculateOrderTotal(order) : 0, isShow && payMethod === 5);
+  const { summary: creditSummary, exceedsLimit } = useClientCreditLimitLogic(order?.client_id, order ? calculateOrderTotal(order) : 0, isShow && payMethod === PaymentType.CREDIT);
 
   useEffect(() => {
     if (isShow) {
@@ -58,7 +59,7 @@ export function PayModal(props: PayModalI) {
             <OrderTotal />
               <div>
                 <form onSubmit={handleSubmit(pay)} className="w-full">
-                { (payMethod === 1 || payMethod === 7 ) ? (
+                { (payMethod === PaymentType.CASH || payMethod === PaymentType.MIXED ) ? (
                   <div>
                       <label htmlFor="default-search" className="sr-only">Buscar</label>
                       <div className="relative">
@@ -74,25 +75,25 @@ export function PayModal(props: PayModalI) {
                         <div className="flex justify-center mt-2">
                           <Button type="submit" text={`${order?.invoice_assigned?.type == 8 ? "Crear nota de Envío" : "Cobrar"}`} disabled={collecting} preset={collecting ? Preset.saving : Preset.save} isFull />
                         </div>
-                        { (payMethod == 7) && 
+                        { (payMethod == PaymentType.MIXED) && 
                           <Alert type="danger" text="Ingrese el monto en efectivo el resto se cobrara con tarjeta" isDismissible={false} className='my-1' />
                         }
                     </div>
                   ) :
                   (
                     <>
-                    { payMethod === 5 && order?.client_id && order?.client?.is_credit_block != 1 && exceedsLimit && creditSummary &&
+                    { payMethod === PaymentType.CREDIT && order?.client_id && order?.client?.is_credit_block != 1 && exceedsLimit && creditSummary &&
                       <Alert type="warning" isDismissible={false} className="my-2"
                         text={`El cliente supera su límite de crédito: saldo ${numberToMoney(creditSummary.balance, system)} + esta venta ${numberToMoney(calculateOrderTotal(order), system)}, límite ${numberToMoney(creditSummary.credit_limit ?? 0, system)}`} /> }
-                    { payMethod === 5 && order?.client_id && order?.client?.is_credit_block != 1 &&
+                    { payMethod === PaymentType.CREDIT && order?.client_id && order?.client?.is_credit_block != 1 &&
                       <CreditPlanFields register={register} watch={watch} setValue={setValue} total={calculateOrderTotal(order)} /> }
                     <div className="flex justify-center mt-3">
-                      { payMethod === 5 && !order?.client_id ?
+                      { payMethod === PaymentType.CREDIT && !order?.client_id ?
                        <Alert text="Debe agregar un cliente para continuar con el credito" type="danger" isDismissible={false} /> :
-                       payMethod === 5 && order?.client_id && order?.client?.is_credit_block == 1 ?
+                       payMethod === PaymentType.CREDIT && order?.client_id && order?.client?.is_credit_block == 1 ?
                         <Alert text="Cliente bloqueado para otorgar credito" type="danger" isDismissible={false} /> :
                         <Button type="submit" preset={collecting ? Preset.saving : Preset.primary}
-                        text={ payMethod === 5  ? `Asignar Credito` : `Pagar con ${nameOfPaymentType(payMethod)}`} disabled={collecting} />
+                        text={ payMethod === PaymentType.CREDIT  ? `Asignar Credito` : `Pagar con ${nameOfPaymentType(payMethod)}`} disabled={collecting} />
                       }
                     </div>
                     </>
@@ -135,7 +136,7 @@ export function PayModal(props: PayModalI) {
           <div className='flex justify-between px-4 py-2 text-sm font-semibold border border-bg-subtle rounded-lg transition-colors duration-150'>
             {
               payMethods && payMethods.length > 0 && payMethods.map((method: any) => {
-                if (method.status == 0) return null;
+                if (method.status == ActiveStatus.INACTIVE) return null;
                 return (<span key={method.id} className={`mx-1 text-sm clickeable transition-colors duration-150 ${payMethod === method.iden ? 'font-bold text-primary' : 'text-text-muted'}`}
                   onClick={()=>setElement('payMethod', method.iden)}>{method.name}</span>);
               })

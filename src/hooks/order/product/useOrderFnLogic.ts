@@ -8,13 +8,14 @@ import ordersProductsStore from '@/stores/orders/ordersProductsStore';
 import ordersStore from '@/stores/orders/ordersStore';
 import useToastMessageStore from '@/stores/toastMessageStore';
 import useTempStorage from '@/stores/useTempStorage';
+import { OrderType, DeliveryType, PaymentType, CreditModality } from '@/services/enums';
 
 export function useOrderFnLogic() {
   const { saveOrder, selectOrder, payOrder, updateOrder, saveAs, deleteOrder, addOrder, deleteProduct } = ordersProductsStore();
   const {  order } = ordersStore();
   const { getElement, clearElement, setElement } = useTempStorage();
   const {modals} = useModalStore();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
   const typeOfPrice = getElement('typeOfPrice') ?? 1;
   const specialSales = modals.specialSales ?? false;
   const { setError } = useToastMessageStore();
@@ -31,8 +32,8 @@ const addNew = async (data: any) => {
       product_id: data.cod,
       order_id: order ? order.id : null,
       request_type: 2, // 1: id, 2: cod
-      delivery_type: 1, // delivery, recoger en tienda, ecommerce
-      order_type: 1, // venta, consignacion, ecommerce
+      delivery_type: DeliveryType.HERE, // delivery, recoger en tienda, ecommerce
+      order_type: OrderType.SALE, // venta, consignacion, ecommerce
       price_type: typeOfPrice, // tipo de precio del producto
       addOrSubtract: data.addOrSubtract ? data.addOrSubtract : 1, // 1 sumar 2 restar
       special: specialSales, // determina si es venta especial, debe activarse cuando se activa el modal
@@ -58,23 +59,23 @@ const addNew = async (data: any) => {
   const pay = async (data: any) => {
         if (ordersStore.getState().collecting) return;
         let payMethodNew = payMethod;
-        if (payMethod == 7 && data.cash >= calculateOrderTotal(order)) {
-          setElement('payMethod', 1);
-          payMethodNew = 1;
+        if (payMethod == PaymentType.MIXED && data.cash >= calculateOrderTotal(order)) {
+          setElement('payMethod', PaymentType.CASH);
+          payMethodNew = PaymentType.CASH;
         }
         let values: any = {
           payment_type: payMethodNew,
           cash: data.cash,
           invoice_type_id: order?.invoice_type_id,
         };
-        if (payMethodNew === 5 && data.credit?.modality === '2') {
+        if (payMethodNew === PaymentType.CREDIT && data.credit?.modality === String(CreditModality.INSTALLMENTS)) {
           values.credit = {
-            modality: 2,
+            modality: CreditModality.INSTALLMENTS,
             frequency: Number(data.credit.frequency),
             installments_count: Number(data.credit.installments_count),
             first_due_date: data.credit.first_due_date || null,
             down_payment: Number(data.credit.down_payment || 0),
-            down_payment_type: Number(data.credit.down_payment_type ?? 1),
+            down_payment_type: Number(data.credit.down_payment_type ?? PaymentType.CASH),
             cash_accounts_id: data.credit.cash_accounts_id || null,
           };
         }

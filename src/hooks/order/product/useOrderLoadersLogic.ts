@@ -1,6 +1,7 @@
 'use client'
 import useUserStore from '@/stores/UserStore';
 import { useEffect } from 'react';
+import { ActiveStatus } from '@/services/enums';
 
 
 export function useOrderLoadersLogic(isShow: boolean = false) {
@@ -9,7 +10,7 @@ export function useOrderLoadersLogic(isShow: boolean = false) {
 
   useEffect(() => {
     if (isShow) {
-        loadUsers(`users?filterWhere[is_visible]==1&filterWhere[status]==1&sort=-created_at`);
+        loadUsers(`users?filterWhere[is_visible]==1&filterWhere[status]==${ActiveStatus.ACTIVE}&sort=-created_at`);
     }
   }, [isShow, loadUsers]);
    

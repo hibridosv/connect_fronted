@@ -13,6 +13,7 @@ import useToastMessageStore from '@/stores/toastMessageStore'
 import useTempStorage from '@/stores/useTempStorage'
 import { useEffect, useState } from 'react'
 import { useGetRequest } from '../request/useGetRequest'
+import { ProductType, ActiveStatus } from '@/services/enums';
 
 export function useProductNewLogic(setValue?: (field: string, value: any) => void, reset?: () => void) {
   const { loadCategories, categories, loading: loadingCategories } = useCategoriesStore();
@@ -27,17 +28,17 @@ export function useProductNewLogic(setValue?: (field: string, value: any) => voi
   const [subCategories, setSubCategories] = useState<any[]>([]);
   const { getRequest, responseData: products } = useGetRequest();
 
-  const productType: number = getElement('productNewType') ?? 1;
+  const productType: number = getElement('productNewType') ?? ProductType.PRODUCT;
 
   useEffect(() => {
-    if (!getElement('productNewType')) setElement('productNewType', 1);
+    if (!getElement('productNewType')) setElement('productNewType', ProductType.PRODUCT);
   // eslint-disable-next-line
   }, []);
 
   useEffect(() => {
 
     if (!products) {
-      getRequest("products?sort=-created_at&filterWhere[status]==1&filterWhere[is_restaurant]==0&included=prices,category,quantityUnit,provider,brand,location&perPage=15&page=1");
+      getRequest(`products?sort=-created_at&filterWhere[status]==${ActiveStatus.ACTIVE}&filterWhere[is_restaurant]==0&included=prices,category,quantityUnit,provider,brand,location&perPage=15&page=1`);
     }
     if (!categories) {
       loadCategories("categories?sort=-created_at&included=subcategories&filterWhere[category_type]==1&filterWhere[is_restaurant]==0");
@@ -57,7 +58,7 @@ export function useProductNewLogic(setValue?: (field: string, value: any) => voi
   const onSubmit = async (data: any) => {
     openLoading("productForm");
     data.product_type = productType;
-    if (productType != 1) {
+    if (productType != ProductType.PRODUCT) {
       data.quantity = 1;
       data.minimum_stock = 1;
     }
@@ -70,10 +71,10 @@ export function useProductNewLogic(setValue?: (field: string, value: any) => voi
     try {
       const response = await createService('products', data);
       useToastMessageStore.getState().setMessage(response);
-      await getRequest("products?sort=-created_at&filterWhere[status]==1&filterWhere[is_restaurant]==0&included=prices,category,quantityUnit,provider,brand,location&perPage=15&page=1");
+      await getRequest(`products?sort=-created_at&filterWhere[status]==${ActiveStatus.ACTIVE}&filterWhere[is_restaurant]==0&included=prices,category,quantityUnit,provider,brand,location&perPage=15&page=1`);
       if (reset) {
         reset();
-        setElement('productNewType', 1);
+        setElement('productNewType', ProductType.PRODUCT);
         clearElement('productNewProvider');
         if (setValue) {
           if (subCategories?.length > 0) setValue('category_id', subCategories[0].id);
@@ -82,7 +83,7 @@ export function useProductNewLogic(setValue?: (field: string, value: any) => voi
           if (locations?.length > 0) setValue('location_id', locations[0].id);
         }
       }
-      if (productType == 3) {
+      if (productType == ProductType.COMPOUND) {
         openModal('productLinked');
       }
     } catch (error) {

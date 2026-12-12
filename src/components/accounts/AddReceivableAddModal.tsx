@@ -19,6 +19,7 @@ import { AccountsReceivableInstallmentsTable } from "./AccountsReceivableInstall
 import { AccountsReceivablePaymentsTable } from "./AccountsReceivablePaymentsTable";
 import { RestructureCreditForm } from "./RestructureCreditForm";
 import { calculateNewBalance, creditTotal, frequencyName, installmentsToShow, sumBalance } from "./utils";
+import { PaymentType, CreditBalanceStatus } from '@/services/enums';
 
 export interface AddReceivableAddModalI {
   onClose: () => void;
@@ -54,12 +55,12 @@ export function AddReceivableAddModal({ onClose, isShow }: AddReceivableAddModal
       }
       await savePayment(data);
       reset();
-      setValue("payment_type", 1);
+      setValue("payment_type", PaymentType.CASH);
   }
 
   useEffect(() => {
     if (isShow) {
-      setValue("payment_type", 1);
+      setValue("payment_type", PaymentType.CASH);
     }
     setRestructuring(false);
   }, [isShow, setValue]);
@@ -89,23 +90,23 @@ export function AddReceivableAddModal({ onClose, isShow }: AddReceivableAddModal
                     <label htmlFor="payment_type" className="input-label mb-2"> Tipo de pago </label>
                     <div className="relative">
                         <select
-                              defaultValue={1}
+                              defaultValue={PaymentType.CASH}
                               id="payment_type"
                               {...register("payment_type", {disabled: receivableRecord?.balance == 0 ? true : false})}
                               className="input-select"
                             >
-                            <option value={1}>Efectivo</option>
-                            <option value={2}>Tarjeta</option>
-                            <option value={3}>Transferencia</option>
-                            <option value={4}>Cheque</option>
-                            <option value={6}>BTC</option>
-                            <option value={0}>Otro</option>
+                            <option value={PaymentType.CASH}>Efectivo</option>
+                            <option value={PaymentType.CARD}>Tarjeta</option>
+                            <option value={PaymentType.TRANSFER}>Transferencia</option>
+                            <option value={PaymentType.CHECK}>Cheque</option>
+                            <option value={PaymentType.BTC}>BTC</option>
+                            <option value={PaymentType.OTHER}>Otro</option>
                         </select>
                     </div>
                 </div>
 
 
-                { watch("payment_type") != 1 && <div className="w-full px-3 mb-4">
+                { watch("payment_type") != PaymentType.CASH && <div className="w-full px-3 mb-4">
                     <label htmlFor="cash_accounts_id" className="input-label mb-2"> Cuenta de tranferencia </label>
                     <div className="relative">
                         <select
@@ -237,7 +238,7 @@ export function AddReceivableAddModal({ onClose, isShow }: AddReceivableAddModal
       <Modal.Footer>
         <div className="flex justify-end gap-4">
         <Button onClick={()=>{ setElement('documentSelected',  receivableRecord?.order); openModal('documentDetail')  }} preset={Preset.success} disabled={deleting} text="Factura Asociada" />
-        { canRestructure && receivableRecord?.status == 1 && Number(receivableRecord?.balance) > 0 && !restructuring &&
+        { canRestructure && receivableRecord?.status == CreditBalanceStatus.PENDING && Number(receivableRecord?.balance) > 0 && !restructuring &&
           <Button onClick={() => setRestructuring(true)} preset={Preset.warning} text={installments ? "Reestructurar" : "Pasar a cuotas"} disabled={sending} /> }
         <Button onClick={onClose} preset={Preset.close} disabled={deleting} />
         </div>

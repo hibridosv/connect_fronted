@@ -9,6 +9,7 @@ import { Alert } from "../Alert/Alert";
 import { Button, Preset } from "../button/button";
 import { Switch } from "../button/Switch";
 import Modal from "../modal/Modal";
+import { ActiveStatus } from '@/services/enums';
 
 // redondea a centavos como PHP (1.275 -> 1.28); Math.round(1.275 * 100) da 127 y connect rechaza la propina por 1 centavo
 const roundMoney = (value: number) => Math.round(value * 100 + Math.sign(value) * 1e-8) / 100;
@@ -37,7 +38,7 @@ export function CreateCreditNoteModal(props: CreateCreditNoteModalI) {
   });
   const taxesPercent = 1 + (getCountryProperty(parseInt(system?.country)).taxes / 100);
   // con notas activas solo cabe una parcial por el saldo: la total anula toda la venta y connect la rechaza
-  const activeNotes = record?.creditnotes?.filter((note: any) => note.status === 1) ?? [];
+  const activeNotes = record?.creditnotes?.filter((note: any) => note.status === ActiveStatus.ACTIVE) ?? [];
   const activeCreditNotes = activeNotes.reduce((sum: number, note: any) => sum + Number(note.total ?? 0), 0);
   const hasCreditNotes = activeNotes.length > 0;
   const available = Math.max(Number(record?.total ?? 0) - activeCreditNotes, 0);

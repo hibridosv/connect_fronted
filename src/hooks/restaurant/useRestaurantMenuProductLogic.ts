@@ -3,6 +3,7 @@ import useModalStore from '@/stores/modalStorage';
 import chatbotSettingsStore from '@/stores/chatbot/chatbotSettingsStore';
 import manageRestaurantStore from '@/stores/restaurant/manageRestaurantStore';
 import useTempStorage from '@/stores/useTempStorage';
+import { ActiveStatus } from '@/services/enums';
 
 export function useRestaurantMenuProductLogic() {
   const { updateProduct, updateProductStatus, reloadProducts, sending } = manageRestaurantStore();
@@ -47,7 +48,7 @@ export function useRestaurantMenuProductLogic() {
   };
 
   const handleToggleStatus = async (product: any) => {
-    const newStatus = product.menu_order?.status === 0 ? 1 : 0;
+    const newStatus = product.menu_order?.status === ActiveStatus.INACTIVE ? ActiveStatus.ACTIVE : ActiveStatus.INACTIVE;
     await updateProductStatus(product.id, newStatus);
   };
 

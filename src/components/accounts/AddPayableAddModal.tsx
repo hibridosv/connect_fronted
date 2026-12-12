@@ -15,6 +15,7 @@ import { useForm } from "react-hook-form";
 import { Alert } from "../Alert/Alert";
 import { NothingHere } from "../NothingHere";
 import { AccountsPayablePaymentsTable } from "./AccountsPayablePaymentsTable";
+import { PaymentType, ActiveStatus } from '@/services/enums';
 
 export interface AddPayableModal {
   onClose: () => void;
@@ -42,12 +43,12 @@ export function AddPayableAddModal({ onClose, isShow }: AddPayableModal) {
       }
       await savePayment(data);
       reset();
-      setValue("payment_type", 1);
+      setValue("payment_type", PaymentType.CASH);
   }
 
   useEffect(() => {
     if (isShow) {
-      setValue("payment_type", 1);
+      setValue("payment_type", PaymentType.CASH);
     }
   }, [isShow, setValue]);
 
@@ -75,23 +76,23 @@ export function AddPayableAddModal({ onClose, isShow }: AddPayableModal) {
                     <label htmlFor="payment_type" className="input-label mb-2"> Tipo de pago </label>
                     <div className="relative">
                         <select
-                              defaultValue={1}
+                              defaultValue={PaymentType.CASH}
                               id="payment_type"
                               {...register("payment_type", {disabled: payableRecord?.balance == 0 ? true : false})}
                               className="input-select"
                             >
-                            <option value={1}>Efectivo</option>
-                            <option value={2}>Tarjeta</option>
-                            <option value={3}>Transferencia</option>
-                            <option value={4}>Cheque</option>
-                            <option value={6}>BTC</option>
-                            <option value={0}>Otro</option>
+                            <option value={PaymentType.CASH}>Efectivo</option>
+                            <option value={PaymentType.CARD}>Tarjeta</option>
+                            <option value={PaymentType.TRANSFER}>Transferencia</option>
+                            <option value={PaymentType.CHECK}>Cheque</option>
+                            <option value={PaymentType.BTC}>BTC</option>
+                            <option value={PaymentType.OTHER}>Otro</option>
                         </select>
                     </div>
                 </div>
 
 
-                { watch("payment_type") != 1 && <div className="w-full px-3 mb-4">
+                { watch("payment_type") != PaymentType.CASH && <div className="w-full px-3 mb-4">
                     <label htmlFor="cash_accounts_id" className="input-label mb-2"> Cuenta de tranferencia </label>
                     <div className="relative">
                         <select
@@ -196,7 +197,7 @@ export function AddPayableAddModal({ onClose, isShow }: AddPayableModal) {
           onClick={()=>{openModal('creditNoteAdd'); }} />
         }
         {/* el servidor solo impide eliminar con abonos activos; las notas activas tambien son abonos */}
-        { !payableRecord?.payments?.some((payment: any) => payment.status == 1) &&
+        { !payableRecord?.payments?.some((payment: any) => payment.status == ActiveStatus.ACTIVE) &&
         <Button preset={deleting ? Preset.loading : Preset.danger}  text="ELIMINAR CUENTA" style="mr-2" onClick={deletePayableAccount} disabled={deleting} />}
         <Button onClick={onClose} preset={Preset.close} disabled={deleting} />
         </div>

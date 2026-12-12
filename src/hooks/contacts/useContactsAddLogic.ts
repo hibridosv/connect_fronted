@@ -6,6 +6,7 @@ import useToastMessageStore from '@/stores/toastMessageStore';
 import useUserStore from '@/stores/UserStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect } from 'react';
+import { OrderStatus, ActiveStatus } from '@/services/enums';
 
 
 export function useContactsAddLogic(isShow: boolean, record:any, setValue:any, departaments: any, countries: any, town: any, param: string = "") {
@@ -85,7 +86,7 @@ useEffect(() => {
             await updateContact(`contacts/${record.id}`, data);
             // si la actualizacion viene del modal de venta, se actualiza toda la venta
             if (useTempStorage.getState().getElement("editContact")) {
-              await ordersProductsStore.getState().loadOrder(`orders/find?filterWhere[status]==1&filterWhere[opened_by_id]==${useConfigStore.getState().user?.id}&included=products,invoiceproducts,delivery,client,invoiceAssigned,employee,referred`, false);
+              await ordersProductsStore.getState().loadOrder(`orders/find?filterWhere[status]==${OrderStatus.IN_PROCESS}&filterWhere[opened_by_id]==${useConfigStore.getState().user?.id}&included=products,invoiceproducts,delivery,client,invoiceAssigned,employee,referred`, false);
             }
         } else {
             await createContact(data);
@@ -94,7 +95,7 @@ useEffect(() => {
         if (getElement('isFromProducts')) {
             url = 'contacts?sort=-created_at&filterWhere[is_provider]==1&perPage=100&page=1';
         } else {
-            url = `contacts?sort=-created_at&included=employee&filterWhere[status]==1${param}&perPage=25&page=1`;
+            url = `contacts?sort=-created_at&included=employee&filterWhere[status]==${ActiveStatus.ACTIVE}${param}&perPage=25&page=1`;
         }
         await loadContacts(url);
         clearElement('isFromProducts');

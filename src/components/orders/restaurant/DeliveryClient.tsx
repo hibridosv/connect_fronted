@@ -4,13 +4,14 @@ import useTempStorage from '@/stores/useTempStorage';
 import Image from 'next/image';
 import { GoEye } from 'react-icons/go';
 import { HiMapPin, HiPhone } from 'react-icons/hi2';
+import { OrderType } from '@/services/enums';
 
 export function DeliveryClient() {
   const { getElement } = useTempStorage();
   const serviceType: number = getElement('serviceType');
   const clientOrder = getElement('clientOrder');
 
-  if ((serviceType != 3 || !clientOrder)) return <></>;
+  if ((serviceType != OrderType.DELIVERY || !clientOrder)) return <></>;
 
   return (
     <div className="w-full px-3 py-1.5 animate-fade-in mb-2">

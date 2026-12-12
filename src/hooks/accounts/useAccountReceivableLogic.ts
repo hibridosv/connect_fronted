@@ -9,6 +9,7 @@ import useTempStorage from '@/stores/useTempStorage';
 import { useCallback, useEffect } from 'react';
 import { usePutRequest } from '../request/usePutRequest';
 import { useDownloadLink } from '../useDownloadLink';
+import { CreditAccountType } from '@/services/enums';
 
 export function useAccountReceivableLogic(currentPage?: any, initialLoad: boolean = false) {
   const { loadAccounts, createPayment, waiveLateFee, restructureCredit, error } = accountReceivableStore();
@@ -34,7 +35,7 @@ export function useAccountReceivableLogic(currentPage?: any, initialLoad: boolea
     const savePayment = async (data: any) => {
 
       data.status = 1;
-      data.account_type = 1;
+      data.account_type = CreditAccountType.RECEIVABLE;
       data.creditSelected = receivableRecord?.id;
       const success = await createPayment("accounts/payment", data); 
       if (success) {

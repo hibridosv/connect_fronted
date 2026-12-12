@@ -7,6 +7,7 @@ import { UpdateServiceInterface } from "@/services/Interfaces";
 import useModalStore from "@/stores/modalStorage";
 import ordersStore from "@/stores/orders/ordersStore";
 import useTempStorage from "@/stores/useTempStorage";
+import { DeliveryType } from '@/services/enums';
 
 export interface DeliveryTypeModalI {
   onClose: () => void;
@@ -45,18 +46,18 @@ export function DeliveryTypeModal(props: DeliveryTypeModalI) {
             <ul className="divide-y divide-bg-subtle">
               <LiComponent
                   content="Comer Aqui"
-                  onClick={deliveryType == 1 ? ()=>{} :  ()=> handleUpdate(1)}
-                  style={`${deliveryType == 1 && 'font-bold bg-primary/10 text-primary hover:bg-primary/20'}`}
+                  onClick={deliveryType == DeliveryType.DINE_IN ? ()=>{} :  ()=> handleUpdate(DeliveryType.DINE_IN)}
+                  style={`${deliveryType == DeliveryType.DINE_IN && 'font-bold bg-primary/10 text-primary hover:bg-primary/20'}`}
                 />
               <LiComponent
                   content="Para LLevar"
-                  onClick={deliveryType == 2 ? ()=>{} :  ()=> handleUpdate(2)}
-                  style={`${deliveryType == 2 && 'font-bold bg-primary/10 text-primary hover:bg-primary/20'}`}
+                  onClick={deliveryType == DeliveryType.TAKEOUT ? ()=>{} :  ()=> handleUpdate(DeliveryType.TAKEOUT)}
+                  style={`${deliveryType == DeliveryType.TAKEOUT && 'font-bold bg-primary/10 text-primary hover:bg-primary/20'}`}
                 />
               <LiComponent
                   content="Delivery"
-                  onClick={deliveryType == 3 ? ()=>{} :  ()=> handleUpdate(3)}
-                  style={`${deliveryType == 3 && 'font-bold bg-primary/10 text-primary hover:bg-primary/20'}`}
+                  onClick={deliveryType == DeliveryType.RESTAURANT_DELIVERY ? ()=>{} :  ()=> handleUpdate(DeliveryType.RESTAURANT_DELIVERY)}
+                  style={`${deliveryType == DeliveryType.RESTAURANT_DELIVERY && 'font-bold bg-primary/10 text-primary hover:bg-primary/20'}`}
                 />
             </ul>
           </div>

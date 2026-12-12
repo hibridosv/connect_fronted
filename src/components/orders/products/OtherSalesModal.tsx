@@ -7,6 +7,7 @@ import ordersStore from "@/stores/orders/ordersStore";
 import useTempStorage from "@/stores/useTempStorage";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { ProductType, OperationType } from '@/services/enums';
 
 export interface OtherSalesModalI {
   onClose: () => void;
@@ -26,14 +27,14 @@ export function OtherSalesModal(props: OtherSalesModalI) {
 
   const { register, handleSubmit, reset, setFocus, setValue, formState: { errors } } = useForm({ mode: 'onTouched' });
   let optionsRadioButton: Option[] = [
-      { id: 1, name: "Gravado" },
-      { id: 2, name: "Exento" },
-      { id: 3, name: "No Sujeto" },
+      { id: OperationType.TAXED, name: "Gravado" },
+      { id: OperationType.EXEMPT, name: "Exento" },
+      { id: OperationType.NOT_SUBJECT, name: "No Sujeto" },
   ];
 
   let optionsRadioButtonType: Option[] = [
-      { id: 1, name: "Producto" },
-      { id: 2, name: "Servicio" },
+      { id: ProductType.PRODUCT, name: "Producto" },
+      { id: ProductType.SERVICE, name: "Servicio" },
     ];
 
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { getTotalPercentage } from "@/lib/utils";
+import { ProductType, OperationType } from '@/services/enums';
 
 export const sumarTotalesWithoutDiscount = (datos: any): number => {
   let totalSuma = 0;
@@ -100,7 +101,7 @@ export const sumarTotalRetentionRenta = (datos: any): number => {
   let totalSuma = 0;
 
   datos?.invoiceproducts?.forEach((elemento: any) => {
-    if (elemento.operation_type == 1 && elemento.product_type == 2) {
+    if (elemento.operation_type == OperationType.TAXED && elemento.product_type == ProductType.SERVICE) {
       totalSuma += elemento.subtotal ?? 0;
     }
   });
@@ -113,7 +114,7 @@ export const sumarTotalRetentionSujetoExcluido = (datos: any): number => {
 
   datos?.invoiceproducts?.forEach((elemento: any) => {
     if (datos?.invoice_assigned?.type == 4) { // sujeto excluido
-      if (elemento.operation_type == 1 && elemento.product_type == 2) {
+      if (elemento.operation_type == OperationType.TAXED && elemento.product_type == ProductType.SERVICE) {
         totalSuma += elemento.total ?? 0;
       }
     } else {

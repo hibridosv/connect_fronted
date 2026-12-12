@@ -6,6 +6,7 @@ import manageRestaurantStore from '@/stores/restaurant/manageRestaurantStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect } from 'react';
 import { LuChevronRight } from 'react-icons/lu';
+import { ActiveStatus } from '@/services/enums';
 
 interface Props {
   isShow: boolean;
@@ -20,7 +21,7 @@ export function RestaurantProductPanelModal({ isShow, onClose }: Props) {
 
   useEffect(() => {
     if (isShow && !workStations) {
-      loadWorkStations('restaurant/workstations?filterWhere[status]==1');
+      loadWorkStations(`restaurant/workstations?filterWhere[status]==${ActiveStatus.ACTIVE}`);
     }
   }, [isShow, workStations, loadWorkStations]);
 

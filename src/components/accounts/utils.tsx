@@ -1,19 +1,20 @@
 import { Indicator } from "../Indicators";
+import { CreditBalanceStatus, CreditFrequency, CreditModality, InstallmentStatus, ActiveStatus } from '@/services/enums';
 
   export const status = (expiration: number) => {
-    return (expiration == 1) ? 
+    return (expiration == CreditBalanceStatus.PENDING) ? 
     <Indicator text="ACTIVO" type="success" /> : 
     <Indicator text="PAGADO" type="danger" />;
   }
 
 
   export const statusPayment = (expiration: number) => {
-    return (expiration == 1) ? 
+    return (expiration == ActiveStatus.ACTIVE) ? 
     <Indicator text="Pagado" type="success" /> : 
     <Indicator text="Eliminado" type="danger" />;
   }
 
-  export const isInstallments = (credit: any): boolean => Number(credit?.modality) === 2;
+  export const isInstallments = (credit: any): boolean => Number(credit?.modality) === CreditModality.INSTALLMENTS;
 
   // lo que el cliente paga: total menos retencion y notas de credito (amount); en cuotas, la prima mas las cuotas con su interes y la mora
   export const creditTotal = (credit: any): number => isInstallments(credit)
@@ -53,20 +54,20 @@ import { Indicator } from "../Indicators";
 
   // frecuencia => campo de la configuracion de creditos que la habilita
   export const frequencySettings: Record<number, 'allow_daily' | 'allow_weekly' | 'allow_biweekly' | 'allow_monthly'> = {
-    1: 'allow_daily',
-    2: 'allow_weekly',
-    3: 'allow_biweekly',
-    4: 'allow_monthly',
+    [CreditFrequency.DAILY]: 'allow_daily',
+    [CreditFrequency.WEEKLY]: 'allow_weekly',
+    [CreditFrequency.BIWEEKLY]: 'allow_biweekly',
+    [CreditFrequency.MONTHLY]: 'allow_monthly',
   };
 
-  export const frequencyName = (frequency: number): string => ({ 1: 'Diaria', 2: 'Semanal', 3: 'Cada 15 días', 4: 'Mensual' } as Record<number, string>)[frequency] ?? '';
+  export const frequencyName = (frequency: number): string => ({ [CreditFrequency.DAILY]: 'Diaria', [CreditFrequency.WEEKLY]: 'Semanal', [CreditFrequency.BIWEEKLY]: 'Cada 15 días', [CreditFrequency.MONTHLY]: 'Mensual' } as Record<number, string>)[frequency] ?? '';
 
   export const installmentStatus = (installment: any) => {
-    if (Number(installment.status) === 5) return <Indicator text="REESTRUCTURADA" type="inactive" />;
-    if (Number(installment.status) === 4) return <Indicator text="CONDONADA" type="inactive" />;
+    if (Number(installment.status) === InstallmentStatus.RESTRUCTURED) return <Indicator text="REESTRUCTURADA" type="inactive" />;
+    if (Number(installment.status) === InstallmentStatus.WAIVED) return <Indicator text="CONDONADA" type="inactive" />;
     if (Number(installment.balance) <= 0) return <Indicator text="PAGADA" type="success" />;
     if (installment.due_date < today()) return <Indicator text="VENCIDA" type="danger" />;
-    if (Number(installment.status) === 2) return <Indicator text="PARCIAL" type="warning" />;
+    if (Number(installment.status) === InstallmentStatus.PARTIAL) return <Indicator text="PARCIAL" type="warning" />;
     return <Indicator text="PENDIENTE" type="info" />;
   };
 

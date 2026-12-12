@@ -1,19 +1,20 @@
 import { getPaymentTypeName } from "@/lib/utils";
 import useModalStore from "@/stores/modalStorage";
 import useTempStorage from "@/stores/useTempStorage";
+import { DeliveryType, PaymentType } from '@/services/enums';
 
 
 export function deliveryTypeRestaurant(type: number) {
     switch (type) {
-      case 1: return "Comer Aqui";
-      case 2: return "Para Llevar";
-      case 3: return "Delivery";
+      case DeliveryType.DINE_IN: return "Comer Aqui";
+      case DeliveryType.TAKEOUT: return "Para Llevar";
+      case DeliveryType.RESTAURANT_DELIVERY: return "Delivery";
     }
 }
 
 export function OptionsSelect( { order }: any) {
   const { getElement} = useTempStorage();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
   const { openModal} = useModalStore();
   const deliveryType = getElement('deliveryType');
 

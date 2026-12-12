@@ -11,6 +11,7 @@ import useTempStorage from "@/stores/useTempStorage";
 import { useSession } from 'next-auth/react';
 import { AiFillCloseCircle } from "react-icons/ai";
 import { FaCheckSquare } from "react-icons/fa";
+import { OrderType } from '@/services/enums';
 
 
 export function SplitSelectProduct({ order}: any) {
@@ -26,7 +27,7 @@ export function SplitSelectProduct({ order}: any) {
   const clientActive = getElement('clientActive');
 
 
-  if (serviceType == 3 && !order) return <></>;
+  if (serviceType == OrderType.DELIVERY && !order) return <></>;
 
             
     if (!order?.invoiceproducts) return (

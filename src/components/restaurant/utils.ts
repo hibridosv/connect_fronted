@@ -1,15 +1,16 @@
 import { IndicatorType } from '@/components/Indicators';
+import { OrderType, DeliveryType } from '@/services/enums';
 
 export const orderTypeMap: Record<number, string> = {
-  1: 'Venta Rápida',
-  2: 'En Mesa',
-  3: 'Delivery',
+  [OrderType.QUICK_SALE]: 'Venta Rápida',
+  [OrderType.TABLE_SERVICE]: 'En Mesa',
+  [OrderType.DELIVERY]: 'Delivery',
 };
 
 export const deliveryTypeMap: Record<number, { label: string; type: IndicatorType }> = {
-  1: { label: 'Comer Aquí', type: 'success' },
-  2: { label: 'Para Llevar', type: 'warning' },
-  3: { label: 'Delivery', type: 'danger' },
+  [DeliveryType.DINE_IN]: { label: 'Comer Aquí', type: 'success' },
+  [DeliveryType.TAKEOUT]: { label: 'Para Llevar', type: 'warning' },
+  [DeliveryType.RESTAURANT_DELIVERY]: { label: 'Delivery', type: 'danger' },
 };
 
 export const orderStatusMap: Record<number, { label: string; type: IndicatorType }> = {

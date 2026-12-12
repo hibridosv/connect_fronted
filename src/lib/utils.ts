@@ -47,11 +47,11 @@ export const getPaymentTypeName = (type: PaymentType): string | undefined => {
 };
 
 export const documentType = (document: DocumentTypes): string => {
-  if (document == DocumentTypes.ninguno) return DocumentTypesNames.ninguno;
-  if (document == DocumentTypes.ticket) return DocumentTypesNames.ticket;
-  if (document == DocumentTypes.factura) return DocumentTypesNames.factura;
-  if (document == DocumentTypes.creditoFiscal) return DocumentTypesNames.creditoFiscal;
-  return DocumentTypesNames.ninguno;
+  if (document == DocumentTypes.NONE) return DocumentTypesNames.NONE;
+  if (document == DocumentTypes.TICKET) return DocumentTypesNames.TICKET;
+  if (document == DocumentTypes.INVOICE) return DocumentTypesNames.INVOICE;
+  if (document == DocumentTypes.FISCAL_CREDIT) return DocumentTypesNames.FISCAL_CREDIT;
+  return DocumentTypesNames.NONE;
 }
 
 

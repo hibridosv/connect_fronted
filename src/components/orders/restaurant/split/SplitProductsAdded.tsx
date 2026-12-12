@@ -11,6 +11,7 @@ import useTempStorage from "@/stores/useTempStorage";
 import { useSession } from 'next-auth/react';
 import Image from "next/image";
 import { groupInvoiceProductsByCodAll } from "../../utils";
+import { OrderType } from '@/services/enums';
 
 
 export function SplitProductsAdded({ order}: any) {
@@ -25,7 +26,7 @@ export function SplitProductsAdded({ order}: any) {
   const serviceType: number = getElement('serviceType');
 
 
-  if (serviceType == 3 && !order) return <></>;
+  if (serviceType == OrderType.DELIVERY && !order) return <></>;
 
 
     const imageLoader = ({ src, width, quality }: any) => {

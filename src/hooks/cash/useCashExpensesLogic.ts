@@ -2,6 +2,7 @@ import { INewCategory } from '@/components/cash/NewCategoryModal';
 import cashAccountStore from '@/stores/cash/cashAccountStore';
 import cashExpensesStore from '@/stores/cash/cashExpensesStore';
 import { useEffect } from 'react';
+import { PaymentType, ActiveStatus } from '@/services/enums';
 
 
 export function useCashExpensesLogic(reset: any, setValue: any, showAll: boolean = false, currentPage: string = '') {
@@ -18,19 +19,19 @@ export function useCashExpensesLogic(reset: any, setValue: any, showAll: boolean
 
     useEffect(() => {
         loadExpensesCategories(`cash/categories`);
-        loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==1`);
+        loadAccount(`cash/accounts?sort=-created_at&filterWhere[status]==${ActiveStatus.ACTIVE}`);
     }, [loadExpensesCategories, loadAccount]);
 
 
     const onSubmit = async (data: any) => {
         data.status = 1;
-        data.cash_accounts_id = data.payment_type == 1 ? null : data.cash_accounts_id;
+        data.cash_accounts_id = data.payment_type == PaymentType.CASH ? null : data.cash_accounts_id;
         data.invoice = data.type == 0 ? 0 : data.invoice;
         data.invoice_number = data.type == 0 ? null : data.invoice_number;
         const success = await createExpense(data);
             if (success) {
                 reset()
-                setValue("payment_type", 1)
+                setValue("payment_type", PaymentType.CASH)
             }
         }
 

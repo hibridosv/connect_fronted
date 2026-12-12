@@ -11,6 +11,7 @@ import React, { useEffect, useState } from 'react';
 import { BiFoodMenu, BiInfoCircle, BiTimeFive, BiUser } from 'react-icons/bi';
 import { TbPointFilled } from 'react-icons/tb';
 import { orderTypeMap, deliveryTypeMap, orderStatusModalMap } from './utils';
+import { OrderType } from '@/services/enums';
 
 interface OrderDetailsModalProps {
   isShow: boolean;
@@ -44,7 +45,7 @@ export function OrderDetailsModal({ isShow, onClose, order }: OrderDetailsModalP
   if (!order) return null;
 
   const status = orderStatusModalMap[order?.status] || { label: 'Desconocido', className: 'bg-bg-subtle text-text-muted' };
-  const clientName = order?.order_type === 2 ? tableNames(order) : order?.client?.name;
+  const clientName = order?.order_type === OrderType.TABLE_SERVICE ? tableNames(order) : order?.client?.name;
 
   return (
     <Modal show={isShow} onClose={onClose} size="xl2" headerTitle={`Orden #${order?.number}`}>

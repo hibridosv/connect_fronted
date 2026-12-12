@@ -5,6 +5,7 @@ import useConfigStore from "@/stores/configStore";
 import cashTransferStore from "@/stores/cash/cashTransferStore";
 import { Indicator } from "@/components/Indicators";
 import { formatDateAsDMY } from "@/lib/date-formats";
+import { ActiveStatus } from '@/services/enums';
 
 
 export function HistoryTable() {
@@ -22,7 +23,7 @@ export function HistoryTable() {
         return (
             <tr 
             key={record.id} 
-            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === 0 ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
+            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === ActiveStatus.INACTIVE ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
             
             <td className="px-3 py-2" title={`Fecha: ${formatDateAsDMY(record.created_at)}`}>
             { <Indicator text={record?.name} type={record?.from_cash_accounts_id ? 'danger' : 'success'} /> }

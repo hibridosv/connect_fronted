@@ -2,13 +2,14 @@
 
 import useTempStorage from '@/stores/useTempStorage';
 import { HiUser } from 'react-icons/hi2';
+import { OrderType } from '@/services/enums';
 
 export function SplitClient() {
   const { getElement } = useTempStorage();
   const serviceType: number = getElement('serviceType');
   const clientActive = getElement('clientActive');
 
-  if (serviceType != 2 || !clientActive) return <></>;
+  if (serviceType != OrderType.TABLE_SERVICE || !clientActive) return <></>;
 
   return (
     <div className="px-3 pt-2">

@@ -89,7 +89,7 @@ export function ShowOrders() {
       <div className="flex justify-center rounded-md bg-primary/10 px-3 py-2 text-sm font-bold uppercase text-primary">
         <MultiPriceChange />
       </div>
-        { typeOfPriceSelect != TypeOfPrice.normal && 
+        { typeOfPriceSelect != TypeOfPrice.NORMAL && 
         <div className="flex justify-center mt-2"><Alert text={`EL PRECIO ESTA COMO: ${setPriceName(typeOfPriceSelect)}`} type='danger' /></div> }
     </div>
     );

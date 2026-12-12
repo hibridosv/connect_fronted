@@ -5,6 +5,7 @@ import { DeliveryOrdersSkeleton } from '@/components/skeleton/DeliveryOrdersSkel
 import ordersStore from '@/stores/orders/ordersStore';
 import useStateStore from '@/stores/useTempStorage';
 import { DeliveryCard } from './DeliveryCard';
+import { OrderType } from '@/services/enums';
 
 export function DeliveryOrders() {
   const { orders, loading } = ordersStore();
@@ -13,7 +14,7 @@ export function DeliveryOrders() {
   const clientOrder = getElement('clientOrder');
 
 
-  if (serviceType != 3 || clientOrder) return <></>;
+  if (serviceType != OrderType.DELIVERY || clientOrder) return <></>;
   if (loading) return <DeliveryOrdersSkeleton />;
   if (!orders || orders.length === 0) return <NothingHere text="No hay pedidos pendientes"/>;
 

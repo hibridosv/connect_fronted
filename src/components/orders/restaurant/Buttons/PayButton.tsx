@@ -5,6 +5,7 @@ import ordersStore from "@/stores/orders/ordersStore";
 import useTempStorage from "@/stores/useTempStorage";
 import { FaRegMoneyBillAlt } from "react-icons/fa";
 import { sumarTotales } from "../../utils";
+import { PaymentType } from '@/services/enums';
 
 
 export function PayButton({ isSplit = false }: any) {
@@ -12,7 +13,7 @@ export function PayButton({ isSplit = false }: any) {
   const { pay, paySplit } = useOrderRestaurantFnLogic();
   const { system, cashdrawer, tenant } =useConfigStore();
   const { getElement} = useTempStorage();
-  const payMethod = getElement('payMethod') ?? 1;
+  const payMethod = getElement('payMethod') ?? PaymentType.CASH;
 
     const invoice = order;
     const validateFields = ()=>{
@@ -26,14 +27,14 @@ export function PayButton({ isSplit = false }: any) {
   let isSuspended = tenant?.status == 2 ? true : false;
   const total = sumarTotales(order?.invoiceproducts);
   const blockMaxQuantityWithOutNit = system?.country == 3 && total >= 2500 && !order?.client_id;
-  const isCreditActive = payMethod == 5 && !order?.client_id;
+  const isCreditActive = payMethod == PaymentType.CREDIT && !order?.client_id;
   const disabledButonPay = collecting || sending || !cashdrawer || blockMaxQuantityWithOutNit || (!order?.client_id && (order?.invoice_assigned?.type == 3 || order?.invoice_assigned?.type == 4)) || isSuspended || (fieldsRequired && fieldsRequired.length > 0) || isCreditActive;
   
   if (!order) return <></>
 
     return (
         <div className="w-full">
-          { payMethod == 1 ?
+          { payMethod == PaymentType.CASH ?
             <button
               disabled={disabledButonPay}
               type="submit"

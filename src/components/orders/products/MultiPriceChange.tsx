@@ -7,9 +7,9 @@ import useTempStorage from '@/stores/useTempStorage';
 import { IoMdLock, IoMdUnlock } from 'react-icons/io';
 
 export const setPriceName = (priceType: number): string => {
-  if (priceType === TypeOfPrice.normal) return "PRECIO NORMAL";
-  if (priceType === TypeOfPrice.wholesaler) return "PRECIO MAYORISTA";
-  if (priceType === TypeOfPrice.promotion) return "PRECIO PROMOCION";
+  if (priceType === TypeOfPrice.NORMAL) return "PRECIO NORMAL";
+  if (priceType === TypeOfPrice.WHOLESALE) return "PRECIO MAYORISTA";
+  if (priceType === TypeOfPrice.PROMOTION) return "PRECIO PROMOCION";
   return "PRECIO NORMAL";
 }
 
@@ -21,9 +21,9 @@ export function MultiPriceChange() {
   const { isRequired } = useCodeRequest('code-request-prices');
   const multiPriceStatus = activeConfig && activeConfig.includes("is-multi-price");
 
-  const pricesActive = [TypeOfPrice.normal];
-  if (activeConfig && activeConfig.includes("product-price-wolesaler")) pricesActive.push(TypeOfPrice.wholesaler);
-  if (activeConfig && activeConfig.includes("product-price-promotion")) pricesActive.push(TypeOfPrice.promotion);
+  const pricesActive = [TypeOfPrice.NORMAL];
+  if (activeConfig && activeConfig.includes("product-price-wolesaler")) pricesActive.push(TypeOfPrice.WHOLESALE);
+  if (activeConfig && activeConfig.includes("product-price-promotion")) pricesActive.push(TypeOfPrice.PROMOTION);
 
   const handleChangePriceType = () => {
     const currentIndex = pricesActive.indexOf(typeOfPriceSelect as TypeOfPrice);

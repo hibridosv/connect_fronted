@@ -4,6 +4,7 @@ import { useOrderRestaurantFnLogic } from '@/hooks/order/restaurant/useOrderRest
 import ordersStore from '@/stores/orders/ordersStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { HiCheck, HiUser, HiUserPlus, HiXMark } from 'react-icons/hi2';
+import { OrderType } from '@/services/enums';
 
 export function RestaurantClients( { order }: any) {
   const { getElement, setElement } = useTempStorage();
@@ -13,7 +14,7 @@ export function RestaurantClients( { order }: any) {
   const clientActive: number = getElement('clientActive');
   const selectedTable = getElement('selectedTable');
 
-  if ((serviceType != 2 || !selectedTable)) return <></>;
+  if ((serviceType != OrderType.TABLE_SERVICE || !selectedTable)) return <></>;
 
 
   // el cliente 1 no se elimina (es el predeterminado) ni los que tienen productos

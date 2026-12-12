@@ -10,6 +10,7 @@ import useTempStorage from "@/stores/useTempStorage";
 import { Indicator } from "../Indicators";
 
 
+import { OrderStatus } from '@/services/enums';
 export interface InvoicingListTableI {
   records: any;
   isLoading?: boolean;
@@ -41,7 +42,7 @@ export function InvoicingListTable(props: InvoicingListTableI) {
         { record?.invoice ?? "--" }
       </td>
       <td className={`px-3 py-2 text-center whitespace-nowrap font-bold`}>
-        { record?.status == 3 ? <Indicator text="Pagado" type="success" /> : <Indicator text="Anulado" type="danger" /> }
+        { record?.status == OrderStatus.PAID ? <Indicator text="Pagado" type="success" /> : <Indicator text="Anulado" type="danger" /> }
       </td>
       <td className={`px-3 py-2 text-center whitespace-nowrap font-bold`}>
         { record?.client?.name ? record?.client?.name : "N/A" }

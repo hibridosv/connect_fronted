@@ -2,6 +2,7 @@
 import useAccountPayableStore from '@/stores/accounts/accountPayableStore';
 import useTempStorage from '@/stores/useTempStorage';
 import { useEffect } from 'react';
+import { CreditAccountType, CreditBalanceStatus } from '@/services/enums';
 
 export function useAccountPayableLogic(currentPage?: any, initialLoad: boolean = false) {
   const { loadAccounts, createAccount, createPayment, error, deleteAccount, createCreditNote, deleteCreditNote} = useAccountPayableStore();
@@ -21,7 +22,7 @@ export function useAccountPayableLogic(currentPage?: any, initialLoad: boolean =
 
     const savePayable = async (data: any) => {
       data.provider_id = elementSelected?.id;
-      data.status = 1;
+      data.status = CreditBalanceStatus.PENDING;
       data.balance = data.quantity;
       data.invoice_number = data.invoice == 0 ? 0 : data.invoice_number;
 
@@ -34,7 +35,7 @@ export function useAccountPayableLogic(currentPage?: any, initialLoad: boolean =
     const savePayment = async (data: any) => {
 
       data.status = 1;
-      data.account_type = 2;
+      data.account_type = CreditAccountType.PAYABLE;
       data.creditSelected = payableRecord?.id;
       const success = await createPayment("accounts/payment", data); 
       if (success) {

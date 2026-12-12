@@ -2,6 +2,7 @@ import { getCountryProperty } from '@/lib/utils';
 import useConfigStore from '@/stores/configStore';
 import manageRestaurantStore from '@/stores/restaurant/manageRestaurantStore';
 import useTempStorage from '@/stores/useTempStorage';
+import { ProductType } from '@/services/enums';
 
 
 
@@ -14,7 +15,7 @@ export function useRestaurantFnLogic() {
   const onSubmit = async (data: any) => {
 
     data.minimum_stock = 1;
-    data.product_type = 3;
+    data.product_type = ProductType.COMPOUND;
     data.image = selectedImage;
     data.taxes = getCountryProperty(parseInt(system?.country)).taxes;
     data.is_restaurant = 1;

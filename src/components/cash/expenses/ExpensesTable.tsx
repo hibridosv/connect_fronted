@@ -9,6 +9,7 @@ import useConfigStore from "@/stores/configStore";
 import useModalStore from "@/stores/modalStorage";
 import useTempStorage from "@/stores/useTempStorage";
 import { MdImage } from "react-icons/md";
+import { ActiveStatus } from '@/services/enums';
 
 
 interface ExpensesTableProps {
@@ -29,13 +30,13 @@ export function ExpensesTable({ showAll }: ExpensesTableProps) {
 
     let total = 0;
     const listItems = data.map((record: any) => {
-        if (record.status === 1) {
+        if (record.status === ActiveStatus.ACTIVE) {
             total += record.quantity;
         }
         return (
             <tr 
             key={record.id} 
-            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === 0 ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
+            className={`whitespace-nowrap transition-colors duration-150 odd:bg-bg-subtle/40 hover:bg-bg-subtle divide-x divide-bg-subtle ${record.status === ActiveStatus.INACTIVE ? 'bg-danger/10 text-danger' : 'text-text-base'}`}>
             
             <td className="px-3 py-2 text-center" >
                 { formatDate(record?.created_at) } { formatHourAsHM(record?.created_at) }
@@ -60,7 +61,7 @@ export function ExpensesTable({ showAll }: ExpensesTableProps) {
                 <MdImage size={23} className={record.image ? "text-info" : "text-text-muted"} />
               </button>
               { deleting ? <Spinner size={20} /> :
-                <DeleteButton id={record.id} url="cash/expenses" onDeleteConfirm={deleteExpense} disabled={record.status === 0 || deleting} />
+                <DeleteButton id={record.id} url="cash/expenses" onDeleteConfirm={deleteExpense} disabled={record.status === ActiveStatus.INACTIVE || deleting} />
               }
             </td>
             </tr>

@@ -14,7 +14,7 @@ const QR_EVERY_MS = 18000;
 export function useChatbotWhatsappLogic() {
   const store = chatbotWhatsappStore();
   const { connection, loadConnection, loadQr } = store;
-  const isEvolution = connection?.channel === ChatbotChannel.evolution;
+  const isEvolution = connection?.channel === ChatbotChannel.EVOLUTION;
   const linked = connection?.status === 'open';
 
   useEffect(() => { loadConnection(); }, [loadConnection]);

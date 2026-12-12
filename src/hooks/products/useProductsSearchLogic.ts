@@ -1,9 +1,10 @@
 'use client'
 import useProductStore from '@/stores/products/productStore';
 import { useEffect, useRef } from 'react';
+import { ProductType } from '@/services/enums';
 
 // filtro por defecto: productos normales (sin platillos ni compuestos)
-const defaultFilter = 'filterWhere[status]==1&filterWhere[is_restaurant]==0&filterWhere[product_type]==1';
+const defaultFilter = `filterWhere[status]==1&filterWhere[is_restaurant]==0&filterWhere[product_type]==${ProductType.PRODUCT}`;
 
 export function useProductsSearchLogic(currentPage: any, searchTerm: string, sortBy: string, filter: string = defaultFilter) {
   const { loadProducts } = useProductStore()
